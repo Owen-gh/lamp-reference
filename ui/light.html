@@ -260,6 +260,11 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 @media (max-height:700px){.hplq{top:44px}}
 .godsw{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 48px);z-index:40;background:rgba(0,0,0,.55);border:1px solid rgba(241,217,165,.5);border-radius:999px;color:var(--gold);font:400 12px/1 var(--sans);padding:8px 12px;min-height:34px}
 .clean .godsw{display:none}
+.hall{--ab:.82;--ah:.40;--sh:0px}
+.hbg{bottom:calc(var(--txt) + 18px - .18 * var(--ih) - var(--sh))!important}
+.hall[data-t=s] .hbg{bottom:auto!important}
+.hgod{height:calc(var(--ah) * var(--ih))!important;bottom:calc(var(--txt) + 18px + (.82 - var(--ab)) * var(--ih) + 8px - var(--sh))!important}
+.hall[data-t=s] .hbg{width:100%}
 .hall.goldgod .hgod{filter:drop-shadow(0 0 34px rgba(var(--glow),.8)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 </style>
 </head>
@@ -324,7 +329,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
    <img class="hgod" id="hgod" src="img/god_guanyin.webp" alt="">
    <div class="haltar" aria-hidden="true"><i></i></div>
    <i class="cdl l" aria-hidden="true"></i><i class="cdl r" aria-hidden="true"></i>
-   <img class="censer" src="img/censer.webp" alt="" aria-hidden="true">
+   <img class="censer" id="censerimg" src="img/censer.webp" alt="" aria-hidden="true">
    <i class="sm sm1"></i><i class="sm sm2"></i><i class="sm sm3"></i>
    <div class="hscrim" aria-hidden="true"></div>
    <div class="hgo" id="hgo" aria-hidden="true">緩緩走向下一處…</div>
@@ -414,6 +419,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  </section>
 </main>
 <div class="demo" id="demo"></div>
+<button class="godsw devonly" id="bgsw" type="button" style="top:calc(env(safe-area-inset-top) + 86px)">背景：插畫</button>
 <button class="godsw devonly" id="godsw" type="button">神像：插畫</button>
 
 <script>
@@ -528,10 +534,14 @@ const DEITY=[
  {bg:'img/bg_yaoshi.webp',img:'img/god_yaoshi.webp',hall:'藥師殿',th:'y',name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
  {bg:'img/bg_tudi.webp',img:'img/god_tudi.webp',hall:'福德祠',th:'t',name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
 ];
+const BGS={ill:{0:['img/bg_tiangong.webp'],1:['img/bg_guanyin.webp',.813,.425,.94],2:['img/bg_yaoshi.webp',.837,.414,.94],3:['img/bg_tudi.webp',.774,.40,.94]},
+ real:{0:['img/bg_real_tiangong.webp'],1:['img/bg_real_guanyin.webp',.730,.303,1.0],2:['img/bg_real_yaoshi.webp',.749,.261,1.08],3:['img/bg_real_tudi.webp',.698,.279,1.05]}};
+let BGM=(QS.get('bg')==='real')?'real':'ill';
 const GOLD={'img/god_guanyin.webp':'img/god_gold_guanyin.webp','img/god_yaoshi.webp':'img/god_gold_yaoshi.webp','img/god_tudi.webp':'img/god_gold_tudi.webp'};
 let GODS=(QS.get('gods')==='gold')?'gold':'ill';
 function godSrc(p){return GODS==='gold'&&GOLD[p]?GOLD[p]:p}
-function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;$('hbg').src=d.bg;if(d.img)$('hgod').src=godSrc(d.img);$('hall').classList.toggle('goldgod',GODS==='gold');$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
+function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;const bb=BGS[BGM][i];$('hbg').src=bb[0];h.style.setProperty('--sh',BGM==='real'?'96px':'0px');if(bb[1]){h.style.setProperty('--ab',bb[1]);h.style.setProperty('--ah',bb[2]*bb[3])}$('censerimg').src=BGM==='real'?'img/censer_gold.webp':'img/censer.webp';if(d.img)$('hgod').src=godSrc(d.img);$('hall').classList.toggle('goldgod',GODS==='gold');$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
+$('bgsw').textContent='背景：'+(BGM==='real'?'寫實鍍金':'插畫');$('bgsw').onclick=()=>{BGM=BGM==='real'?'ill':'real';$('bgsw').textContent='背景：'+(BGM==='real'?'寫實鍍金':'插畫');setHall(Math.min(Math.max(bowN,0),DEITY.length-1))};
 $('godsw').textContent='神像：'+(GODS==='gold'?'金身':'插畫');$('godsw').onclick=()=>{GODS=GODS==='gold'?'ill':'gold';$('godsw').textContent='神像：'+(GODS==='gold'?'金身':'插畫');const i=Math.min(Math.max(bowN,0),DEITY.length-1);setHall(i)};
 function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on');
  // 先讓人把介紹讀完，過一會兒才出現鞠躬鈕
