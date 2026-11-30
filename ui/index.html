@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="寵物光明燈・為牠點一盞燈"><meta property="og:description" content="線上就能點，價格公開透明。牠會寫一封信給你。"><meta property="og:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
 
 </head>
@@ -243,11 +243,11 @@ const Q=[
  {id:'add',t:'想加購嗎？',h:'都可以不選',toggles:[['letter','實體信件','NT$390']]},
  {id:'ok',t:'最後確認',h:'',confirm:1}
 ];
-const D={sel:{kind:'',wish:[],letter:false,charm:false},photos:{avatar:null,gallery:[]},agree1:false,agree2:false};
+const D={sel:{kind:'',wish:[],letter:false,charm:false},photos:{avatar:null,gallery:[]},photoData:{avatar:null,gallery:[]},agree1:false,agree2:false};
 try{const s=JSON.parse(localStorage.getItem('pl_draft')||'{}');Object.assign(D,s.D||{});}catch(e){}
 let i=0,dir=1;
 const f=$('f'),pg=$('pg'),sn=$('stepno');
-function save(){try{const c=JSON.parse(JSON.stringify(D));delete c.photos;localStorage.setItem('pl_draft',JSON.stringify({D:c}))}catch(e){}}
+function save(){try{const c=JSON.parse(JSON.stringify(D));delete c.photos;delete c.photoData;localStorage.setItem('pl_draft',JSON.stringify({D:c}))}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function draw(){
   f.dataset.pay='';
@@ -258,7 +258,7 @@ function draw(){
   if(q.chips)h+='<div class="opts" role="group" aria-label="'+q.t+'">'+q.chips.map(o=>'<button type="button" class="opt" data-w="'+o+'" aria-pressed="'+D.sel.wish.includes(o)+'">'+o+'</button>').join('')+'</div>';
   (q.f||[]).forEach(x=>{h+='<input class="fld" id="i_'+x[0]+'" type="'+x[2]+'" placeholder="'+x[1]+'" aria-label="'+x[1]+'" value="'+esc(D[x[0]])+'" '+(x[2]==='email'?'inputmode="email" autocomplete="email"':'')+'>'});
   if(q.area)h+='<textarea class="fld" id="i_msg" aria-label="想說的話" placeholder="寫下來，牠會收到。">'+esc(D.msg)+'</textarea>';
-  if(q.photos)h+='<label class="fld" style="cursor:pointer;display:block">選一張最喜歡的大頭貼<input id="p_a" type="file" accept="image/*" style="display:block;margin-top:8px"></label><div class="thumbs" id="ta"></div><label class="fld" style="cursor:pointer;display:block">再選 3 到 6 張可愛的照片（用來輪播）<input id="p_g" type="file" accept="image/*" multiple style="display:block;margin-top:8px"></label><div class="thumbs" id="tg"></div><p class="hint" style="margin-top:8px;padding:0">原型版：照片只在這個畫面預覽，不會上傳。</p>';
+  if(q.photos)h+='<label class="fld" style="cursor:pointer;display:block">選一張最喜歡的大頭貼<input id="p_a" type="file" accept="image/*" style="display:block;margin-top:8px"></label><div class="thumbs" id="ta"></div><label class="fld" style="cursor:pointer;display:block">再選 3 到 6 張可愛的照片（用來輪播）<input id="p_g" type="file" accept="image/*" multiple style="display:block;margin-top:8px"></label><div class="thumbs" id="tg"></div><p class="hint" style="margin-top:8px;padding:0">原型版：照片只存在你的手機瀏覽器裡，用來布置點燈儀式，不會上傳。</p>';
   if(q.toggles)h+=q.toggles.map(t=>'<label class="toggle"><input type="checkbox" data-t="'+t[0]+'" '+(D.sel[t[0]]?'checked':'')+'><span>'+t[1]+'　<b>'+t[2]+'（含運費）</b><span class="small" style="display:block">我們親手製作，郵局限時掛號寄出，下單後 7 個工作天內寄出。</span></span></label>').join('');
   if(q.confirm){const w=D.sel.wish.concat(D.wishOther?[D.wishOther]:[]).join('、')||'（沒有選）';
     h+='<ul class="sum"><li><span>毛孩</span><span>'+esc(D.pet)+'（'+esc(D.sel.kind||'未選')+'）</span></li><li><span>祈福</span><span>'+esc(w)+'</span></li><li><span>信寄到</span><span>'+esc(D.email)+'</span></li><li><span>加購</span><span>'+(D.sel.letter?'實體信件 NT$390（含運費）':'無')+'</span></li><li><span>費用</span><span>'+(D.sel.letter?'NT$3,990（燈 3,600＋實體信件 390，含運費）':'NT$3,600')+'</span></li></ul>'+
@@ -269,7 +269,7 @@ function draw(){
   f.querySelectorAll('.opt[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w,k=D.sel.wish.indexOf(w);k>=0?D.sel.wish.splice(k,1):D.sel.wish.push(w);b.setAttribute('aria-pressed',k<0);save()});
   f.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{D.sel[c.dataset.t]=c.checked;save()});
   if($('a1'))$('a1').onchange=e=>{D.agree1=e.target.checked;save()};if($('a2'))$('a2').onchange=e=>{D.agree2=e.target.checked;save()};
-  if($('p_a')){showThumbs();$('p_a').onchange=e=>{const fl=e.target.files[0];D.photos.avatar=fl?URL.createObjectURL(fl):null;showThumbs()};$('p_g').onchange=e=>{D.photos.gallery=[...e.target.files].slice(0,6).map(x=>URL.createObjectURL(x));showThumbs()}}
+  if($('p_a')){showThumbs();$('p_a').onchange=async e=>{const fl=e.target.files[0];D.photos.avatar=fl?URL.createObjectURL(fl):null;D.photoData.avatar=fl?await toData(fl,520):null;showThumbs()};$('p_g').onchange=async e=>{const fls=[...e.target.files].slice(0,6);D.photos.gallery=fls.map(x=>URL.createObjectURL(x));D.photoData.gallery=(await Promise.all(fls.map(x=>toData(x,420)))).filter(Boolean);showThumbs()}}
   if($('bk'))$('bk').onclick=()=>{grab();dir=-1;i--;draw()};
 }
 function showPay(){
@@ -283,6 +283,7 @@ function showPay(){
    '<p class="small devonly" style="margin-top:10px">UI 示意：這裡之後會前往付款頁。目前按下去就視為付款成功，進入點燈儀式。</p></div>';
   $('bk').onclick=()=>{f.dataset.pay='';dir=-1;draw()};
 }
+function toData(file,max){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.78))};img.onerror=()=>res(null);img.src=u})}
 function showThumbs(){if($('ta'))$('ta').innerHTML=D.photos.avatar?'<img src="'+D.photos.avatar+'" alt="大頭貼預覽">':'';if($('tg'))$('tg').innerHTML=D.photos.gallery.map(u=>'<img src="'+u+'" alt="輪播照片預覽">').join('')}
 function grab(){f.querySelectorAll('input.fld,textarea.fld').forEach(el=>{D[el.id.replace('i_','')]=el.value.trim()});save()}
 f.addEventListener('submit',e=>{e.preventDefault();
@@ -296,7 +297,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
   dir=1;i++;draw();window.scrollTo({top:$('book').offsetTop-8,behavior:reduce?'auto':'smooth'})});
 // 四、付款後：進入獨立的點燈儀式頁
 function ritual(){
-  const order={pet:D.pet,kind:D.sel.kind,owner:D.owner,email:D.email,msg:D.msg,wish:D.sel.wish.concat(D.wishOther?[D.wishOther]:[]),letter:!!D.sel.letter};
+  const order={pet:D.pet,kind:D.sel.kind,owner:D.owner,email:D.email,msg:D.msg,wish:D.sel.wish.concat(D.wishOther?[D.wishOther]:[]),letter:!!D.sel.letter,avatar:D.photoData.avatar,gallery:D.photoData.gallery};
   try{localStorage.setItem('pl_order',JSON.stringify(order))}catch(e){}
   if(window.__noRedirect)return;
   location.href='light.html';
