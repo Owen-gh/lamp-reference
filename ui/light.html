@@ -167,6 +167,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .lv.on{opacity:1}
 .lv[hidden]{display:none}
 @media (max-height:700px){.gods{min-height:150px}#altar2{height:min(62vh,420px)}.tip3{min-height:5em}}
+.brow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.brow .go{margin-top:12px}.bprv{font:400 13px/1.6 var(--sans);color:rgba(241,217,165,.6);margin:10px 0 0;padding:0 20px}
 </style>
 </head>
 <body>
@@ -196,10 +197,11 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
   <p class="kick">祝　福</p>
   <h2>說一段祝福的話</h2>
   <div class="rule"></div>
-  <p class="lead" style="margin-top:0;font-size:16px">對著 <span class="name" style="font-size:22px" id="n2"></span>，<br>說一段約十秒的祝福。<br>出聲說，或在心裡說，都可以。</p>
+  <p class="lead" style="margin-top:0;font-size:16px">對著 <span class="name" style="font-size:22px" id="n2"></span>，<br>說一段約十秒的祝福，<br>我們會幫你錄下來。</p>
   <div class="bring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(241,217,165,.18)" stroke-width="1.6"/><circle id="bringp" cx="50" cy="50" r="46" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="289" stroke-dashoffset="289"/></svg><div class="bpt"><img id="bpimg" alt=""><span id="bpsec">10</span></div></div>
   <p class="bhint" id="bhint" aria-live="polite">&nbsp;</p>
-  <button class="go" id="bdone" type="button" hidden>說完了</button>
+  <div class="brow"><button class="go" id="brec" type="button">開始錄音</button><button class="go" id="bdone" type="button" hidden>說完了</button><button class="go sm" id="bplay" type="button" hidden>聽聽看</button><button class="go sm" id="bredo" type="button" hidden>重錄</button><button class="go sm fill" id="bok" type="button" hidden>好，繼續</button></div>
+  <p class="bprv" id="bprv">錄音只存在這支手機裡，不會上傳。</p>
   <button class="skip" id="kb2" type="button">略過</button>
  </section>
  <!-- 3 心裡想著牠 -->
@@ -344,7 +346,7 @@ $('snd').onclick=()=>{muted=!muted;$('snd').setAttribute('aria-pressed',!muted);
 /* ---------- 段落 ---------- */
 const S=[...document.querySelectorAll('.st')],dots=[...document.querySelectorAll('#steps i')];let cur=-1,timers=[];
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
-function go(n){timers.forEach(clearTimeout);timers=[];S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
+function go(n){timers.forEach(clearTimeout);timers=[];if(n!==2&&typeof recStop==='function'&&REC&&REC.mr&&REC.mr.state==='recording')recStop();S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
 const enter=[
  null,
  /* 靜心 */()=>{const br=$('breath'),bl=$('bl'),bc=$('bc');br.classList.remove('go-on');void br.offsetWidth;br.classList.add('go-on');
@@ -361,23 +363,48 @@ const enter=[
  /* 圓滿 */()=>{fin()}
 ];
 $('b0').onclick=()=>{audioInit();startDrone();setTimeout(startDrone,1500);setTimeout(startDrone,4000);bell(0,196,.12,2);go(1)};
-$('k1').onclick=()=>go(2);$('kb2').onclick=()=>go(3);$('kb3').onclick=()=>go(4);$('kb4').onclick=()=>go(5);$('kb5').onclick=()=>go(6);$('kb6').onclick=()=>go(7);$('kb7').onclick=()=>go(8);
+$('k1').onclick=()=>go(2);$('kb2').onclick=()=>{recStop();go(3)};$('kb3').onclick=()=>go(4);$('kb4').onclick=()=>go(5);$('kb5').onclick=()=>go(6);$('kb6').onclick=()=>go(7);$('kb7').onclick=()=>go(8);
 $('b5').onclick=()=>go(6);$('bwalk').onclick=()=>go(8);
 /* ---------- 獻供 ---------- */
 const picked=new Set(['flower','fruit','veg','water']);
 document.querySelectorAll('.of').forEach(b=>b.onclick=()=>{const k=b.dataset.o;picked.has(k)?picked.delete(k):picked.add(k);b.setAttribute('aria-pressed',picked.has(k));if(AC&&!muted)bell(0,880,.05,.5)});
-/* ---------- 祝福的話：約 10 秒（不錄音，只是陪著計時） ---------- */
+/* ---------- 祝福的話：約 10 秒，錄音（MediaRecorder；錄音只留在這支手機，沒有上傳） ---------- */
 const BH=['謝謝你來到我身邊','願你每天都平安健康','願你天天都開心','我好愛你'];
+let REC={blob:null,url:'',audio:null,stream:null,mr:null,run:0};
 function blessing(){
- const ring=$('bringp'),sec=$('bpsec'),hint=$('bhint'),done=$('bdone');done.hidden=true;hint.textContent='';ring.style.strokeDashoffset=289;sec.textContent='10';
- const T=reduce?6:10,t0=performance.now()+1600;let fin2=false;bell(0,392,.08,1.2);
- BH.forEach((t,i)=>later(()=>{hint.style.opacity=0;setTimeout(()=>{hint.textContent=t+'…';hint.style.opacity=1},300)},1800+i*2400));
- later(()=>{done.hidden=false},1600+5500);
- (function loop(){if(cur!==2||fin2)return;const p=Math.max(0,Math.min(1,(performance.now()-t0)/(T*1000)));ring.style.strokeDashoffset=289*(1-p);sec.textContent=String(Math.max(0,Math.ceil(T*(1-p))));
-  if(p>=1){fin2=true;finish()}else setTimeout(loop,80)})();
- function finish(){bell(0,261.6,.12,2);hint.textContent='謝謝你。牠聽到了。';done.hidden=true;later(()=>go(3),2600)}
- done.onclick=()=>{if(fin2)return;fin2=true;finish()};
+ const ring=$('bringp'),sec=$('bpsec'),hint=$('bhint');
+ ['bdone','bplay','bredo','bok'].forEach(i=>$(i).hidden=true);$('brec').hidden=false;$('bprv').hidden=false;
+ ring.style.strokeDashoffset=289;sec.textContent='10';hint.textContent='準備好了，就按「開始錄音」。';
+ if(REC.audio){REC.audio.pause();REC.audio=null}
 }
+function recStop(save){const mr=REC.mr;REC.run++;if(mr&&mr.state!=='inactive'){try{mr.stop()}catch(e){}}if(REC.stream){REC.stream.getTracks().forEach(t=>t.stop());REC.stream=null}}
+async function recStart(){
+ audioInit();const ring=$('bringp'),sec=$('bpsec'),hint=$('bhint');const my=++REC.run;
+ $('brec').hidden=true;$('bprv').hidden=true;hint.textContent='請允許使用麥克風…';
+ let stream=null,mr=null,chunks=[],okRec=false;
+ try{let late=false;const gp=navigator.mediaDevices.getUserMedia({audio:true});gp.then(st=>{if(late)st.getTracks().forEach(t=>t.stop())}).catch(()=>{});stream=await Promise.race([gp,new Promise((_,no)=>setTimeout(()=>{late=true;no(new Error('timeout'))},9000))]);
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m));
+  mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{if(my!==REC.run&&!REC._fin)return;if(chunks.length){if(REC.url)URL.revokeObjectURL(REC.url);REC.blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});REC.url=URL.createObjectURL(REC.blob)}};
+  mr.start();REC.stream=stream;REC.mr=mr;okRec=true}
+ catch(e){hint.textContent='麥克風用不了。沒關係，請直接出聲說出來。'}
+ if(my!==REC.run){if(stream)stream.getTracks().forEach(t=>t.stop());return}
+ bell(0,392,.08,1.2);if(okRec)hint.textContent='錄音中…';
+ const T=reduce?6:10,t0=performance.now();let k=0,ended=false;
+ BH.forEach((t,i)=>later(()=>{if(my===REC.run&&!ended)hint.textContent=t+'…'},2500+i*2200));
+ later(()=>{if(my===REC.run&&!ended)$('bdone').hidden=false},5000);
+ const finish=()=>{if(ended)return;ended=true;REC._fin=true;$('bdone').hidden=true;
+  if(okRec){recStop();} ring.style.strokeDashoffset=0;bell(0,261.6,.12,2);hint.textContent=okRec?'謝謝你。牠聽到了。':'謝謝你。牠聽到了。';
+  setTimeout(()=>{REC._fin=false;$('bplay').hidden=!okRec;$('bredo').hidden=false;$('bok').hidden=false},okRec?500:0)};
+ $('bdone').onclick=finish;
+ (function loop(){if(cur!==2||ended||my!==REC.run)return;const p=Math.max(0,Math.min(1,(performance.now()-t0)/(T*1000)));ring.style.strokeDashoffset=289*(1-p);sec.textContent=String(Math.max(0,Math.ceil(T*(1-p))));
+  if(p>=1)finish();else setTimeout(loop,80)})();
+}
+$('brec').onclick=recStart;
+$('bplay').onclick=()=>{if(!REC.url)return;if(REC.audio){REC.audio.pause()}REC.audio=new Audio(REC.url);REC.audio.play().catch(()=>{})};
+$('bredo').onclick=()=>{recStop();if(REC.audio){REC.audio.pause();REC.audio=null}blessing()};
+$('bok').onclick=()=>{if(REC.audio){REC.audio.pause();REC.audio=null}go(3)};
 /* ---------- 心裡想著牠：樣子與名字 ---------- */
 function think(){
  const tn=$('tname');tn.innerHTML=[...pet].map((c,i)=>'<i style="transition-delay:'+(i*700)+'ms">'+esc(c)+'</i>').join('');$('bthink').hidden=true;
