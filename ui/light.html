@@ -25,8 +25,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .snd{background:none;border:1px solid rgba(241,217,165,.35);border-radius:999px;padding:4px 14px;font:400 14px/1.6 var(--sans);color:rgba(241,217,165,.85);min-height:34px}
 /* 段落 */
 main{position:relative;z-index:5;min-height:100vh;min-height:100dvh}
-.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 26px 56px;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
-.st.on{opacity:1;visibility:visible;transition:opacity 1.6s ease .5s}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 26px 56px;opacity:0;visibility:hidden;transition:opacity 2.4s ease,visibility 0s 2.4s}
+.st.on{opacity:1;visibility:visible;transition:opacity 2.4s ease 1s}
 .kick{font:400 14px/1.6 var(--sans);letter-spacing:.5em;color:var(--gold3);margin:0 0 18px;padding-left:.5em}
 h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--gold);text-wrap:balance}
 .lead{font:400 18px/2.1 var(--serif);letter-spacing:.1em;color:rgba(241,217,165,.88);margin:18px 0 0;max-width:19em}
@@ -69,7 +69,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .string{position:absolute;left:50%;top:-6px;width:1.5px;height:calc(6% + 6px);background:linear-gradient(var(--gold3),rgba(184,138,62,.4));transform:translateX(-50%)}
 .hl{position:absolute;left:50%;top:6%;width:150px;transform:translateX(-50%);background:none;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hl:disabled{cursor:default}
-.hl.fly{transition:transform 6.4s cubic-bezier(.42,0,.22,1),opacity 2.6s 4.2s;transform:translate(-50%,-112vh) scale(.3);opacity:0;pointer-events:none}
+.hl.fly{transition:transform 10s cubic-bezier(.42,0,.22,1),opacity 4s 6.5s;transform:translate(-50%,-112vh) scale(.3);opacity:0;pointer-events:none}
 .altar .string{transition:opacity 1s}.altar.up .string{opacity:0}
 .hl img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 0 26px rgba(255,170,60,.45))}
 .hl .on{position:absolute;inset:0;opacity:0}
@@ -101,10 +101,10 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .lampfin{position:relative;width:118px;margin:0 auto 12px}
 .lampfin img{display:block;width:100%;filter:drop-shadow(0 0 30px rgba(255,170,60,.7));animation:glow 4.5s ease-in-out infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 46px rgba(255,190,90,.95))}}
-.ln{font:400 19px/2.1 var(--serif);letter-spacing:.12em;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s;margin:0}
+.ln{font:400 19px/2.1 var(--serif);letter-spacing:.12em;opacity:0;transform:translateY(8px);transition:opacity 2.8s,transform 2.8s;margin:0}
 .ln.on{opacity:1;transform:none}
 .ln b{font-weight:600;color:#FFE6A8}
-.tagbox{opacity:0;transition:opacity 1.6s;margin-top:18px}
+.tagbox{opacity:0;transition:opacity 2.8s;margin-top:18px}
 .tagbox.on{opacity:1}
 #tagimg{width:min(46vw,170px);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.55);display:block;margin:0 auto 10px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -139,46 +139,83 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .bigpt img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(60,40,10,.6)}
 @keyframes pt{50%{box-shadow:0 0 70px rgba(255,200,110,.85);transform:scale(1.03)}}
 .tname{font:600 40px/1.5 var(--serif);letter-spacing:.2em;color:#FFE6A8;text-shadow:0 0 24px rgba(255,200,110,.6);margin:6px 0;padding-left:.2em;min-height:1.5em}
-.tname i{font-style:normal;opacity:0;display:inline-block;transform:translateY(6px);transition:opacity 1.2s,transform 1.2s}
+.tname i{font-style:normal;opacity:0;display:inline-block;transform:translateY(6px);transition:opacity 2s,transform 2s}
 .tname.on i{opacity:1;transform:none}
 /* 廟 */
-.hall{--hh:min(44vh,372px);--sky1:#16213a;--sky2:#2b3e66;--glow:255,255,240;--pil1:#3a2230;--pil2:#6e4a5c;--gold:#d9a441;position:relative;width:min(390px,100%);margin:0 auto;height:var(--hh);overflow:hidden;border-radius:4px;background:radial-gradient(ellipse at 50% 38%,var(--sky2),var(--sky1) 78%);transition:opacity 1s;box-shadow:0 0 40px rgba(0,0,0,.6)}
-.hall[data-t=y]{--sky1:#0f1e3c;--sky2:#1d4a8a;--glow:140,200,255;--pil1:#1a2a58;--pil2:#3d62b0}
-.hall[data-t=t]{--sky1:#2a1410;--sky2:#6b2a1a;--glow:255,200,110;--pil1:#5a0f0b;--pil2:#c0392b}
+.hall{--txt:376px;--sky1:#16213a;--sky2:#2b3e66;--glow:255,255,240;--pil1:#3a2230;--pil2:#6e4a5c;--gold:#d9a441;position:absolute;inset:0;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 50% 30%,var(--sky2),var(--sky1) 78%);transition:opacity 2s}
+.hall[data-t=y]{--sky1:#0a1530;--sky2:#1d4a8a;--glow:140,200,255;--pil1:#14224e;--pil2:#3d62b0}
+.hall[data-t=t]{--sky1:#1e0d0a;--sky2:#6b2a1a;--glow:255,200,110;--pil1:#5a0f0b;--pil2:#c0392b}
+.hall[data-t=s]{--sky1:#05040f;--sky2:#241a4a;--glow:255,236,190}
 .hall.swap{opacity:0}
-.hceil{position:absolute;left:0;right:0;top:0;height:15%;z-index:3;background:linear-gradient(#2a1810,#4a2a1a),repeating-linear-gradient(90deg,transparent 0 22px,rgba(217,164,65,.5) 22px 24px);background-blend-mode:normal;border-bottom:3px solid var(--gold);box-shadow:0 8px 16px rgba(0,0,0,.6)}
-.hceil:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 28px,rgba(217,164,65,.35) 28px 30px),repeating-linear-gradient(0deg,transparent 0 12px,rgba(217,164,65,.22) 12px 13px)}
-.hpil{position:absolute;top:0;bottom:0;width:13%;z-index:2;background:linear-gradient(90deg,#000,var(--pil1) 14%,var(--pil2) 48%,var(--pil1) 86%,#000);box-shadow:0 0 18px rgba(0,0,0,.65)}
+.hsky,.hall[data-t=s] .hceil{display:none}
+.hall[data-t=s] .hsky{display:block;position:absolute;inset:0;z-index:0;background:
+ radial-gradient(1.5px 1.5px at 12% 14%,#fff,transparent 60%),radial-gradient(1px 1px at 28% 8%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 44% 20%,#fff,transparent 60%),radial-gradient(1px 1px at 62% 10%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 78% 18%,#fff,transparent 60%),radial-gradient(1px 1px at 90% 8%,#fff,transparent 60%),radial-gradient(1px 1px at 20% 30%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 70% 32%,#fff,transparent 60%),radial-gradient(1px 1px at 52% 36%,#fff,transparent 60%),radial-gradient(1px 1px at 8% 44%,#fff,transparent 60%),radial-gradient(1px 1px at 94% 40%,#fff,transparent 60%)}
+.hall[data-t=s] .moon{display:block;position:absolute;left:50%;top:19%;width:118px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe8,#f1e3b0 60%,#cdbd86);box-shadow:0 0 60px 20px rgba(255,236,190,.35)}
+.moon{display:none}
+.hall[data-t=s] .hpil,.hall[data-t=s] .hdrape,.hall[data-t=s] .hgod,.hall[data-t=s] .haltar,.hall[data-t=s] .hlan,.hall[data-t=s] .hrays,.hall[data-t=s] .cdl{display:none}
+.hceil{position:absolute;left:0;right:0;top:0;height:13%;z-index:3;background:linear-gradient(#2a1810,#4a2a1a);border-bottom:3px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.65)}
+.hceil:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(217,164,65,.4) 30px 32px),repeating-linear-gradient(0deg,transparent 0 14px,rgba(217,164,65,.25) 14px 15px)}
+.hpil{position:absolute;top:0;bottom:0;width:14%;z-index:2;background:linear-gradient(90deg,#000,var(--pil1) 14%,var(--pil2) 48%,var(--pil1) 86%,#000);box-shadow:0 0 22px rgba(0,0,0,.7)}
+.hpil.far{width:8%;z-index:1;filter:brightness(.55);top:6%}
+.hpil.far.l{left:15%}.hpil.far.r{right:15%}
 .hpil.l{left:0}.hpil.r{right:0}
-.hpil:before,.hpil:after{content:"";position:absolute;left:-3%;right:-3%;height:10px;background:linear-gradient(var(--gold),#8a5f1a);box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.hpil:before{top:15%}.hpil:after{bottom:11%}
-.hplq{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:5;padding:6px 20px;background:linear-gradient(#3a2210,#24140a);border:2px solid var(--gold);border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.65),inset 0 0 0 2px rgba(0,0,0,.4);font:600 20px/1.2 var(--serif);letter-spacing:.4em;padding-left:calc(20px + .4em);color:#f4d98a;text-shadow:0 0 10px rgba(255,200,110,.5);transition:opacity .8s}
+.hpil:not(.far):before,.hpil:not(.far):after{content:"";position:absolute;left:-3%;right:-3%;height:12px;background:linear-gradient(var(--gold),#8a5f1a);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.hpil:not(.far):before{top:14%}.hpil:not(.far):after{bottom:42%}
+.hdrape{position:absolute;top:12%;width:11%;height:44%;z-index:3;background:repeating-linear-gradient(90deg,#7c130f 0 6px,#a3201a 6px 12px,#8c1a14 12px 18px);opacity:.92;border-bottom:4px solid var(--gold);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.hdrape.l{left:12%;border-radius:0 0 40% 0}.hdrape.r{right:12%;border-radius:0 0 0 40%}
+.hplq{position:absolute;left:50%;top:9.5%;transform:translateX(-50%);z-index:6;padding:8px 26px 8px calc(26px + .5em);background:linear-gradient(#3a2210,#24140a);border:2px solid var(--gold);border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 0 0 2px rgba(0,0,0,.4);font:600 24px/1.2 var(--serif);letter-spacing:.5em;color:#f4d98a;text-shadow:0 0 12px rgba(255,200,110,.55);transition:opacity 1.6s}
 .hall.swap .hplq{opacity:0}
-.hhalo{position:absolute;left:50%;top:34%;width:78%;aspect-ratio:1;transform:translate(-50%,-4%);border-radius:50%;z-index:1;background:radial-gradient(closest-side,rgba(var(--glow),.55),rgba(var(--glow),.18) 55%,transparent 72%);animation:hh 6s ease-in-out infinite}
-@keyframes hh{50%{opacity:.7;transform:translate(-50%,-4%) scale(1.06)}}
-.hrays{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;opacity:.22;background:repeating-conic-gradient(from 0deg,rgba(var(--glow),.9) 0 4deg,transparent 4deg 16deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 70%);mask:radial-gradient(closest-side,#000,transparent 70%);animation:spin 80s linear infinite}
+.hhalo{position:absolute;left:50%;top:calc((100% - var(--txt)) * .5);width:min(112vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:1;background:radial-gradient(closest-side,rgba(var(--glow),.62),rgba(var(--glow),.2) 56%,transparent 74%),repeating-radial-gradient(circle,transparent 0 22px,rgba(var(--glow),.2) 22px 23px);animation:hh 9s ease-in-out infinite}
+@keyframes hh{50%{opacity:.72;transform:translate(-50%,-50%) scale(1.05)}}
+.hall[data-t=s] .hhalo{display:none}
+.hrays{position:absolute;left:50%;top:calc((100% - var(--txt)) * .5);width:190%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;opacity:.26;background:repeating-conic-gradient(from 0deg,rgba(var(--glow),.9) 0 3deg,transparent 3deg 12deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 66%);mask:radial-gradient(closest-side,#000,transparent 66%);animation:spin 140s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.hlan{position:absolute;top:15%;width:22px;height:30px;z-index:4;border-radius:40%;background:radial-gradient(circle at 50% 40%,#ffd27a,#e8821e 60%,#8a2a0a);box-shadow:0 0 22px rgba(255,170,60,.85);animation:lan 4s ease-in-out infinite}
-.hlan:before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:var(--gold)}
-.hlan.l{left:17%}.hlan.r{right:17%;animation-delay:-2s}
-@keyframes lan{50%{box-shadow:0 0 34px rgba(255,190,90,1);transform:translateY(2px)}}
-.hfloor{position:absolute;left:0;right:0;bottom:0;height:18%;z-index:2;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#4b4036 0 40px,#3a3128 40px 42px)}
-.hgod{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:4;max-height:calc(var(--hh) * .58);max-width:58%;width:auto;filter:drop-shadow(0 0 26px rgba(var(--glow),.75));transition:opacity .8s,filter .8s}
+.hlan{position:absolute;top:13%;width:24px;height:34px;z-index:4;border-radius:40%;background:radial-gradient(circle at 50% 40%,#ffd27a,#e8821e 60%,#8a2a0a);box-shadow:0 0 26px rgba(255,170,60,.9);animation:lan 6s ease-in-out infinite}
+.hlan:before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:16px;background:var(--gold)}
+.hlan.l{left:21%}.hlan.r{right:21%;animation-delay:-3s}
+@keyframes lan{50%{box-shadow:0 0 40px rgba(255,190,90,1);transform:translateY(3px)}}
+.hfloor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--txt) + 20px);z-index:2;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.6)),repeating-linear-gradient(90deg,#4b4036 0 44px,#3a3128 44px 46px)}
+.hall[data-t=s] .hfloor{background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.65)),repeating-linear-gradient(90deg,#3c3a46 0 44px,#2c2a36 44px 46px)}
+.hgod{position:absolute;left:50%;bottom:calc(var(--txt) + 34px);transform:translateX(-50%);z-index:4;height:min(calc(100% - var(--txt) - 150px),470px);width:auto;max-width:84%;filter:drop-shadow(0 0 34px rgba(var(--glow),.8));transition:opacity 1.6s,filter 1.6s}
 .hall.swap .hgod{opacity:0}
-.hall.bowed .hgod{filter:drop-shadow(0 0 42px rgba(var(--glow),1)) brightness(1.1)}
-.haltar{position:absolute;left:14%;right:14%;bottom:9%;height:15%;z-index:5}
-.haltar i{position:absolute;inset:0;border-radius:4px 4px 2px 2px;background:linear-gradient(#a3201a,#6a0f0b);border-top:4px solid var(--gold);box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.25)}
-.censer{position:absolute;left:50%;bottom:15.5%;width:44px;transform:translateX(-50%);z-index:6;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.sm{position:absolute;left:50%;bottom:26%;width:3px;height:70px;z-index:6;border-radius:3px;background:linear-gradient(transparent,rgba(255,240,220,.5),transparent);opacity:0;animation:sm 6s ease-in infinite}
-.sm1{margin-left:-8px}.sm2{margin-left:0;animation-delay:2s}.sm3{margin-left:8px;animation-delay:4s}
-@keyframes sm{0%{opacity:0;transform:translateY(0) scaleX(1)}25%{opacity:.7}100%{opacity:0;transform:translateY(-110px) translateX(14px) scaleX(5)}}
-.hgo{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;font:400 17px/1.6 var(--serif);letter-spacing:.2em;color:var(--gold);opacity:0;transition:opacity .6s;background:#05030a}
+.hall.bowed .hgod{filter:drop-shadow(0 0 54px rgba(var(--glow),1)) brightness(1.12)}
+.haltar{position:absolute;left:10%;right:10%;bottom:calc(var(--txt) + 4px);height:34px;z-index:5}
+.haltar i{position:absolute;inset:0;border-radius:4px 4px 2px 2px;background:linear-gradient(#a3201a,#6a0f0b);border-top:4px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,220,170,.25)}
+.cdl{position:absolute;bottom:calc(var(--txt) + 36px);width:9px;height:34px;z-index:6;background:linear-gradient(#f4e6c6,#d9c28a);border-radius:2px}
+.cdl:after{content:"";position:absolute;left:50%;top:-14px;width:9px;height:14px;transform:translateX(-50%);border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ffb84a 55%,transparent 75%);box-shadow:0 0 18px 6px rgba(255,190,90,.6);animation:fl 2.6s ease-in-out infinite}
+.cdl.l{left:20%}.cdl.r{right:20%}.cdl.r:after{animation-delay:-1.3s}
+@keyframes fl{50%{transform:translateX(-50%) scale(1.15,.92);opacity:.88}}
+.censer{position:absolute;left:50%;bottom:calc(var(--txt) + 22px);width:54px;transform:translateX(-50%);z-index:7;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.hall[data-t=s] .censer{width:min(44%,172px);bottom:calc(var(--txt) + 40px)}
+.sm{position:absolute;left:50%;bottom:calc(var(--txt) + 70px);width:3px;height:90px;z-index:7;border-radius:3px;background:linear-gradient(transparent,rgba(255,240,220,.55),transparent);opacity:0;animation:sm 9s ease-in infinite}
+.sm1{margin-left:-8px}.sm2{margin-left:0;animation-delay:3s}.sm3{margin-left:8px;animation-delay:6s}
+.hall[data-t=s] .sm{bottom:calc(var(--txt) + 130px);height:150px;animation-duration:12s}
+.hall[data-t=s] .sm1{margin-left:-20px}.hall[data-t=s] .sm3{margin-left:20px}
+@keyframes sm{0%{opacity:0;transform:translateY(0) scaleX(1)}25%{opacity:.7}100%{opacity:0;transform:translateY(-190px) translateX(18px) scaleX(6)}}
+.hscrim{position:absolute;left:0;right:0;bottom:0;height:calc(var(--txt) + 70px);z-index:8;background:linear-gradient(transparent,rgba(5,3,10,.82) 38%,rgba(5,3,10,.96))}
+.hgo{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;font:400 18px/1.6 var(--serif);letter-spacing:.25em;color:var(--gold);opacity:0;transition:opacity 1.4s;background:#05030a}
 .hall.swap .hgo{opacity:1}
-.intro{width:min(340px,92vw);margin:12px auto 0;min-height:13.4em;opacity:0;transition:opacity 1.2s}
+#s4h{justify-content:flex-end;padding-top:56px}
+#s4h .kick,#s4h .intro,#s4h .bows,#s4h .go,#s4h .linkk,#s4h .skip,#s4h .srcnote{position:relative;z-index:10}
+#s4h .skip,#s4h .srcnote{position:absolute}
+#s4h .kick{position:absolute;top:60px;left:0;right:0;margin:0;z-index:10;display:none}
+.bows{margin-top:10px!important}
+.bowbtn{position:relative;overflow:hidden;margin-top:8px}
+.bowbtn:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,184,102,.5) calc(var(--p) * 100%),transparent 0);transition:none}
+.bowbtn span{position:relative}
+.bowbtn[hidden]{display:none}
+.linkk{background:none;border:0;color:rgba(241,217,165,.55);font:400 13px/1 var(--sans);text-decoration:underline;min-height:36px;margin-top:2px}
+.linkk[hidden]{display:none}
+.tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
+.tp{width:76px;padding:8px 4px 6px;border:1px solid rgba(241,217,165,.35);border-radius:14px;background:rgba(241,217,165,.07);color:var(--gold);font:400 13px/1.3 var(--serif);letter-spacing:.14em;transition:opacity 1.2s,border-color .4s,background .4s,transform .4s}
+.tp img{width:100%;height:46px;object-fit:contain;display:block;margin:0 auto 4px}
+.tp:not(:disabled):hover{border-color:var(--gold2);background:rgba(226,184,102,.18);transform:translateY(-2px)}
+.tp:disabled{opacity:.3}
+.intro{width:min(340px,92vw);margin:0 auto;min-height:11.4em;opacity:0;transition:opacity 2.4s;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .intro.on{opacity:1}
-.intro b{display:block;font:600 24px/1.5 var(--serif);letter-spacing:.2em;color:#FFE6A8;padding-left:.2em}
+.intro b{display:block;font:600 25px/1.5 var(--serif);letter-spacing:.2em;color:#FFE6A8;padding-left:.2em}
 .intro em{display:block;font:400 14px/1.6 var(--sans);font-style:normal;letter-spacing:.3em;color:var(--gold3);padding-left:.3em}
-.intro p{font:400 15.5px/1.85 var(--serif);letter-spacing:.06em;color:rgba(241,217,165,.9);margin:8px 0 0;text-align:justify;text-justify:inter-character}
+  .intro p{font:400 15px/1.8 var(--serif);letter-spacing:.06em;color:rgba(241,217,165,.9);margin:8px 0 0;text-align:justify;text-justify:inter-character}
 .intro p.pray{color:var(--gold);font-weight:600;text-align:center;margin-top:10px}
 .bows{display:flex;gap:10px;justify-content:center;margin:2px 0 0}
 .bows i{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold3);transition:background .6s,box-shadow .6s}
@@ -188,15 +225,15 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .srcnote{position:absolute;left:0;right:0;bottom:calc(0px + env(safe-area-inset-bottom));font:400 11px/1.5 var(--sans);color:rgba(241,217,165,.4);margin:0;padding:0 18px}
 .clean .devonly{display:none}
 #altar2{height:min(66vh,540px)}
-.wall{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;width:min(300px,86vw);margin:10px auto 0;opacity:0;transition:opacity 1.6s}
+.wall{transition:opacity 3s;display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;width:min(300px,86vw);margin:10px auto 0;opacity:0;transition:opacity 1.6s}
 .wall.on{opacity:1}
 .wl{width:100%;opacity:.4;filter:brightness(.8)}
 .wl.mine{opacity:1;filter:drop-shadow(0 0 16px rgba(255,200,110,.9));animation:pt2 2.6s ease-in-out infinite}
 @keyframes pt2{50%{filter:drop-shadow(0 0 26px rgba(255,210,130,1))}}
-.lv{opacity:0;transition:opacity 1.6s}
+.lv{opacity:0;transition:opacity 2.6s}
 .lv.on{opacity:1}
 .lv[hidden]{display:none}
-@media (max-height:700px){.hall{--hh:min(38vh,240px)}#altar2{height:min(62vh,420px)}.intro{min-height:11.8em}.intro p{font-size:14px;line-height:1.7}.intro b{font-size:21px}#s4h .kick{display:none}#s4h .go{min-height:46px}.hplq{font-size:16px;top:10%;padding:4px 14px 4px calc(14px + .4em)}.hgod{max-height:calc(var(--hh) * .52)}}
+@media (max-height:700px){.hall{--txt:326px}#altar2{height:min(46vh,330px)}.intro{min-height:10.4em}.intro p{font-size:13.5px;line-height:1.65}.intro b{font-size:20px}#s4h .kick{display:none}#s4h .go{min-height:44px}.hplq{font-size:17px;top:8%;padding:5px 16px 5px calc(16px + .5em)}.tp{width:66px}}
 .altarhalo{position:absolute;left:50%;top:4%;width:96%;aspect-ratio:1;transform:translateX(-50%)}.altarhalo i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,140,.5),rgba(255,215,140,.15) 55%,transparent 72%);animation:hh 6s ease-in-out infinite}
 .altarplq{white-space:nowrap;position:absolute;left:50%;top:2%;transform:translateX(-50%);padding:6px 20px 6px calc(20px + .4em);background:linear-gradient(#3a2210,#24140a);border:2px solid #d9a441;border-radius:3px;font:600 18px/1.2 var(--serif);letter-spacing:.4em;color:#f4d98a;box-shadow:0 6px 14px rgba(0,0,0,.6)}
 .brow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.brow .go{margin-top:12px}.bprv{font:400 13px/1.6 var(--sans);color:rgba(241,217,165,.6);margin:10px 0 0;padding:0 20px}
@@ -248,23 +285,29 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  </section>
  <!-- 4 進廟拜神明 -->
  <section class="st" id="s4h" aria-label="拜神明">
-  <p class="kick">進　廟　拜　神　明</p>
-  <div class="hall" id="hall" data-t="g">
+  <p class="kick" id="hkick">進　廟　拜　神　明</p>
+  <div class="hall" id="hall" data-t="s">
+   <div class="hsky" aria-hidden="true"><i class="moon"></i></div>
    <div class="hceil" aria-hidden="true"></div>
+   <div class="hpil far l" aria-hidden="true"></div><div class="hpil far r" aria-hidden="true"></div>
    <div class="hpil l" aria-hidden="true"></div><div class="hpil r" aria-hidden="true"></div>
-   <div class="hplq" id="hplq">觀音殿</div>
+   <div class="hdrape l" aria-hidden="true"></div><div class="hdrape r" aria-hidden="true"></div>
+   <div class="hplq" id="hplq">天公爐</div>
    <div class="hhalo" aria-hidden="true"></div><div class="hrays" aria-hidden="true"></div>
    <i class="hlan l" aria-hidden="true"></i><i class="hlan r" aria-hidden="true"></i>
    <div class="hfloor" aria-hidden="true"></div>
    <img class="hgod" id="hgod" src="img/god_guanyin.webp" alt="">
    <div class="haltar" aria-hidden="true"><i></i></div>
+   <i class="cdl l" aria-hidden="true"></i><i class="cdl r" aria-hidden="true"></i>
    <svg class="censer" viewBox="0 0 80 60" aria-hidden="true"><path d="M14 26h52l-4 22a10 10 0 0 1-10 8H28a10 10 0 0 1-10-8z" fill="#b8814a" stroke="#6b4318" stroke-width="2"/><rect x="10" y="20" width="60" height="9" rx="4" fill="#d9a441" stroke="#6b4318" stroke-width="2"/><path d="M24 56v4M56 56v4" stroke="#6b4318" stroke-width="3"/><path d="M34 20V8M40 20V2M46 20V10" stroke="#e8c88a" stroke-width="2"/><circle cx="34" cy="8" r="2" fill="#ff7a2a"/><circle cx="40" cy="2" r="2" fill="#ff7a2a"/><circle cx="46" cy="10" r="2" fill="#ff7a2a"/></svg>
    <i class="sm sm1"></i><i class="sm sm2"></i><i class="sm sm3"></i>
-   <div class="hgo" id="hgo" aria-hidden="true">走向下一座殿堂…</div>
+   <div class="hscrim" aria-hidden="true"></div>
+   <div class="hgo" id="hgo" aria-hidden="true">緩緩走向下一處…</div>
   </div>
   <div class="intro" id="intro" aria-live="polite"><b id="in1">&nbsp;</b><em id="in2"></em><p id="in3"></p><p class="pray" id="in4"></p></div>
-  <div class="bows" id="bows" aria-hidden="true"><i></i><i></i><i></i></div>
-  <button class="go" id="bbow" type="button">雙手合十，鞠躬</button>
+  <div class="bows" id="bows" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button class="go bowbtn" id="bbow" type="button" hidden style="--p:0"><span>按住，緩緩鞠躬</span></button>
+  <button class="linkk" id="bbowk" type="button" hidden>不方便按住？直接鞠躬</button>
   <button class="go" id="bhdone" type="button" hidden>繼　續</button>
   <p class="srcnote">神明介紹依內政部全國宗教資訊網整理。<span class="devonly"><br>示意：實際供奉哪幾位，由 Pets Mur Mur 決定。</span></p>
   <button class="skip" id="kb4" type="button">略過</button>
@@ -281,7 +324,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
    <button class="of" type="button" data-o="veg" aria-pressed="true"><img src="img/alt_veg.webp" alt="">蔬菜</button>
    <button class="of" type="button" data-o="water" aria-pressed="true"><img src="img/alt_water.webp" alt="">清水</button>
   </div>
-  <button class="go" id="b5" type="button">繼　續</button>
+  <button class="go" id="b5" type="button" hidden>繼　續</button>
   <button class="skip" id="kb5" type="button">略過</button>
  </section>
  <!-- 6 放在神桌上 -->
@@ -299,7 +342,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
    <img class="oi g-flower" id="oi_garland" src="img/alt_garland.webp" alt="">
    <div class="table"><div class="top2"></div><div class="cloth"></div></div>
   </div>
-  <button class="go" id="bplace" type="button">把貢品放上去</button>
+  <div class="tray" id="tray" role="group" aria-label="貢品"></div>
   <button class="go" id="bleave" type="button" hidden>離開廟宇</button>
   <button class="skip" id="kb6" type="button">略過</button>
  </section>
@@ -383,7 +426,7 @@ $('snd').onclick=()=>{muted=!muted;$('snd').setAttribute('aria-pressed',!muted);
 /* ---------- 段落 ---------- */
 const S=[...document.querySelectorAll('.st')],dots=[...document.querySelectorAll('#steps i')];let cur=-1,timers=[];
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
-function go(n){timers.forEach(clearTimeout);timers=[];if(n!==2&&typeof recStop==='function'&&REC&&REC.mr&&REC.mr.state==='recording')recStop();S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
+function go(n){timers.forEach(clearTimeout);timers=[];if(n!==2&&typeof recStop==='function'&&REC&&REC.mr&&REC.mr.state==='recording')recStop();S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],2200)}
 const enter=[
  null,
  /* 靜心 */()=>{const br=$('breath'),bl=$('bl'),bc=$('bc');br.classList.remove('go-on');void br.offsetWidth;br.classList.add('go-on');
@@ -393,7 +436,7 @@ const enter=[
  /* 祝福的話 */()=>blessing(),
  /* 心裡想著牠 */()=>think(),
  /* 拜神明 */()=>hallStart(),
- null,
+ /* 選貢品 */()=>offersStart(),
  /* 供在神桌上 */()=>altarStart(),
  /* 離開廟宇 */()=>leaveStart(),
  /* 點燈 */()=>{startHold()},
@@ -444,51 +487,69 @@ $('bredo').onclick=()=>{recStop();if(REC.audio){REC.audio.pause();REC.audio=null
 $('bok').onclick=()=>{if(REC.audio){REC.audio.pause();REC.audio=null}go(3)};
 /* ---------- 心裡想著牠：樣子與名字 ---------- */
 function think(){
- const tn=$('tname');tn.innerHTML=[...pet].map((c,i)=>'<i style="transition-delay:'+(i*700)+'ms">'+esc(c)+'</i>').join('');$('bthink').hidden=true;
+ const tn=$('tname');tn.innerHTML=[...pet].map((c,i)=>'<i style="transition-delay:'+(i*1100)+'ms">'+esc(c)+'</i>').join('');$('bthink').hidden=true;
  requestAnimationFrame(()=>requestAnimationFrame(()=>tn.classList.add('on')));
- bell(0,261.6,.08,1.6);later(()=>{$('bthink').hidden=false},reduce?800:6500);
+ bell(0,261.6,.08,1.6);later(()=>{$('bthink').hidden=false},reduce?800:10000);
  $('bthink').onclick=()=>go(4);
 }
 /* ---------- 進廟拜神明：三位依序拜，不跳過 ---------- */
-let bowN=0;
-// 神明介紹依內政部全國宗教資訊網（觀世音、福德正神、藥師佛條目）整理；順序：觀音先，再藥師，再福德正神
+let bowN=0,bowP=0,bowHold=false,bowIv=0,bowBusy=false;
+// 神明介紹依內政部全國宗教資訊網（玉皇大帝、觀世音菩薩、藥師佛、福德正神條目）整理；順序：先天公爐，再三座殿堂
 const DEITY=[
- {img:'img/god_guanyin.webp',hall:'觀音殿',th:'g',name:'觀世音菩薩',epi:'大慈大悲',intro:'源自印度的菩薩。依《法華經・普門品》，能隨眾生所需，化現種種形相，救度苦難。在臺灣，是最受人敬奉的神明之一，民間親切地稱「觀音媽」。',pray:n=>'雙手合十，稟告：這是 '+n+'，今天來為牠點一盞燈。'},
+ {img:'',hall:'天公爐',th:'s',name:'天公',epi:'玉皇上帝・以香爐代表',intro:'天公，就是玉皇大帝，是民間信仰中最尊貴的神。祂無形無像，所以不立神像，只用一座香爐代表。進廟參拜，多半先向天公爐行禮。',pray:n=>'面向天空，雙手合十，稟告：這是 '+n+'，今天來為牠點一盞燈。'},
+ {img:'img/god_guanyin.webp',hall:'觀音殿',th:'g',name:'觀世音菩薩',epi:'大慈大悲',intro:'源自印度的菩薩。依《法華經・普門品》，能隨眾生所需，化現種種形相，救度苦難。在臺灣，是最受人敬奉的神明之一，民間親切地稱「觀音媽」。',pray:n=>'雙手合十，稟告：願 '+n+' 平安喜樂。'},
  {img:'img/god_yaoshi.webp',hall:'藥師殿',th:'y',name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
  {img:'img/god_tudi.webp',hall:'福德祠',th:'t',name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
 ];
-function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;$('hgod').src=d.img;$('hplq').textContent=d.hall;h.classList.remove('bowed')}
-function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on')}
+function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;if(d.img)$('hgod').src=d.img;$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
+function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on');
+ // 先讓人把介紹讀完，過一會兒才出現鞠躬鈕
+ bowP=0;$('bbow').style.setProperty('--p',0);$('bbow').hidden=true;$('bbowk').hidden=true;
+ later(()=>{$('bbow').hidden=false;$('bbowk').hidden=false},reduce?600:7000)}
 function hallStart(){
- bowN=0;setHall(0);$('hall').classList.remove('swap');
- [...$('bows').children].forEach(x=>x.classList.remove('on'));$('bbow').hidden=false;$('bhdone').hidden=true;$('bbow').textContent='雙手合十，鞠躬';
+ bowN=0;bowBusy=false;setHall(0);$('hall').classList.remove('swap');
+ [...$('bows').children].forEach(x=>x.classList.remove('on'));$('bhdone').hidden=true;
  showIntro(0);bell(0,196,.1,2);
 }
-$('bbow').onclick=()=>{audioInit();if(bowN>=3||$('hall').classList.contains('swap'))return;
- $('hall').classList.add('bowed');bell(0,261.6,.13,2);bell(.25,392,.05,1.2);navigator.vibrate&&!reduce&&navigator.vibrate(20);
- $('bows').children[bowN].classList.add('on');bowN++;
- if(bowN<3){$('bbow').disabled=true;$('intro').classList.remove('on');
-  later(()=>{$('hall').classList.add('swap')},900);
-  later(()=>{setHall(bowN);bell(0,196,.08,1.6)},2300);
-  later(()=>{$('hall').classList.remove('swap');showIntro(bowN);$('bbow').disabled=false},3300)}
- else{$('in1').textContent='三位神明，都拜過了。';$('in2').textContent='';$('in3').textContent='';$('in4').textContent='';$('bbow').hidden=true;later(()=>{$('bhdone').hidden=false},900)}};
+function bowDone(){
+ if(bowBusy)return;bowBusy=true;bowHold=false;clearInterval(bowIv);$('bbow').style.setProperty('--p',1);
+ $('hall').classList.add('bowed');bell(0,261.6,.13,2.6);bell(.4,392,.05,1.4);navigator.vibrate&&!reduce&&navigator.vibrate(20);
+ $('bows').children[bowN].classList.add('on');bowN++;$('bbow').hidden=true;$('bbowk').hidden=true;
+ if(bowN<DEITY.length){$('intro').classList.remove('on');
+  later(()=>{$('hall').classList.add('swap')},2200);
+  later(()=>{setHall(bowN);bell(0,196,.08,1.8)},4600);
+  later(()=>{$('hall').classList.remove('swap');showIntro(bowN);bowBusy=false},6200)}
+ else{later(()=>{$('in1').textContent='都拜過了。';$('in2').textContent='';$('in3').textContent='謝謝天公與三位神明，願祂們看見你的心意。';$('in4').textContent='';$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on')},1800);later(()=>{$('bhdone').hidden=false},6500)}}
+function bowTick(){if(bowBusy)return;bowP=Math.max(0,Math.min(1,bowP+(bowHold?.05/3.2:-.05/1.2)));$('bbow').style.setProperty('--p',bowP);if(bowP>=1)bowDone()}
+function bowStart(e){if(bowBusy||$('bbow').hidden)return;e&&e.preventDefault();audioInit();bowHold=true;clearInterval(bowIv);bowIv=setInterval(bowTick,50)}
+function bowStop(){bowHold=false}
+$('bbow').onpointerdown=bowStart;$('bbow').onpointerup=bowStop;$('bbow').onpointerleave=bowStop;$('bbow').onpointercancel=bowStop;$('bbow').oncontextmenu=e=>e.preventDefault();
+$('bbow').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)bowStart(e)};$('bbow').onkeyup=bowStop;
+$('bbowk').onclick=()=>{audioInit();bowDone()};
 $('bhdone').onclick=()=>go(5);
 /* ---------- 把貢品放上神桌 ---------- */
-const GROUPS=[['flower',['oi_lilyL','oi_lilyR','oi_flower','oi_garland']],['fruit',['oi_tower','oi_fruit']],['veg',['oi_veg']],['water',['oi_water']]];
+const GROUPS=[['flower','鮮花','img/alt_lily.webp',['oi_lilyL','oi_lilyR','oi_flower','oi_garland']],['fruit','水果','img/alt_tower.webp',['oi_tower','oi_fruit']],['veg','蔬菜','img/alt_veg.webp',['oi_veg']],['water','清水','img/alt_water.webp',['oi_water']]];
+let placedN=0,needN=0,placing=false;
+function offersStart(){$('b5').hidden=true;later(()=>{$('b5').hidden=false},reduce?600:5000)}
 function altarStart(){
- document.querySelectorAll('.oi').forEach(e=>e.classList.remove('on'));$('bplace').hidden=false;$('bleave').hidden=true;
- $('tip6').innerHTML='把貢品，<br>一樣一樣，放在神明的桌上。<small>神明在看著。</small>';
+ document.querySelectorAll('.oi').forEach(e=>e.classList.remove('on'));$('bleave').hidden=true;placedN=0;placing=false;
+ const list=GROUPS.filter(g=>picked.has(g[0]));needN=list.length;
+ $('tray').innerHTML=list.map(g=>'<button class="tp" type="button" data-k="'+g[0]+'"><img src="'+g[2]+'" alt="">'+g[1]+'</button>').join('');
+ $('tip6').innerHTML=needN?'把貢品，一樣一樣，<br>輕輕放在神明的桌上。<small>不必急，慢慢來。</small>':'沒有選貢品也沒關係。<small>心意到了就好。</small>';
+ $('tray').querySelectorAll('.tp').forEach(b=>b.onclick=()=>placeOne(b));
+ if(!needN)later(()=>{$('bleave').hidden=false},2500);
 }
-$('bplace').onclick=()=>{audioInit();$('bplace').hidden=true;let t=0;
- GROUPS.forEach(([k,ids])=>{if(!picked.has(k))return;ids.forEach((id,j)=>{setTimeout(()=>{$(id).classList.add('on');if(j===0)bell(0,1046.5,.06,.6)},t+j*260)});t+=900});
- setTimeout(()=>{$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>';bell(0,261.6,.1,2);$('bleave').hidden=false},t+1200)};
+function placeOne(btn){if(placing)return;audioInit();placing=true;btn.disabled=true;const g=GROUPS.find(x=>x[0]===btn.dataset.k);
+ g[3].forEach((id,j)=>setTimeout(()=>{$(id).classList.add('on');if(j===0)bell(0,1046.5,.06,.7)},j*700));
+ setTimeout(()=>{placing=false;placedN++;
+  if(placedN>=needN){$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>';bell(0,261.6,.1,2.2);later(()=>{$('bleave').hidden=false},3500)}else $('tip6').innerHTML='再一樣。<small>慢慢放。</small>'},g[3].length*700+1800)}
 $('bleave').onclick=()=>go(7);
 /* ---------- 離開廟宇、走去旁邊的燈 ---------- */
 function leaveStart(){
  const wl=$('wall');wl.innerHTML=Array.from({length:10},(_,i)=>'<img class="wl'+(i===2?' mine':'')+'" src="img/lamp_'+(i===2?'on':'off')+'_d.webp" alt="" style="--d:'+(i*120)+'ms">').join('');
  document.querySelectorAll('.lv').forEach(e=>e.classList.remove('on'));
- later(()=>$('lv1').classList.add('on'),200);later(()=>$('lv2').classList.add('on'),2600);later(()=>$('wall').classList.add('on'),4200);later(()=>$('lv3').classList.add('on'),6200);
- later(()=>{$('bwalk').hidden=false;$('bwalk').classList.add('on')},reduce?800:8200);$('bwalk').hidden=true;bell(0,196,.1,2.4);
+ later(()=>$('lv1').classList.add('on'),400);later(()=>$('lv2').classList.add('on'),4400);later(()=>$('wall').classList.add('on'),7600);later(()=>$('lv3').classList.add('on'),11200);
+ later(()=>{$('bwalk').hidden=false;$('bwalk').classList.add('on')},reduce?800:15000);$('bwalk').hidden=true;bell(0,196,.1,2.4);
 }
 /* ---------- 點燈 ---------- */
 let flying=false,SKY=[],TR=[];
@@ -497,7 +558,7 @@ let H={p:0,holding:false,done:false,ready:false,P:[],tc:0,snd:null,vib:0,fz:null
 const hl=$('hl'),hon=$('hon');
 function startHold(){
  $('tip2').innerHTML='走到燈前。<small>想著 '+esc(pet)+'。</small>';
- later(()=>{$('tip2').innerHTML='按住燈，十秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>';hl.disabled=false;H.ready=true},reduce?400:3200);
+ later(()=>{$('tip2').innerHTML='按住燈，十秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>';hl.disabled=false;H.ready=true},reduce?400:5200);
 }
 const HM=[[0,'繼續按住，想著牠。'],[.3,'心裡的光，正在聚起來。'],[.6,'快了，再一下。'],[.85,'就快亮了。']];let hmI=-1;
 function hstart(e){if(!H.ready||H.done)return;e&&e.preventDefault();H.holding=true;audioInit();riseStart()}
@@ -508,13 +569,13 @@ $('k4').onclick=()=>{if(H.done)return;H.ready=true;H.p=1;lit()};
 function lit(){if(H.done)return;H.done=true;H.holding=false;hstop();H.tc=performance.now();$('tip2').innerHTML='&nbsp;';
  bell(0,1046.5,.2,1.3);bell(.22,1568,.12,1.2);bell(.5,2093,.07,1);bell(0,261.6,.16,2.2);droneTo(.5,2);
  navigator.vibrate&&!reduce&&navigator.vibrate([30,40,70]);hl.disabled=true;$('plaque').classList.add('lit');
- later(()=>{$('tip2').innerHTML='燈，亮了。'},900);
- if(reduce){later(()=>go(9),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},3000);later(()=>{flying=false},9600);later(()=>go(9),10400)}}
+ later(()=>{$('tip2').innerHTML='燈，亮了。'},1600);
+ if(reduce){later(()=>go(9),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},5000);later(()=>{flying=false},15500);later(()=>go(9),17000)}}
 /* ---------- 圓滿 ---------- */
 function fin(){
- const gl=$('gal');gl.innerHTML=gallery.slice(0,5).map((u,i)=>'<div class="pl" style="--r:'+[-4,3,-2,4,-3][i]+'deg"><img alt="" src="'+u+'"></div>').join('');gl.querySelectorAll('.pl').forEach((e,i)=>later(()=>e.classList.add('on'),7800+i*500));
-['f1','f2','f1b','f3','f4'].forEach((id,i)=>later(()=>$(id).classList.add('on'),i*1900));
- later(()=>{$('tagbox').classList.add('on');makeTag()},10600);
+ const gl=$('gal');gl.innerHTML=gallery.slice(0,5).map((u,i)=>'<div class="pl" style="--r:'+[-4,3,-2,4,-3][i]+'deg"><img alt="" src="'+u+'"></div>').join('');gl.querySelectorAll('.pl').forEach((e,i)=>later(()=>e.classList.add('on'),14000+i*900));
+['f1','f2','f1b','f3','f4'].forEach((id,i)=>later(()=>$(id).classList.add('on'),i*3400));
+ later(()=>{$('tagbox').classList.add('on');makeTag()},21000);
  try{O.lit=true;if(!DEMO)localStorage.setItem('pl_order',JSON.stringify(O))}catch(e){}}
 let tagURL='';
 const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
@@ -580,12 +641,12 @@ const st=QS.get('st');if(st!==null){const n=+st;if(n===8){const hp=QS.get('hp');
  S.forEach(s=>{s.style.transition='none'});go(n);
  setTimeout(()=>{S.forEach(s=>s.style.transition='');
   if(n===3){document.querySelectorAll('#tname i').forEach(e=>e.style.transitionDelay='0s');$('bthink').hidden=false}
-  if(n===4){const k=Math.min(2,+(QS.get('bow')||0));bowN=k;setHall(k);showIntro(k);[...$('bows').children].forEach((x,i)=>x.classList.toggle('on',i<k))}
-  if(n===6){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));$('bplace').hidden=true;$('bleave').hidden=false;$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>'}
+  if(n===4){const k=Math.min(3,+(QS.get('bow')||0));bowN=k;setHall(k);showIntro(k);[...$('bows').children].forEach((x,i)=>x.classList.toggle('on',i<k));setTimeout(()=>{$('bbow').hidden=false},100)}
+  if(n===6){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));$('tray').querySelectorAll('.tp').forEach(b=>b.disabled=true);$('bleave').hidden=false;$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>'}
   if(n===7){document.querySelectorAll('.lv').forEach(e=>e.classList.add('on'));$('bwalk').hidden=false}
   if(n===8){if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，十秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}
   if(n===9){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}
- },1600)}
+ },3600)}
 </script>
 </body>
 </html>
