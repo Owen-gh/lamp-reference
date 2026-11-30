@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D 追思館原型（100 隻示範）</title>
+<style>
+/* Layout: one column. Search and hall tabs on top, the hall canvas, a small hall map, then the caption panel with the candle button. */
+:root{--bg:#faf9f6;--fg:#252a2b;--muted:#5f6a6c;--line:#e0e3df;--accent:#2f6f5e;--accent-fg:#fff;--card:#fff;--soft:#e8f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#171c1d;--fg:#e8ecea;--muted:#a3b0ad;--line:#334041;--accent:#6fc0a8;--accent-fg:#10201b;--card:#1f2627;--soft:#1f2c29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-inline:16px}
+.col{max-width:1000px;margin:0 auto;padding-block:18px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+input[type=search]{flex:1 1 200px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);font:500 15px inherit;font-family:inherit;cursor:pointer}
+button.pri{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.halls{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.halls button{min-height:40px;min-width:44px;padding:0 10px}
+.halls button[aria-current=true]{background:var(--accent);color:var(--accent-fg)}
+canvas{display:block;width:100%;border-radius:16px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer}
+.map{position:relative;height:30px;margin-top:8px;background:var(--soft);border-radius:999px;cursor:pointer}
+.map i{position:absolute;top:10px;width:10px;height:10px;border-radius:50%;background:#b9c9bf;transform:translateX(-50%)}
+.map i.lit{background:#f0a030}
+.map i.sel{outline:2px solid var(--accent)}
+.map b{position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:var(--accent);transform:translateX(-50%);transition:left .05s linear}
+.panel{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:12px;min-height:96px}
+.panel b.n{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+  <h1>3D 追思館原型</h1>
+  <p class="muted">示範用：100 隻都是假的示意毛孩。小貓是用客戶畫風生成的圖，站在 3D 場景裡。重點是「找得到、不累」。</p>
+  <div class="bar">
+    <input id="q" type="search" list="names" placeholder="輸入毛孩名字，直接走到牠面前（例：示意毛孩 77）" aria-label="搜尋毛孩">
+    <datalist id="names"></datalist>
+    <button id="go" class="pri" type="button">找牠</button>
+    <button id="swap" type="button">換成小狗</button>
+  </div>
+  <div class="halls" id="halls" role="group" aria-label="選擇展廳"></div>
+  <canvas id="c" tabindex="0" aria-label="追思館，點地板可以讓小貓走過去"></canvas>
+  <div class="map" id="map" aria-label="這個展廳的位置圖，點一下可以走過去"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+  <p class="muted">家長從分享連結進來，會直接站在自己的毛孩前面（例：網址後面加 ?pet=37）。逛逛的人可以走路，走很遠時會自動加速。電腦：方向鍵或 A／D、空白鍵；手機：點地板、點相框。</p>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const N=100,PER=10,HALLS=N/PER,GAP=150,PAD=230,WORLD=PAD*2+GAP*(PER-1),U=110;
+const NAMES=Array.from({length:N},(_,i)=>'示意毛孩 '+(i+1));
+const candles=new Array(N).fill(0);candles[2]=5;candles[36]=3;candles[76]=8;
+const cv=document.getElementById('c'),panel=document.getElementById('panel');
+let sprite=null,spriteName='cat',hall=0,sel=-1,travelMs=0;
+const P={x:120,target:null,dir:1,walking:false,t:0,pending:null,spd:150};
+const fx=i=>PAD+(i%PER)*GAP, idx=h=>h*PER, X3=px=>(px-WORLD/2)/U;
+
+// ---------- three 場景 ----------
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color('#efe4d0');scene.fog=new THREE.Fog('#efe4d0',9,22);
+const camera=new THREE.PerspectiveCamera(50,1.78,0.1,60);
+scene.add(new THREE.HemisphereLight(0xfff4e0,0x8a6a3f,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,0.55);sun.position.set(2,6,5);scene.add(sun);
+function cvTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+// 地板
+const floorTex=cvTex(512,512,(g,w,h)=>{g.fillStyle='#c4a275';g.fillRect(0,0,w,h);for(let i=0;i<8;i++){g.fillStyle=i%2?'#b99968':'#c9a97c';g.fillRect(0,i*64,w,64);g.fillStyle='rgba(60,40,20,.25)';g.fillRect(0,i*64,w,2)}});
+floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(14,3);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(WORLD/U+8,8),new THREE.MeshStandardMaterial({map:floorTex,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,1.5);scene.add(floor);
+// 牆
+const wallTex=cvTex(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f6efe2');gr.addColorStop(1,'#eadcc3');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(WORLD/U+8,6),new THREE.MeshBasicMaterial({map:wallTex}));wall.position.set(0,3,-0.7);scene.add(wall);
+const base=new THREE.Mesh(new THREE.BoxGeometry(WORLD/U+8,0.22,0.12),new THREE.MeshStandardMaterial({color:'#d9c6a5'}));base.position.set(0,0.11,-0.62);scene.add(base);
+// 貓
+const catMat=new THREE.SpriteMaterial({transparent:true,depthWrite:false});
+const cat=new THREE.Sprite(catMat);cat.center.set(0.5,0);scene.add(cat);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.5,24),new THREE.MeshBasicMaterial({color:0x3c2814,transparent:true,opacity:.25,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,0.45,1);scene.add(shadow);
+function makeSprite(img){const c=document.createElement('canvas'),k=300,sc=k/Math.max(img.width,img.height);c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),a=d.data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4,m=Math.min(a[i],a[i+1],a[i+2]);if(m>238)a[i+3]=0;else if(m>205)a[i+3]=Math.round((238-m)/33*255);if(a[i+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}g.putImageData(d,0,0);const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o}
+function load(n){spriteName=n;const im=new Image();im.onload=()=>{sprite=makeSprite(im);const t=new THREE.CanvasTexture(sprite);t.colorSpace=THREE.SRGBColorSpace;catMat.map=t;catMat.needsUpdate=true}; im.src=n+'.png'}
+// 展廳物件（每次換廳重建，只有 10 組）
+let hallGroup=null,hallObjs=[];
+const glowTex=cvTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,210,110,.95)');r.addColorStop(1,'rgba(255,210,110,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+function frameTex(name){return cvTex(256,300,(g,w,h)=>{g.fillStyle='#8a6a3f';g.beginPath();g.roundRect(0,0,w,h,16);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.roundRect(18,18,w-36,h-36,8);g.fill();g.fillStyle='#dfe8e2';g.beginPath();g.arc(w/2,125,62,0,7);g.fill();g.fillStyle='#b9c9bf';g.beginPath();g.arc(w/2,108,24,0,7);g.fill();g.beginPath();g.ellipse(w/2,168,44,28,0,Math.PI,0);g.fill();g.fillStyle='#5f5240';g.font='600 22px sans-serif';g.textAlign='center';g.fillText(name,w/2,240)})}
+function doorTex(label){return cvTex(256,128,(g,w,h)=>{g.fillStyle='#7d6240';g.fillRect(0,0,w,h);g.fillStyle='#e9d9b8';g.font='600 30px sans-serif';g.textAlign='center';g.fillText(label,w/2,76)})}
+function rebuildHall(){
+  if(hallGroup){scene.remove(hallGroup);hallGroup.traverse(o=>{if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}if(o.geometry)o.geometry.dispose()})}
+  hallGroup=new THREE.Group();hallObjs=[];scene.add(hallGroup);
+  const s0=idx(hall);
+  for(let k=0;k<PER;k++){const i=s0+k,x=X3(fx(i));
+    const hl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.62),new THREE.MeshBasicMaterial({color:'#2f6f5e'}));hl.position.set(x,2.55,-0.62);hl.visible=false;hallGroup.add(hl);
+    const fr=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.46),new THREE.MeshBasicMaterial({map:frameTex(NAMES[i])}));fr.position.set(x,2.55,-0.58);fr.userData.i=i;hallGroup.add(fr);
+    const cb=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.26,16),new THREE.MeshStandardMaterial({color:'#7d6240'}));cb.position.set(x,0.13,0.05);hallGroup.add(cb);
+    const cd=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,0.4,14),new THREE.MeshStandardMaterial({color:'#f4efe6'}));cd.position.set(x,0.46,0.05);hallGroup.add(cd);
+    const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));fl.position.set(x,0.78,0.08);fl.scale.set(0.9,0.9,1);hallGroup.add(fl);
+    const fm=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,10),new THREE.MeshBasicMaterial({color:'#ffb43c'}));fm.scale.set(1,1.6,1);fm.position.set(x,0.72,0.05);hallGroup.add(fm);
+    hallObjs.push({i,hl,fr,fl,fm})}
+  const door=(px,label)=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.9),new THREE.MeshBasicMaterial({map:doorTex(label)}));d.position.set(X3(px),0.95,-0.55);hallGroup.add(d)};
+  if(hall>0)door(38,'← 第 '+hall+' 廳');if(hall<HALLS-1)door(WORLD-38,'第 '+(hall+2)+' 廳 →');
+}
+function fit(){const w=cv.parentElement.clientWidth,h=Math.round(w*0.56);cv.style.height=h+'px';renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+let flick=0;
+function draw(dt){
+  const x3=X3(P.x),bob=P.walking?Math.abs(Math.sin(P.t))*0.09:0,tilt=P.walking?Math.sin(P.t)*0.05:0;
+  if(sprite){const h=1.25,w=sprite.width/sprite.height*h;cat.scale.set((P.dir<0?-1:1)*w,h,1);cat.position.set(x3,bob,1.1);catMat.rotation=tilt}
+  shadow.position.set(x3,0.01,1.12);shadow.scale.set(0.9,0.4,1);
+  const lim=WORLD/2/U-2.6,cx=Math.max(-lim,Math.min(lim,x3));camera.position.x+=(cx-camera.position.x)*Math.min(1,dt*6);camera.position.set(camera.position.x,2.15,5.6);camera.lookAt(camera.position.x,1.55,0);
+  flick+=dt;for(const o of hallObjs){const on=candles[o.i]>0,near=Math.abs(fx(o.i)-P.x)<85;o.fl.visible=on;o.fm.visible=on;if(on){const f=1+Math.sin(flick*8+o.i)*0.1;o.fl.scale.set(0.9*f,0.9*f,1);o.fm.scale.set(1,1.6*f,1)}o.hl.visible=(o.i===sel||near)}
+  renderer.render(scene,camera)}
+
+// ---------- 導覽（與 2D v2 相同）----------
+const $=id=>document.getElementById(id);
+const hallsEl=$('halls');
+for(let h=0;h<HALLS;h++){const b=document.createElement('button');b.type='button';b.textContent=(h*PER+1)+'–'+(h*PER+PER);b.onclick=()=>enterHall(h,'left');hallsEl.appendChild(b)}
+const dl=$('names');NAMES.forEach(n=>{const o=document.createElement('option');o.value=n;dl.appendChild(o)});
+function paintHalls(){[...hallsEl.children].forEach((b,i)=>b.setAttribute('aria-current',i===hall))}
+function paintMap(){const m=$('map');m.innerHTML='';for(let i=0;i<PER;i++){const e=document.createElement('i'),p=idx(hall)+i;e.style.left=(fx(p)/WORLD*100)+'%';if(candles[p])e.className='lit';if(p===sel)e.classList.add('sel');m.appendChild(e)}const b=document.createElement('b');b.id='me';m.appendChild(b);moveMe()}
+function moveMe(){const b=$('me');if(b)b.style.left=(P.x/WORLD*100)+'%'}
+$('map').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect();walkTo((e.clientX-r.left)/r.width*WORLD)});
+function enterHall(h,side){hall=h;P.target=null;P.pending=null;P.x=side==='left'?100:WORLD-100;P.dir=side==='left'?1:-1;paintHalls();paintMap();rebuildHall();info('第 '+(h*PER+1)+'–'+(h*PER+PER)+' 隻的展廳。走近相框，或直接搜尋名字。')}
+function jumpTo(i){const h=Math.floor(i/PER);if(h!==hall){hall=h;P.x=Math.max(100,fx(i)-300);paintHalls();rebuildHall()}sel=i;paintMap();walkTo(fx(i),()=>show(i))}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function find(){const v=$('q').value.trim();let i=NAMES.findIndex(n=>n===v);if(i<0){const m=v.match(/\d+/);if(m){const k=+m[0]-1;if(k>=0&&k<N)i=k}}if(i<0){info('找不到「'+esc(v)+'」。可以試試輸入 1 到 '+N+' 的號碼。');return}jumpTo(i)}
+$('go').onclick=find;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
+function info(h){panel.innerHTML=h}
+function show(i){sel=i;paintMap();info('<b class="n">'+NAMES[i]+'</b>　<span class="muted">已有 '+candles[i]+' 支蠟燭</span><br>這裡會放家長上傳的照片、毛孩的名字，和想說的話。<br><button class="pri" id="lt" type="button" style="margin-top:8px">為牠點一支蠟燭</button>');$('lt').onclick=()=>{candles[i]++;show(i)}}
+function nearFrame(){const s=idx(hall);for(let i=s;i<s+PER;i++)if(Math.abs(fx(i)-P.x)<85)return i;return -1}
+function interact(){const i=nearFrame();if(i>=0)show(i);else info('這裡沒有相框。走到相框旁邊，或用上面的搜尋。')}
+function walkTo(x,then){x=Math.max(60,Math.min(WORLD-60,x));P.target=x;P.pending=then||null;P.spd=Math.max(150,Math.abs(x-P.x)/1.2)}
+const keys={left:false,right:false};
+function step(dt){let mv=(keys.right?1:0)-(keys.left?1:0);
+  if(mv){P.target=null;P.pending=null;P.x+=mv*150*dt;P.dir=mv}
+  else if(P.target!=null){const d=P.target-P.x;if(Math.abs(d)<=P.spd*dt){P.x=P.target;P.target=null;if(P.pending){const f=P.pending;P.pending=null;f()}}else{P.dir=Math.sign(d);P.x+=P.dir*P.spd*dt;travelMs+=dt*1000}}
+  P.walking=!!mv||P.target!=null;if(P.walking)P.t+=dt*9*(P.spd>200?1.6:1);else P.t=0;
+  if(P.x<=62&&hall>0&&!P.target&&mv<0)enterHall(hall-1,'right');else if(P.x>=WORLD-62&&hall<HALLS-1&&!P.target&&mv>0)enterHall(hall+1,'left');
+  P.x=Math.max(60,Math.min(WORLD-60,P.x));moveMe()}
+let last=0;function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;step(dt);draw(dt);requestAnimationFrame(loop)}
+addEventListener('keydown',e=>{if(document.activeElement.tagName==='INPUT')return;if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){keys.left=true;e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){keys.right=true;e.preventDefault()}else if((e.key===' '||e.key==='Enter')&&document.activeElement.tagName!=='BUTTON'){interact();e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false});
+// 點 3D 場景：先看有沒有點到相框，沒有就當作點地板
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,camera);
+  const fh=ray.intersectObjects(hallObjs.map(o=>o.fr))[0];if(fh){jumpTo(fh.object.userData.i);return}
+  const gh=ray.intersectObject(floor)[0];if(gh)walkTo(gh.point.x*U+WORLD/2)});
+$('swap').onclick=function(){load(spriteName==='cat'?'dog':'cat');this.textContent=spriteName==='cat'?'換成小狗':'換成小貓'};
+addEventListener('resize',fit);
+fit();load('cat');
+const pet=+(new URLSearchParams(location.search).get('pet')||0);
+if(pet>=1&&pet<=N){const i=pet-1;hall=Math.floor(i/PER);paintHalls();rebuildHall();P.x=fx(i)-110;sel=i;paintMap();show(i);$('q').value=NAMES[i]}
+else{paintHalls();rebuildHall();paintMap();info('歡迎。可以搜尋名字，或選一個展廳逛逛。')}
+requestAnimationFrame(loop);
+window.__s={renderer,P,step,draw,walkTo,jumpTo,find,show,interact,enterHall,keys,N,PER,WORLD,fx,candles,THREE,scene,get hall(){return hall},get sel(){return sel},get sprite(){return !!sprite},get travelMs(){return travelMs},set travelMs(v){travelMs=v},get objs(){return hallObjs.length}};
+</script>
+</body>
+</html>
