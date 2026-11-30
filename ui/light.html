@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
 /* 頂欄 */
 .top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 10px}
-.steps{display:flex;gap:10px;align-items:center}
+.steps{display:flex;gap:7px;align-items:center}
 .steps i{display:block;width:9px;height:13px;border-radius:5px 5px 6px 6px;background:rgba(241,217,165,.18);transition:background .8s,box-shadow .8s}
 .steps i.on{background:var(--gold2);box-shadow:0 0 10px rgba(226,184,102,.8)}
 .snd{background:none;border:1px solid rgba(241,217,165,.35);border-radius:999px;padding:4px 14px;font:400 14px/1.6 var(--sans);color:rgba(241,217,165,.85);min-height:34px}
@@ -129,11 +129,49 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .cbar{width:min(260px,70vw);height:2px;background:rgba(241,217,165,.18);margin:34px auto 0;border-radius:2px;overflow:hidden}
 .cbar i{display:block;height:100%;width:0;background:var(--gold2)}
 .cend{font:400 19px/2 var(--serif);letter-spacing:.14em;color:var(--gold);margin:22px 0 0;min-height:4em}
+.bring{position:relative;width:150px;height:150px;margin:18px auto 0}
+.bring svg{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px)}
+.bpt{position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#1b1530;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(255,200,110,.35)}
+.bpt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.bpt span{position:relative;font:600 44px/1 var(--serif);color:#FFE6A8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.bhint{font:400 19px/1.9 var(--serif);letter-spacing:.12em;margin:18px 0 0;min-height:2em;transition:opacity .35s;color:var(--gold)}
+.bigpt{width:156px;height:156px;border-radius:50%;padding:5px;margin:0 auto;background:linear-gradient(135deg,#e7c47c,#a97a2c 55%,#d9b25f);animation:pt 4.6s ease-in-out infinite;box-shadow:0 0 44px rgba(255,200,110,.5)}
+.bigpt img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(60,40,10,.6)}
+@keyframes pt{50%{box-shadow:0 0 70px rgba(255,200,110,.85);transform:scale(1.03)}}
+.tname{font:600 40px/1.5 var(--serif);letter-spacing:.2em;color:#FFE6A8;text-shadow:0 0 24px rgba(255,200,110,.6);margin:6px 0;padding-left:.2em;min-height:1.5em}
+.tname i{font-style:normal;opacity:0;display:inline-block;transform:translateY(6px);transition:opacity 1.2s,transform 1.2s}
+.tname.on i{opacity:1;transform:none}
+/* 廟 */
+.hall{position:relative;width:min(356px,94vw);margin:6px auto 0;padding-bottom:6px}
+.roof{height:38px;margin:0 2%;background:linear-gradient(#b4281f,#7c130f);border-bottom:6px solid #d9a441;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.gods{display:flex;justify-content:center;align-items:flex-end;gap:2px;padding:12px 4px 0;background:linear-gradient(#2a1620,#4a1c1a 60%,#6b2a1e);border-left:10px solid #8c1c13;border-right:10px solid #8c1c13;box-shadow:inset 0 0 40px rgba(0,0,0,.5);min-height:190px}
+.dv{flex:1;background:none;border:0;padding:0;opacity:.38;filter:brightness(.6) saturate(.7);transition:opacity .8s,filter .8s,transform .8s;transform:scale(.94);pointer-events:none}
+.dv img{width:100%;display:block}
+.dv.act{opacity:1;filter:brightness(1.05) drop-shadow(0 0 22px rgba(255,205,120,.8));transform:scale(1.02)}
+.dv.done{opacity:.95;filter:brightness(.95) drop-shadow(0 0 12px rgba(255,205,120,.5));transform:scale(.98)}
+.floor{height:16px;background:linear-gradient(#a3201a,#7c130f);border-bottom:5px solid #d9a441}
+.tip3{font:400 19px/1.9 var(--serif);letter-spacing:.1em;margin:14px 0 0;min-height:5.6em;max-width:20em}
+.tip3 small{display:block;font-size:15px;color:var(--gold3);letter-spacing:.14em;margin-top:2px}
+.bows{display:flex;gap:10px;justify-content:center;margin:4px 0 0}
+.bows i{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold3);transition:background .6s,box-shadow .6s}
+.bows i.on{background:var(--gold2);box-shadow:0 0 10px rgba(226,184,102,.8)}
+#altar2{height:min(66vh,540px)}
+.gods2{position:absolute;left:2%;right:2%;top:0;display:flex;align-items:flex-end;gap:4px}
+.gods2 img{flex:1;min-width:0;display:block;filter:drop-shadow(0 0 18px rgba(255,205,120,.55))}
+.wall{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;width:min(300px,86vw);margin:10px auto 0;opacity:0;transition:opacity 1.6s}
+.wall.on{opacity:1}
+.wl{width:100%;opacity:.4;filter:brightness(.8)}
+.wl.mine{opacity:1;filter:drop-shadow(0 0 16px rgba(255,200,110,.9));animation:pt2 2.6s ease-in-out infinite}
+@keyframes pt2{50%{filter:drop-shadow(0 0 26px rgba(255,210,130,1))}}
+.lv{opacity:0;transition:opacity 1.6s}
+.lv.on{opacity:1}
+.lv[hidden]{display:none}
+@media (max-height:700px){.gods{min-height:150px}#altar2{height:min(62vh,420px)}.tip3{min-height:5em}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div class="vig"></div>
-<header class="top"><div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="snd" id="snd" type="button" aria-pressed="true">聲音　開</button></header>
+<header class="top"><div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="snd" id="snd" type="button" aria-pressed="true">聲音　開</button></header>
 
 <main>
  <!-- 0 入場 -->
@@ -153,48 +191,90 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
   <p class="bl" id="bl" aria-live="polite">&nbsp;</p><p class="bc" id="bc">&nbsp;</p>
   <button class="skip" id="k1" type="button">略過</button>
  </section>
- <!-- 2 疏文 -->
- <section class="st" id="s2" aria-label="疏文">
-  <p class="kick">呈　稟</p>
-  <div class="scroll" id="scroll"><div class="roll"></div><div class="sheet"><div class="txt" id="txt" aria-label="疏文"></div></div></div>
-  <button class="go" id="b2" type="button" hidden style="margin-top:34px">繼　續</button>
-  <button class="skip" id="k2" type="button">略過</button>
- </section>
- <!-- 3 獻供 -->
- <section class="st" id="s3" aria-label="獻供">
-  <p class="kick">獻　供</p>
-  <h2>獻上一份心意</h2>
+ <!-- 2 祝福的話 -->
+ <section class="st" id="s2b" aria-label="祝福的話">
+  <p class="kick">祝　福</p>
+  <h2>說一段祝福的話</h2>
   <div class="rule"></div>
-  <p class="lead" style="margin-top:0;font-size:16px">傳統上，點燈前會供奉鮮花素果。<br>這些都已為你備好，不需要的可以取消。<br>在這裡，不必節省，可以滿滿的。</p>
-  <div class="offers" role="group" aria-label="供品">
+  <p class="lead" style="margin-top:0;font-size:16px">對著 <span class="name" style="font-size:22px" id="n2"></span>，<br>說一段約十秒的祝福。<br>出聲說，或在心裡說，都可以。</p>
+  <div class="bring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(241,217,165,.18)" stroke-width="1.6"/><circle id="bringp" cx="50" cy="50" r="46" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="289" stroke-dashoffset="289"/></svg><div class="bpt"><img id="bpimg" alt=""><span id="bpsec">10</span></div></div>
+  <p class="bhint" id="bhint" aria-live="polite">&nbsp;</p>
+  <button class="go" id="bdone" type="button" hidden>說完了</button>
+  <button class="skip" id="kb2" type="button">略過</button>
+ </section>
+ <!-- 3 心裡想著牠 -->
+ <section class="st" id="s3b" aria-label="心中想著牠">
+  <p class="kick">在　心　裡</p>
+  <div class="bigpt" id="bigpt"><img id="bgimg" alt=""></div>
+  <p class="lead" style="margin-top:16px">在心裡，<br>想著牠的樣子。</p>
+  <p class="tname" id="tname" aria-label="名字"></p>
+  <p class="lead" style="margin-top:2px;font-size:16px;color:rgba(241,217,165,.75)">想著牠的名字。</p>
+  <button class="go" id="bthink" type="button" hidden>想好了</button>
+  <button class="skip" id="kb3" type="button">略過</button>
+ </section>
+ <!-- 4 進廟拜神明 -->
+ <section class="st" id="s4h" aria-label="拜神明">
+  <p class="kick">進　廟　拜　神　明</p>
+  <div class="hall" id="hall">
+   <div class="roof"></div>
+   <div class="gods">
+    <button class="dv" type="button" data-i="0" tabindex="-1"><img src="img/god1.webp" alt=""></button>
+    <button class="dv" type="button" data-i="1" tabindex="-1"><img src="img/god3.webp" alt=""></button>
+    <button class="dv" type="button" data-i="2" tabindex="-1"><img src="img/god2.webp" alt=""></button>
+   </div>
+   <div class="floor"></div>
+  </div>
+  <p class="tip3" id="tip3" aria-live="polite"></p>
+  <div class="bows" id="bows" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="go" id="bbow" type="button">雙手合十，鞠躬</button>
+  <button class="go" id="bhdone" type="button" hidden>繼　續</button>
+  <button class="skip" id="kb4" type="button">略過</button>
+ </section>
+ <!-- 5 選貢品 -->
+ <section class="st" id="s5o" aria-label="選貢品">
+  <p class="kick">貢　品</p>
+  <h2>選幾樣，獻給神明</h2>
+  <div class="rule"></div>
+  <p class="lead" style="margin-top:0;font-size:16px">這些都已為你備好，<br>不需要的可以取消。<br>在這裡，不必節省，可以滿滿的。</p>
+  <div class="offers" role="group" aria-label="貢品">
    <button class="of" type="button" data-o="flower" aria-pressed="true"><img src="img/alt_lily.webp" alt="">鮮花</button>
    <button class="of" type="button" data-o="fruit" aria-pressed="true"><img src="img/alt_tower.webp" alt="">水果</button>
    <button class="of" type="button" data-o="veg" aria-pressed="true"><img src="img/alt_veg.webp" alt="">蔬菜</button>
    <button class="of" type="button" data-o="water" aria-pressed="true"><img src="img/alt_water.webp" alt="">清水</button>
   </div>
-  <button class="go" id="b3" type="button">繼　續</button>
-  <button class="skip" id="k3" type="button">略過</button>
+  <button class="go" id="b5" type="button">繼　續</button>
+  <button class="skip" id="kb5" type="button">略過</button>
  </section>
- <!-- 4 誦經 -->
- <section class="st" id="s4c" aria-label="誦經">
-  <p class="kick">誦　經</p>
-  <div id="ci">
-   <h2>一起誦經</h2>
-   <div class="rule"></div>
-   <p class="lead" style="margin-top:0;font-size:16px">接下來約兩分半鐘。<br>輕輕跟著唸，或只是靜靜地看。<br>木魚一聲，一個字。</p>
-   <p class="lead" style="margin-top:10px;font-size:13px;color:rgba(241,217,165,.6)">示意：這裡先放《心經》（玄奘譯）。<br>實際誦哪一部經，由 Pets Mur Mur 決定。</p>
-   <button class="go" id="bc0" type="button">開　始</button>
+ <!-- 6 放在神桌上 -->
+ <section class="st" id="s6a" aria-label="供在神桌上">
+  <p class="tip2" id="tip6" aria-live="polite"></p>
+  <div class="altar" id="altar2">
+   <div class="gods2"><img src="img/god1.webp" alt=""><img src="img/god3.webp" alt=""><img src="img/god2.webp" alt=""></div>
+   <img class="oi g-flower" id="oi_lilyL" src="img/alt_lily.webp" alt="">
+   <img class="oi g-flower" id="oi_lilyR" src="img/alt_lily.webp" alt="">
+   <img class="oi g-flower" id="oi_flower" src="img/alt_flower.webp" alt="">
+   <img class="oi g-fruit" id="oi_tower" src="img/alt_tower.webp" alt="">
+   <img class="oi g-fruit" id="oi_fruit" src="img/alt_fruit.webp" alt="">
+   <img class="oi g-veg" id="oi_veg" src="img/alt_veg.webp" alt="">
+   <img class="oi g-water" id="oi_water" src="img/alt_water.webp" alt="">
+   <img class="oi g-flower" id="oi_garland" src="img/alt_garland.webp" alt="">
+   <div class="table"><div class="top2"></div><div class="cloth"></div></div>
   </div>
-  <div id="cv" hidden>
-   <div class="cl prev" id="cp">&nbsp;</div>
-   <div class="cl cur" id="cc">&nbsp;</div>
-   <div class="cl next" id="cn">&nbsp;</div>
-   <div class="cbar"><i id="cb"></i></div>
-   <p class="cend" id="ce" aria-live="polite"></p>
-  </div>
-  <button class="skip" id="k4c" type="button">略過</button>
+  <button class="go" id="bplace" type="button">把貢品放上去</button>
+  <button class="go" id="bleave" type="button" hidden>離開廟宇</button>
+  <button class="skip" id="kb6" type="button">略過</button>
  </section>
- <!-- 4 點燈 -->
+ <!-- 7 走去旁邊 -->
+ <section class="st" id="s7w" aria-label="離開廟宇">
+  <p class="kick">離　開　廟　宇</p>
+  <h2 class="lv" id="lv1">謝過神明，走出廟門</h2>
+  <p class="lead lv" id="lv2" style="margin-top:14px">廟的旁邊，<br>有一整排的燈。</p>
+  <div class="wall lv" id="wall" aria-hidden="true"></div>
+  <p class="lead lv" id="lv3" style="margin-top:6px;font-size:17px">其中一盞，是為 <span class="name" style="font-size:22px" id="n7"></span> 留的。</p>
+  <button class="go lv" id="bwalk" type="button" hidden>走過去</button>
+  <button class="skip" id="kb7" type="button">略過</button>
+ </section>
+ <!-- 8 點燈 -->
  <section class="st" id="s4" aria-label="點燈">
   <p class="tip2" id="tip2" aria-live="polite"></p>
   <div class="altar" id="altar">
@@ -204,19 +284,11 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
     <img class="off" src="img/lamp_off_d.webp" alt=""><img class="on" id="hon" src="img/lamp_on_d.webp" alt="">
    </button>
    <div class="frame" id="frame"><div class="ph"><img id="frimg" alt=""></div></div>
-   <img class="oi g-flower" id="oi_lilyL" src="img/alt_lily.webp" alt="">
-   <img class="oi g-flower" id="oi_lilyR" src="img/alt_lily.webp" alt="">
-   <img class="oi g-flower" id="oi_flower" src="img/alt_flower.webp" alt="">
-   <img class="oi g-fruit" id="oi_tower" src="img/alt_tower.webp" alt="">
-   <img class="oi g-fruit" id="oi_fruit" src="img/alt_fruit.webp" alt="">
-   <img class="oi g-veg" id="oi_veg" src="img/alt_veg.webp" alt="">
-   <img class="oi g-water" id="oi_water" src="img/alt_water.webp" alt="">
-   <img class="oi g-flower" id="oi_garland" src="img/alt_garland.webp" alt="">
-   <div class="table"><div class="top2"></div><div class="cloth"><div class="plaque" id="plaque"><span id="pq"></span><small>光明燈</small></div></div></div>
+  <div class="table"><div class="top2"></div><div class="cloth"><div class="plaque" id="plaque"><span id="pq"></span><small>光明燈</small></div></div></div>
   </div>
   <button class="skip" id="k4" type="button">不方便按住？直接點亮</button>
  </section>
- <!-- 5 圓滿 -->
+ <!-- 9 圓滿 -->
  <section class="st" id="s5" aria-label="圓滿">
   <div class="fin">
    <div class="lampfin"><img src="img/lamp_on_d.webp" alt=""></div>
@@ -253,7 +325,8 @@ const DG='〇一二三四五六七八九';
 const cn=n=>n<10?DG[n]:n===10?'十':n<20?'十'+DG[n%10]:n<30?'二十'+(n%10?DG[n%10]:''):'三十'+(n%10?DG[n%10]:'');
 const cnDate=d=>[...String(d.getFullYear())].map(x=>DG[+x]).join('')+'年'+cn(d.getMonth()+1)+'月'+cn(d.getDate())+'日';
 if(avatar){$('pt0').hidden=false;$('pt0').querySelector('img').src=avatar;$('frimg').src=avatar}else{$('frame').classList.add('empty')}
-$('n0').textContent=pet;$('pq').innerHTML=esc(pet.slice(0,6))+'　';$('f2n').textContent=pet;$('f3d').textContent=f10(end);$('f4e').textContent=O.email||'你的信箱';
+$('n0').textContent=pet;$('n2').textContent=pet;$('n7').textContent=pet;if(avatar){$('bpimg').src=avatar;$('bgimg').src=avatar}else{$('bpimg').hidden=true;$('bigpt').hidden=true}
+$('pq').innerHTML=esc(pet.slice(0,6))+'　';$('f2n').textContent=pet;$('f3d').textContent=f10(end);$('f4e').textContent=O.email||'你的信箱';
 /* ---------- 聲音：預先合成好的真實鐘聲音檔（見 tools/bell_synth.py） ---------- */
 let AC=null,master=null,muted=false,drone=null,riseSrc=null;const BUF={};
 function audioInit(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C){AC=new C();master=AC.createGain();master.gain.value=muted?0:1;master.connect(AC.destination);loadSnd()}}if(AC&&AC.state==='suspended')AC.resume()}catch(e){AC=null}}
@@ -271,68 +344,77 @@ $('snd').onclick=()=>{muted=!muted;$('snd').setAttribute('aria-pressed',!muted);
 /* ---------- 段落 ---------- */
 const S=[...document.querySelectorAll('.st')],dots=[...document.querySelectorAll('#steps i')];let cur=-1,timers=[];
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
-function go(n){timers.forEach(clearTimeout);timers=[];if(typeof chantStop==='function'&&n!==4)chantStop();S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
+function go(n){timers.forEach(clearTimeout);timers=[];S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
 const enter=[
  null,
- /* 三息 */()=>{const br=$('breath'),bl=$('bl'),bc=$('bc');br.classList.remove('go-on');void br.offsetWidth;br.classList.add('go-on');
+ /* 靜心 */()=>{const br=$('breath'),bl=$('bl'),bc=$('bc');br.classList.remove('go-on');void br.offsetWidth;br.classList.add('go-on');
   bell(0,261.6,.1,1.6);const nm=['一','二','三'];
   for(let i=0;i<3;i++){later(()=>{bl.textContent='輕輕吸氣';bc.textContent='第 '+nm[i]+' 息'},i*5000);later(()=>{bl.textContent='慢慢吐氣'},i*5000+2500)}
   later(()=>{bl.textContent='很好。';bc.textContent=' '},15000);later(()=>go(2),16800)},
- /* 疏文 */()=>buildScroll(),
- /* 獻供 */null,
- /* 誦經 */()=>{chantIntro()},
+ /* 祝福的話 */()=>blessing(),
+ /* 心裡想著牠 */()=>think(),
+ /* 拜神明 */()=>hallStart(),
+ null,
+ /* 供在神桌上 */()=>altarStart(),
+ /* 離開廟宇 */()=>leaveStart(),
  /* 點燈 */()=>{startHold()},
  /* 圓滿 */()=>{fin()}
 ];
 $('b0').onclick=()=>{audioInit();startDrone();setTimeout(startDrone,1500);setTimeout(startDrone,4000);bell(0,196,.12,2);go(1)};
-$('k1').onclick=()=>go(2);$('k2').onclick=()=>go(3);$('k3').onclick=()=>go(4);
-$('b2').onclick=()=>go(3);$('b3').onclick=()=>go(4);
-/* ---------- 疏文 ---------- */
-function lunar(d){try{const p=new Intl.DateTimeFormat('zh-Hant-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';
-  const yn=g('yearName'),mo=g('month'),dn=+g('day');const ld=n=>n<=10?'初'+(n===10?'十':DG[n]):n<20?'十'+DG[n-10]:n===20?'二十':n<30?'廿'+DG[n-20]:'三十';
-  return yn?'歲次'+yn+'年　'+mo+ld(dn):''}catch(e){return ''}}
-function buildScroll(){
- const wl=wish.length?wish.join('、'):'';const cap=(t,n)=>t.length>n?t.slice(0,n)+'…':t;
- const NM={flower:'鮮花',fruit:'水果',veg:'蔬菜',water:'清水'};const offs=Object.keys(NM).filter(k=>picked.has(k)).map(k=>NM[k]);
- const L=['謹具疏文','信主　'+cap(owner,8),'茲有愛寵　'+pet+(kind?'（'+kind+'）':''),'日日相伴　歲歲歡喜',lunar(now),'公元'+cnDate(now),
-  offs.length?'敬備'+offs.join('、'):'','誠心奉上','恭獻光明燈一盞',wl?'祈願　'+cap(wl,16):'',msg?'並言　'+cap(msg,30):'',
-  '願　燈火長明　照見前路','願　身體安泰　歲歲平安','願　日日被愛　處處有光','願　光明長伴　平安喜樂','敬上'].filter(Boolean);
- let n=0;$('txt').innerHTML=L.map((l,i)=>'<div'+(i===0?' class="t1"':'')+'>'+[...l].map(c=>'<i data-i="'+(n++)+'">'+(c===' '||c==='　'?'&nbsp;':esc(c))+'</i>').join('')+'</div>').join('');
- const sc=$('scroll'),sh=sc.querySelector('.sheet');sh.scrollLeft=0;sc.classList.remove('open');void sc.offsetWidth;sc.classList.add('open');bell(0,392,.1,1.4);
- const per=reduce?0:62,start=reduce?0:1700;let lastCol=null;
- $('txt').querySelectorAll('i').forEach(el=>{later(()=>{el.classList.add('on');const col=el.parentNode;if(col!==lastCol){lastCol=col;const er=el.getBoundingClientRect(),sr=sh.getBoundingClientRect();if(er.left<sr.left+70)sh.scrollBy({left:er.left-(sr.left+70),behavior:reduce?'auto':'smooth'})}},start+(+el.dataset.i)*per)});
- later(()=>{$('b2').hidden=false;bell(0,523.2,.08,1.2)},start+n*per+900);$('b2').hidden=true;
-}
+$('k1').onclick=()=>go(2);$('kb2').onclick=()=>go(3);$('kb3').onclick=()=>go(4);$('kb4').onclick=()=>go(5);$('kb5').onclick=()=>go(6);$('kb6').onclick=()=>go(7);$('kb7').onclick=()=>go(8);
+$('b5').onclick=()=>go(6);$('bwalk').onclick=()=>go(8);
 /* ---------- 獻供 ---------- */
 const picked=new Set(['flower','fruit','veg','water']);
 document.querySelectorAll('.of').forEach(b=>b.onclick=()=>{const k=b.dataset.o;picked.has(k)?picked.delete(k):picked.add(k);b.setAttribute('aria-pressed',picked.has(k));if(AC&&!muted)bell(0,880,.05,.5)});
-/* ---------- 誦經（電子誦經：逐字亮起＋木魚節奏）。示意用《心經》，玄奘譯，公有領域 ---------- */
-const SUTRA='觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。舍利子，色不異空，空不異色，色即是空，空即是色，受想行識，亦復如是。舍利子，是諸法空相，不生不滅，不垢不淨，不增不減。是故空中無色，無受想行識，無眼耳鼻舌身意，無色聲香味觸法，無眼界，乃至無意識界，無無明，亦無無明盡，乃至無老死，亦無老死盡，無苦集滅道，無智亦無得，以無所得故。菩提薩埵，依般若波羅蜜多故，心無罣礙，無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。故說般若波羅蜜多咒，即說咒曰：揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶。';
-const PH=SUTRA.split(/(?<=[，。：])/).filter(Boolean).map(t=>[...t.replace(/[，。：]/g,'')]);
-let chantSrc=[],chantRAF=0,chantT0=0,chantRun=false;
-function chantIntro(){$('ci').hidden=false;$('cv').hidden=true;$('k4c').hidden=false;chantRun=false}
-function chantStop(){chantRun=false;clearTimeout(chantRAF);chantSrc.forEach(s=>{try{s.stop()}catch(e){}});chantSrc=[]}
-$('bc0').onclick=()=>{audioInit();$('ci').hidden=true;$('cv').hidden=false;chantStart()};
-$('k4c').onclick=()=>{chantStop();go(5)};
-function chantStart(){
-  const per=reduce?.34:.5,gap=.28,lead=1.2;
-  // 每個字的開始時間
-  const T=[];let t=lead;const idx=[];PH.forEach((p,pi)=>{p.forEach((c,ci)=>{T.push(t);idx.push([pi,ci]);t+=per});t+=gap});
-  const total=t+1.5,ac=AC;const base=ac?ac.currentTime:0,perfBase=performance.now();
-  const FZC=QS.get('cpos');const nowS=()=>FZC!==null?T[Math.min(+FZC,T.length-1)]+0.05:(ac&&ac.state==='running'?ac.currentTime-base:(performance.now()-perfBase)/1000);
-  if(ac&&BUF.muyu){T.forEach((tt,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BUF.muyu;g.gain.value=(idx[i][1]===0?.7:.5);s.playbackRate.value=1;s.connect(g);g.connect(master);s.start(base+tt);chantSrc.push(s)})}
-  bell(.1,261.6,.13,2);if(ac)bell(total-1.6,261.6,.1,2);
-  chantRun=true;let curP=-1,curC=-1;
-  const show=pi=>{const L=p=>p?p.join(''):'&nbsp;';$('cp').textContent=PH[pi-1]?PH[pi-1].join(''):'';$('cn').textContent=PH[pi+1]?PH[pi+1].join(''):'';
-    $('cc').innerHTML=PH[pi].map((c,i)=>'<i data-c="'+i+'">'+c+'</i>').join('')};
-  (function loop(){if(!chantRun)return;const n=nowS();
-    let k=-1;for(let i=0;i<T.length;i++){if(T[i]<=n)k=i;else break}
-    if(k>=0){const[pi,ci]=idx[k];if(pi!==curP){curP=pi;show(pi)}
-      if(ci!==curC||pi!==curP){}
-      const ch=$('cc').children;for(let i=0;i<ch.length;i++)ch[i].classList.toggle('on',i<=ci)}
-    $('cb').style.width=Math.min(100,n/total*100)+'%';
-    if(n>=total-1.4&&!$('ce').dataset.done){$('ce').dataset.done=1;$('ce').innerHTML='願這份心意，<br>化作光，陪著牠。';$('cc').innerHTML='&nbsp;';$('cp').textContent='';$('cn').textContent='';later(()=>{chantStop();$('ce').dataset.done='';$('ce').innerHTML='';go(5)},4500)}
-    chantRAF=setTimeout(loop,60)})();
+/* ---------- 祝福的話：約 10 秒（不錄音，只是陪著計時） ---------- */
+const BH=['謝謝你來到我身邊','願你每天都平安健康','願你天天都開心','我好愛你'];
+function blessing(){
+ const ring=$('bringp'),sec=$('bpsec'),hint=$('bhint'),done=$('bdone');done.hidden=true;hint.textContent='';ring.style.strokeDashoffset=289;sec.textContent='10';
+ const T=reduce?6:10,t0=performance.now()+1600;let fin2=false;bell(0,392,.08,1.2);
+ BH.forEach((t,i)=>later(()=>{hint.style.opacity=0;setTimeout(()=>{hint.textContent=t+'…';hint.style.opacity=1},300)},1800+i*2400));
+ later(()=>{done.hidden=false},1600+5500);
+ (function loop(){if(cur!==2||fin2)return;const p=Math.max(0,Math.min(1,(performance.now()-t0)/(T*1000)));ring.style.strokeDashoffset=289*(1-p);sec.textContent=String(Math.max(0,Math.ceil(T*(1-p))));
+  if(p>=1){fin2=true;finish()}else setTimeout(loop,80)})();
+ function finish(){bell(0,261.6,.12,2);hint.textContent='謝謝你。牠聽到了。';done.hidden=true;later(()=>go(3),2600)}
+ done.onclick=()=>{if(fin2)return;fin2=true;finish()};
+}
+/* ---------- 心裡想著牠：樣子與名字 ---------- */
+function think(){
+ const tn=$('tname');tn.innerHTML=[...pet].map((c,i)=>'<i style="transition-delay:'+(i*700)+'ms">'+esc(c)+'</i>').join('');$('bthink').hidden=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>tn.classList.add('on')));
+ bell(0,261.6,.08,1.6);later(()=>{$('bthink').hidden=false},reduce?800:6500);
+ $('bthink').onclick=()=>go(4);
+}
+/* ---------- 進廟拜神明：三位依序拜，不跳過 ---------- */
+let bowN=0;
+function hallStart(){
+ bowN=0;const dv=[...document.querySelectorAll('.dv')];dv.forEach((d,i)=>{d.classList.remove('done');d.classList.toggle('act',i===0)});
+ [...$('bows').children].forEach(x=>x.classList.remove('on'));$('bbow').hidden=false;$('bhdone').hidden=true;$('bbow').textContent='雙手合十，鞠躬';
+ $('tip3').innerHTML='走進廟裡。<br>雙手合十，向神明稟告：<small>這是 '+esc(pet)+'，今天來為牠點一盞燈。</small>';bell(0,196,.1,2);
+}
+const BT=n=>['謝謝神明。<small>請保佑 '+esc(n)+' 平安健康。</small>','再向祂說一聲。<small>願 '+esc(n)+' 天天開心。</small>','最後一拜。<small>感謝祢們的照顧。</small>'];
+$('bbow').onclick=()=>{audioInit();const dv=[...document.querySelectorAll('.dv')];if(bowN>=3)return;
+ dv[bowN].classList.add('done');dv[bowN].classList.remove('act');bell(0,261.6,.13,2);bell(.25,392,.05,1.2);navigator.vibrate&&!reduce&&navigator.vibrate(20);
+ $('bows').children[bowN].classList.add('on');bowN++;
+ if(bowN<3){dv[bowN].classList.add('act');$('tip3').innerHTML=BT(pet)[bowN-1]+'<br>接著，向下一位神明鞠躬。'}
+ else{$('tip3').innerHTML='三位神明，都拜過了。';$('bbow').hidden=true;later(()=>{$('bhdone').hidden=false},900)}};
+$('bhdone').onclick=()=>go(5);
+/* ---------- 把貢品放上神桌 ---------- */
+const GROUPS=[['flower',['oi_lilyL','oi_lilyR','oi_flower','oi_garland']],['fruit',['oi_tower','oi_fruit']],['veg',['oi_veg']],['water',['oi_water']]];
+function altarStart(){
+ document.querySelectorAll('.oi').forEach(e=>e.classList.remove('on'));$('bplace').hidden=false;$('bleave').hidden=true;
+ $('tip6').innerHTML='把貢品，<br>一樣一樣，放在神明的桌上。<small>神明在看著。</small>';
+}
+$('bplace').onclick=()=>{audioInit();$('bplace').hidden=true;let t=0;
+ GROUPS.forEach(([k,ids])=>{if(!picked.has(k))return;ids.forEach((id,j)=>{setTimeout(()=>{$(id).classList.add('on');if(j===0)bell(0,1046.5,.06,.6)},t+j*260)});t+=900});
+ setTimeout(()=>{$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>';bell(0,261.6,.1,2);$('bleave').hidden=false},t+1200)};
+$('bleave').onclick=()=>go(7);
+/* ---------- 離開廟宇、走去旁邊的燈 ---------- */
+function leaveStart(){
+ const wl=$('wall');wl.innerHTML=Array.from({length:10},(_,i)=>'<img class="wl'+(i===2?' mine':'')+'" src="img/lamp_'+(i===2?'on':'off')+'_d.webp" alt="" style="--d:'+(i*120)+'ms">').join('');
+ document.querySelectorAll('.lv').forEach(e=>e.classList.remove('on'));
+ later(()=>$('lv1').classList.add('on'),200);later(()=>$('lv2').classList.add('on'),2600);later(()=>$('wall').classList.add('on'),4200);later(()=>$('lv3').classList.add('on'),6200);
+ later(()=>{$('bwalk').hidden=false;$('bwalk').classList.add('on')},reduce?800:8200);$('bwalk').hidden=true;bell(0,196,.1,2.4);
 }
 /* ---------- 點燈 ---------- */
 let flying=false,SKY=[],TR=[];
@@ -340,8 +422,7 @@ function spawnSky(n,low){for(let i=0;i<n;i++)SKY.push({x:Math.random()*W,y:Hh+30
 let H={p:0,holding:false,done:false,ready:false,P:[],tc:0,snd:null,vib:0,fz:null};
 const hl=$('hl'),hon=$('hon');
 function startHold(){
- ['flower','fruit','veg','water'].forEach(k=>document.querySelectorAll('.g-'+k).forEach((e,i)=>setTimeout(()=>e.classList.toggle('on',picked.has(k)),i*260+(k==='flower'?0:300))));
- $('tip2').innerHTML='燈已備好。<small>先深呼吸一下，想著牠。</small>';
+ $('tip2').innerHTML='走到燈前。<small>想著 '+esc(pet)+'。</small>';
  later(()=>{$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>';hl.disabled=false;H.ready=true},reduce?400:3200);
 }
 function hstart(e){if(!H.ready||H.done)return;e&&e.preventDefault();H.holding=true;audioInit();riseStart()}
@@ -353,7 +434,7 @@ function lit(){if(H.done)return;H.done=true;H.holding=false;hstop();H.tc=perform
  bell(0,1046.5,.2,1.3);bell(.22,1568,.12,1.2);bell(.5,2093,.07,1);bell(0,261.6,.16,2.2);droneTo(.5,2);
  navigator.vibrate&&!reduce&&navigator.vibrate([30,40,70]);hl.disabled=true;$('plaque').classList.add('lit');
  later(()=>{$('tip2').innerHTML='燈，亮了。'},900);
- if(reduce){later(()=>go(6),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},3000);later(()=>{flying=false},9600);later(()=>go(6),10400)}}
+ if(reduce){later(()=>go(9),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},3000);later(()=>{flying=false},9600);later(()=>go(9),10400)}}
 /* ---------- 圓滿 ---------- */
 function fin(){
  const gl=$('gal');gl.innerHTML=gallery.slice(0,5).map((u,i)=>'<div class="pl" style="--r:'+[-4,3,-2,4,-3][i]+'deg"><img alt="" src="'+u+'"></div>').join('');gl.querySelectorAll('.pl').forEach((e,i)=>later(()=>e.classList.add('on'),7800+i*500));
@@ -391,9 +472,9 @@ let last=performance.now();
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,Hh);g.globalCompositeOperation='lighter';
  // 塵光：緩緩上飄
- for(const m of M){m.y-=m.v*dt*10;if(m.y<-.05){m.y=1.05;m.x=Math.random()}const a=(.12+.1*Math.sin(now/1500+m.p))*(cur===6?1.6:1);g.globalAlpha=a;const z=m.z*3;g.drawImage(SP[m.s],m.x*W-z*4,m.y*Hh-z*4,z*8,z*8)}
+ for(const m of M){m.y-=m.v*dt*10;if(m.y<-.05){m.y=1.05;m.x=Math.random()}const a=(.12+.1*Math.sin(now/1500+m.p))*(cur===9?1.6:1);g.globalAlpha=a;const z=m.z*3;g.drawImage(SP[m.s],m.x*W-z*4,m.y*Hh-z*4,z*8,z*8)}
  g.globalAlpha=1;
- if(cur===5){
+ if(cur===8){
   if(!H.done&&H.fz===null){H.p=Math.max(0,Math.min(1,H.p+(H.holding?dt/2.9:-dt/.8)));if(H.holding&&now-H.vib>380){H.vib=now;navigator.vibrate&&navigator.vibrate(10)}if(H.p>=1)lit()}
   const p=H.done?1:H.p;$('ringp').style.strokeDashoffset=289*(1-p);hon.style.opacity=H.done?1:Math.min(.92,p*.92+(H.holding?.05*Math.sin(now/55):0));
   const rc=hl.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.45,Rl=rc.width*.42,BIG=Math.hypot(W,Hh);
@@ -412,7 +493,7 @@ function frame(now){
    g.beginPath();g.moveTo(x-w*.42,k.y-h/2);g.lineTo(x+w*.42,k.y-h/2);g.lineTo(x+w*.5,k.y+h/2);g.lineTo(x-w*.5,k.y+h/2);g.closePath();g.fill();
    g.fillStyle='#fff6d0';g.globalAlpha=.9*al;g.beginPath();g.ellipse(x,k.y+h/2-w*.1,w*.16,w*.26,0,0,7);g.fill();g.globalAlpha=1}
   for(let i=SKY.length-1;i>=0;i--)if(SKY[i].y<-60)SKY.splice(i,1);
-  if(cur===6&&SKY.length<14&&Math.random()<dt*1.5)spawnSky(1,true)}
+  if(cur===9&&SKY.length<14&&Math.random()<dt*1.5)spawnSky(1,true)}
  // 主角的燈升空時，拖著金色尾光
  if(flying){const rc=hl.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.5;for(let i=0;i<3;i++)TR.push({x:cx+(Math.random()-.5)*rc.width*.5,y:cy+rc.height*.3,vx:(Math.random()-.5)*14,vy:10+Math.random()*26,l:1,z:1.2+Math.random()*2.2,s:Math.random()*3|0})}
  if(TR.length){for(const q of TR){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt*.55;if(q.l>0){g.globalAlpha=q.l*.9;const z=q.z*3;g.drawImage(SP[q.s],q.x-z*4,q.y-z*4,z*8,z*8)}}g.globalAlpha=1;for(let i=TR.length-1;i>=0;i--)if(TR[i].l<=0)TR.splice(i,1)}
@@ -420,8 +501,16 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 /* ---------- 測試用：?st=段落 &hp=進度（凍結） ---------- */
-const st=QS.get('st');if(st!==null){const n=+st;const pre=()=>{if(n===5){const hp=QS.get('hp');if(hp!==null){H.ready=true;H.fz=+hp;H.p=+hp;hl.disabled=false;const n0=performance.now();for(let i=0;i<160*(+hp);i++)H.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:Math.hypot(innerWidth,innerHeight)*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}}};
- pre();S.forEach((s,i)=>{s.style.transition='none'});go(n);setTimeout(()=>{S.forEach(s=>s.style.transition='');if(n===2){const stl=document.createElement('style');stl.textContent='.txt i{transition:none!important}';document.head.appendChild(stl);setTimeout(()=>{document.querySelectorAll('#txt i').forEach(e=>e.classList.add('on'));$('b2').hidden=false},900)}if(n===4&&QS.get('cpos')!==null){setTimeout(()=>$('bc0').click(),1300)}if(n===5){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}if(n===6){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}},400)}
+const st=QS.get('st');if(st!==null){const n=+st;if(n===8){const hp=QS.get('hp');if(hp!==null){H.ready=true;H.fz=+hp;H.p=+hp;hl.disabled=false;const n0=performance.now();for(let i=0;i<160*(+hp);i++)H.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:Math.hypot(innerWidth,innerHeight)*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}}
+ S.forEach(s=>{s.style.transition='none'});go(n);
+ setTimeout(()=>{S.forEach(s=>s.style.transition='');
+  if(n===3){document.querySelectorAll('#tname i').forEach(e=>e.style.transitionDelay='0s');$('bthink').hidden=false}
+  if(n===4){const dv=[...document.querySelectorAll('.dv')];const k=+(QS.get('bow')||0);dv.forEach((d,i)=>{d.classList.toggle('done',i<k);d.classList.toggle('act',i===k)});[...$('bows').children].forEach((x,i)=>x.classList.toggle('on',i<k))}
+  if(n===6){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));$('bplace').hidden=true;$('bleave').hidden=false;$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>'}
+  if(n===7){document.querySelectorAll('.lv').forEach(e=>e.classList.add('on'));$('bwalk').hidden=false}
+  if(n===8){if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}
+  if(n===9){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}
+ },1600)}
 </script>
 </body>
 </html>
