@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="寵物光明燈・為牠點一盞燈"><meta property="og:description" content="線上就能點，價格公開透明。牠會寫一封信給你。"><meta property="og:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
 
 </head>
@@ -81,8 +81,7 @@
     <div class="plus">
       <p style="margin:0 0 4px"><b style="font-weight:500">想要更多？可以加購</b></p>
       <ul>
-        <li><svg><use href="#plus"/></svg><div>實體信件</div></li>
-        <li><svg><use href="#plus"/></svg><div>實體寵物御守　<span class="todo">加購價格待客戶提供</span></div></li>
+        <li><svg><use href="#plus"/></svg><div>實體信件　NT$390<br><span class="small">我們親手製作，以郵局限時掛號寄出，下單後 7 個工作天內寄出。<span class="todo">運費是否另計待客戶確認</span></span></div></li>
       </ul>
     </div>
     <p class="small" style="margin:14px 0 0;text-align:center">狗狗、貓咪、兔子、小鳥、倉鼠……任何家裡的毛孩都歡迎。</p>
@@ -255,7 +254,7 @@ const Q=[
  {id:'wish',t:'想為牠祈福什麼？',h:'可以多選',chips:['乖一點','身體健康','早日康復','平安快樂'],f:[['wishOther','其他想祈福的事（選填）','text']]},
  {id:'msg',t:'想對牠說什麼？',h:'',notice:'這是單次書信，寄出後無法更改。請一次把想說的話說完。',area:'msg'},
  {id:'photo',t:'放上牠的照片',h:'',photos:1},
- {id:'add',t:'想加購嗎？',h:'都可以不選',toggles:[['letter','實體信件'],['charm','實體寵物御守']]},
+ {id:'add',t:'想加購嗎？',h:'都可以不選',toggles:[['letter','實體信件','NT$390']]},
  {id:'ok',t:'最後確認',h:'',confirm:1}
 ];
 const D={sel:{kind:'',wish:[],letter:false,charm:false},photos:{avatar:null,gallery:[]},agree1:false,agree2:false};
@@ -273,9 +272,9 @@ function draw(){
   (q.f||[]).forEach(x=>{h+='<input class="fld" id="i_'+x[0]+'" type="'+x[2]+'" placeholder="'+x[1]+'" aria-label="'+x[1]+'" value="'+esc(D[x[0]])+'" '+(x[2]==='email'?'inputmode="email" autocomplete="email"':'')+'>'});
   if(q.area)h+='<textarea class="fld" id="i_msg" aria-label="想說的話" placeholder="寫下來，牠會收到。">'+esc(D.msg)+'</textarea>';
   if(q.photos)h+='<label class="fld" style="cursor:pointer;display:block">選一張最喜歡的大頭貼<input id="p_a" type="file" accept="image/*" style="display:block;margin-top:8px"></label><div class="thumbs" id="ta"></div><label class="fld" style="cursor:pointer;display:block">再選 3 到 6 張可愛的照片（用來輪播）<input id="p_g" type="file" accept="image/*" multiple style="display:block;margin-top:8px"></label><div class="thumbs" id="tg"></div><p class="hint" style="margin-top:8px;padding:0">原型版：照片只在這個畫面預覽，不會上傳。</p>';
-  if(q.toggles)h+=q.toggles.map(t=>'<label class="toggle"><input type="checkbox" data-t="'+t[0]+'" '+(D.sel[t[0]]?'checked':'')+'><span>'+t[1]+'　<span class="todo">價格待客戶提供</span></span></label>').join('');
+  if(q.toggles)h+=q.toggles.map(t=>'<label class="toggle"><input type="checkbox" data-t="'+t[0]+'" '+(D.sel[t[0]]?'checked':'')+'><span>'+t[1]+'　<b>'+t[2]+'</b><span class="small" style="display:block">我們親手製作，郵局限時掛號寄出，下單後 7 個工作天內寄出。<span class="todo">運費是否另計待客戶確認</span></span></span></label>').join('');
   if(q.confirm){const w=D.sel.wish.concat(D.wishOther?[D.wishOther]:[]).join('、')||'（沒有選）';
-    h+='<ul class="sum"><li><span>毛孩</span><span>'+esc(D.pet)+'（'+esc(D.sel.kind||'未選')+'）</span></li><li><span>祈福</span><span>'+esc(w)+'</span></li><li><span>信寄到</span><span>'+esc(D.email)+'</span></li><li><span>加購</span><span>'+([D.sel.letter?'實體信件':'',D.sel.charm?'實體寵物御守':''].filter(Boolean).join('、')||'無')+'</span></li><li><span>費用</span><span>NT$3,600（加購另計）</span></li></ul>'+
+    h+='<ul class="sum"><li><span>毛孩</span><span>'+esc(D.pet)+'（'+esc(D.sel.kind||'未選')+'）</span></li><li><span>祈福</span><span>'+esc(w)+'</span></li><li><span>信寄到</span><span>'+esc(D.email)+'</span></li><li><span>加購</span><span>'+(D.sel.letter?'實體信件 NT$390':'無')+'</span></li><li><span>費用</span><span>'+(D.sel.letter?'NT$3,990（燈 3,600＋實體信件 390）':'NT$3,600')+'</span></li></ul>'+
     '<label class="toggle"><input type="checkbox" id="a1" '+(D.agree1?'checked':'')+'><span>我知道這是<b>單次書信</b>，寄出後無法更改。</span></label><label class="toggle"><input type="checkbox" id="a2" '+(D.agree2?'checked':'')+'><span>我知道付款後<b>無法退款</b>，也不開發票。（<a href="terms.html" target="_blank">看完整須知</a>）</span></label>'}
   h+='<p class="err" id="er" role="alert"></p><div class="nav">'+(i?'<button type="button" class="link" id="bk">上一題</button>':'<span></span>')+'<button class="btn sm" type="submit">'+(i===Q.length-1?'確認並點燈':'下一題')+'</button></div></div>';
   f.innerHTML=h;
