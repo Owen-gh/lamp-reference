@@ -283,3 +283,5 @@ html.clean .todo,html.clean .devonly{display:none!important}
 @media (max-width:420px){.path li{grid-template-columns:50px 1fr 64px}.path .no{width:50px;height:50px;line-height:50px;font-size:21px}.path img{width:64px}.path:before{left:24px}.panel .mascot{width:60px;top:34px}.q h3,.q .hint{padding-right:68px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.env.open .paper{transform:translateY(-34%)}.env.open .peek{opacity:1;transform:translateY(-12%)}}
 .stage.gather .tap{display:none}
+
+.fxfull{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
