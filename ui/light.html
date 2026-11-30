@@ -419,8 +419,6 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  </section>
 </main>
 <div class="demo" id="demo"></div>
-<button class="godsw devonly" id="bgsw" type="button" style="top:calc(env(safe-area-inset-top) + 86px)">背景：插畫</button>
-<button class="godsw devonly" id="godsw" type="button">神像：插畫</button>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -536,13 +534,11 @@ const DEITY=[
 ];
 const BGS={ill:{0:['img/bg_tiangong.webp'],1:['img/bg_guanyin.webp',.813,.425,.94],2:['img/bg_yaoshi.webp',.837,.414,.94],3:['img/bg_tudi.webp',.774,.40,.94]},
  real:{0:['img/bg_real_tiangong.webp'],1:['img/bg_real_guanyin.webp',.730,.303,1.0],2:['img/bg_real_yaoshi.webp',.749,.261,1.08],3:['img/bg_real_tudi.webp',.698,.279,1.05]}};
-let BGM=(QS.get('bg')==='real')?'real':'ill';
+let BGM='ill';
 const GOLD={'img/god_guanyin.webp':'img/god_gold_guanyin.webp','img/god_yaoshi.webp':'img/god_gold_yaoshi.webp','img/god_tudi.webp':'img/god_gold_tudi.webp'};
-let GODS=(QS.get('gods')==='gold')?'gold':'ill';
+let GODS='ill';
 function godSrc(p){return GODS==='gold'&&GOLD[p]?GOLD[p]:p}
 function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;const bb=BGS[BGM][i];$('hbg').src=bb[0];h.style.setProperty('--sh',BGM==='real'?'96px':'0px');if(bb[1]){h.style.setProperty('--ab',bb[1]);h.style.setProperty('--ah',bb[2]*bb[3])}$('censerimg').src=BGM==='real'?'img/censer_gold.webp':'img/censer.webp';if(d.img)$('hgod').src=godSrc(d.img);$('hall').classList.toggle('goldgod',GODS==='gold');$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
-$('bgsw').textContent='背景：'+(BGM==='real'?'寫實鍍金':'插畫');$('bgsw').onclick=()=>{BGM=BGM==='real'?'ill':'real';$('bgsw').textContent='背景：'+(BGM==='real'?'寫實鍍金':'插畫');setHall(Math.min(Math.max(bowN,0),DEITY.length-1))};
-$('godsw').textContent='神像：'+(GODS==='gold'?'金身':'插畫');$('godsw').onclick=()=>{GODS=GODS==='gold'?'ill':'gold';$('godsw').textContent='神像：'+(GODS==='gold'?'金身':'插畫');const i=Math.min(Math.max(bowN,0),DEITY.length-1);setHall(i)};
 function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on');
  // 先讓人把介紹讀完，過一會兒才出現鞠躬鈕
  bowP=0;$('bbow').style.setProperty('--p',0);$('bbow').hidden=true;$('bbowk').hidden=true;
