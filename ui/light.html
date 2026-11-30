@@ -192,7 +192,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .hall[data-t=s] .sm{bottom:calc(var(--txt) + 130px);height:150px;animation-duration:12s}
 .hall[data-t=s] .sm1{margin-left:-20px}.hall[data-t=s] .sm3{margin-left:20px}
 @keyframes sm{0%{opacity:0;transform:translateY(0) scaleX(1)}25%{opacity:.7}100%{opacity:0;transform:translateY(-190px) translateX(18px) scaleX(6)}}
-.hscrim{position:absolute;left:0;right:0;bottom:0;height:calc(var(--txt) + 70px);z-index:8;background:linear-gradient(transparent,rgba(5,3,10,.82) 38%,rgba(5,3,10,.96))}
+.hscrim{position:absolute;left:0;right:0;bottom:0;height:calc(var(--txt) + 70px);z-index:8;background:linear-gradient(transparent,rgba(5,3,10,.78) 24%,rgba(5,3,10,.93) 50%,rgba(5,3,10,.97))}
 .hgo{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;font:400 18px/1.6 var(--serif);letter-spacing:.25em;color:var(--gold);opacity:0;transition:opacity 1.4s;background:#05030a}
 .hall.swap .hgo{opacity:1}
 #s4h{justify-content:flex-end;padding-top:56px}
@@ -237,6 +237,27 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .altarhalo{position:absolute;left:50%;top:4%;width:96%;aspect-ratio:1;transform:translateX(-50%)}.altarhalo i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,140,.5),rgba(255,215,140,.15) 55%,transparent 72%);animation:hh 6s ease-in-out infinite}
 .altarplq{white-space:nowrap;position:absolute;left:50%;top:2%;transform:translateX(-50%);padding:6px 20px 6px calc(20px + .4em);background:linear-gradient(#3a2210,#24140a);border:2px solid #d9a441;border-radius:3px;font:600 18px/1.2 var(--serif);letter-spacing:.4em;color:#f4d98a;box-shadow:0 6px 14px rgba(0,0,0,.6)}
 .brow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.brow .go{margin-top:12px}.bprv{font:400 13px/1.6 var(--sans);color:rgba(241,217,165,.6);margin:10px 0 0;padding:0 20px}
+/* 插畫背景：每座殿堂一張雕梁畫棟的完整場景 */
+.hall{--ih:max(200vw,calc((100% - var(--txt) - 70px) / .43))}
+.hbg{position:absolute;left:50%;transform:translateX(-50%);height:var(--ih);width:auto;max-width:none;z-index:0;bottom:calc(var(--txt) + 18px - .18 * var(--ih));transition:opacity 2s}
+.hall[data-t=s] .hbg{height:auto;width:max(100%,calc((100% - 40px) * .5));min-width:100%;top:0;bottom:auto;object-fit:cover;min-height:calc(100% - 30px)}
+.hall.swap .hbg{opacity:0}
+.hceil,.hpil,.hdrape,.hlan,.hfloor,.hrays,.hsky{display:none!important}
+.hall[data-t=s] .hsky,.hall[data-t=s] .moon{display:none!important}
+.hhalo{z-index:1;mix-blend-mode:screen;opacity:.75;top:calc(100% - var(--txt) - 20px - .21 * var(--ih))}
+.hgod{height:min(calc(.40 * var(--ih)),calc(100% - var(--txt) - 140px));max-height:none;bottom:calc(var(--txt) + 26px);z-index:4}
+.hall[data-t=s] .hgod{display:none}
+.haltar{left:16%;right:16%;bottom:calc(var(--txt) + 4px);height:26px}
+.censer{width:min(34%,150px);bottom:calc(var(--txt) - 6px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))}
+.hall[data-t=s] .censer{width:min(66%,270px);bottom:calc(var(--txt) + 6px)}
+.sm{bottom:calc(var(--txt) + 70px)}
+.hall[data-t=s] .sm{bottom:calc(var(--txt) + 170px)}
+.hplq{top:calc(env(safe-area-inset-top) + 58px)}
+.abg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5;z-index:0;filter:brightness(.55) saturate(.9)}
+#s6a:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(5,3,10,.75),rgba(5,3,10,.2) 35%,rgba(5,3,10,.55) 70%,rgba(5,3,10,.9))}
+#s6a>*:not(.abg){position:relative;z-index:2}
+#s6a .altarhalo{z-index:1}
+@media (max-height:700px){.hplq{top:44px}}
 </style>
 </head>
 <body>
@@ -287,6 +308,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  <section class="st" id="s4h" aria-label="拜神明">
   <p class="kick" id="hkick">進　廟　拜　神　明</p>
   <div class="hall" id="hall" data-t="s">
+   <img class="hbg" id="hbg" src="img/bg_tiangong.webp" alt="" aria-hidden="true">
    <div class="hsky" aria-hidden="true"><i class="moon"></i></div>
    <div class="hceil" aria-hidden="true"></div>
    <div class="hpil far l" aria-hidden="true"></div><div class="hpil far r" aria-hidden="true"></div>
@@ -299,7 +321,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
    <img class="hgod" id="hgod" src="img/god_guanyin.webp" alt="">
    <div class="haltar" aria-hidden="true"><i></i></div>
    <i class="cdl l" aria-hidden="true"></i><i class="cdl r" aria-hidden="true"></i>
-   <svg class="censer" viewBox="0 0 80 60" aria-hidden="true"><path d="M14 26h52l-4 22a10 10 0 0 1-10 8H28a10 10 0 0 1-10-8z" fill="#b8814a" stroke="#6b4318" stroke-width="2"/><rect x="10" y="20" width="60" height="9" rx="4" fill="#d9a441" stroke="#6b4318" stroke-width="2"/><path d="M24 56v4M56 56v4" stroke="#6b4318" stroke-width="3"/><path d="M34 20V8M40 20V2M46 20V10" stroke="#e8c88a" stroke-width="2"/><circle cx="34" cy="8" r="2" fill="#ff7a2a"/><circle cx="40" cy="2" r="2" fill="#ff7a2a"/><circle cx="46" cy="10" r="2" fill="#ff7a2a"/></svg>
+   <img class="censer" src="img/censer.webp" alt="" aria-hidden="true">
    <i class="sm sm1"></i><i class="sm sm2"></i><i class="sm sm3"></i>
    <div class="hscrim" aria-hidden="true"></div>
    <div class="hgo" id="hgo" aria-hidden="true">緩緩走向下一處…</div>
@@ -329,6 +351,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  </section>
  <!-- 6 放在神桌上 -->
  <section class="st" id="s6a" aria-label="供在神桌上">
+  <img class="abg" src="img/bg_yaoshi.webp" alt="" aria-hidden="true">
   <p class="tip2" id="tip6" aria-live="polite"></p>
   <div class="altar" id="altar2">
    <div class="altarhalo" aria-hidden="true"><i></i></div><div class="altarplq">神　明　的　桌</div>
@@ -496,12 +519,12 @@ function think(){
 let bowN=0,bowP=0,bowHold=false,bowIv=0,bowBusy=false;
 // 神明介紹依內政部全國宗教資訊網（玉皇大帝、觀世音菩薩、藥師佛、福德正神條目）整理；順序：先天公爐，再三座殿堂
 const DEITY=[
- {img:'',hall:'天公爐',th:'s',name:'天公',epi:'玉皇上帝・以香爐代表',intro:'天公，就是玉皇大帝，是民間信仰中最尊貴的神。祂無形無像，所以不立神像，只用一座香爐代表。進廟參拜，多半先向天公爐行禮。',pray:n=>'面向天空，雙手合十，稟告：這是 '+n+'，今天來為牠點一盞燈。'},
- {img:'img/god_guanyin.webp',hall:'觀音殿',th:'g',name:'觀世音菩薩',epi:'大慈大悲',intro:'源自印度的菩薩。依《法華經・普門品》，能隨眾生所需，化現種種形相，救度苦難。在臺灣，是最受人敬奉的神明之一，民間親切地稱「觀音媽」。',pray:n=>'雙手合十，稟告：願 '+n+' 平安喜樂。'},
- {img:'img/god_yaoshi.webp',hall:'藥師殿',th:'y',name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
- {img:'img/god_tudi.webp',hall:'福德祠',th:'t',name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
+ {bg:'img/bg_tiangong.webp',img:'',hall:'天公爐',th:'s',name:'天公',epi:'玉皇上帝・以香爐代表',intro:'天公，就是玉皇大帝，是民間信仰中最尊貴的神。祂無形無像，所以不立神像，只用一座香爐代表。進廟參拜，多半先向天公爐行禮。',pray:n=>'面向天空，雙手合十，稟告：這是 '+n+'，今天來為牠點一盞燈。'},
+ {bg:'img/bg_guanyin.webp',img:'img/god_guanyin.webp',hall:'觀音殿',th:'g',name:'觀世音菩薩',epi:'大慈大悲',intro:'源自印度的菩薩。依《法華經・普門品》，能隨眾生所需，化現種種形相，救度苦難。在臺灣，是最受人敬奉的神明之一，民間親切地稱「觀音媽」。',pray:n=>'雙手合十，稟告：願 '+n+' 平安喜樂。'},
+ {bg:'img/bg_yaoshi.webp',img:'img/god_yaoshi.webp',hall:'藥師殿',th:'y',name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
+ {bg:'img/bg_tudi.webp',img:'img/god_tudi.webp',hall:'福德祠',th:'t',name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
 ];
-function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;if(d.img)$('hgod').src=d.img;$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
+function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;$('hbg').src=d.bg;if(d.img)$('hgod').src=d.img;$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
 function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on');
  // 先讓人把介紹讀完，過一會兒才出現鞠躬鈕
  bowP=0;$('bbow').style.setProperty('--p',0);$('bbow').hidden=true;$('bbowk').hidden=true;
