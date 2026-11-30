@@ -284,4 +284,4 @@ html.clean .todo,html.clean .devonly{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.env.open .paper{transform:translateY(-34%)}.env.open .peek{opacity:1;transform:translateY(-12%)}}
 .stage.gather .tap{display:none}
 
-.fxfull{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
+.fxfull{position:fixed;left:0;top:0;pointer-events:none;z-index:300}
