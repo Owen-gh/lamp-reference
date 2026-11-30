@@ -49,25 +49,28 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 /* 疏文卷軸 */
 .scroll{position:relative;width:min(344px,92vw);margin:0 auto}
 .roll{height:16px;border-radius:8px;background:linear-gradient(#7a5424,#c89a5a 45%,#7a5424);box-shadow:0 4px 10px rgba(0,0,0,.5)}
-.sheet{overflow:hidden;background:linear-gradient(90deg,#e9d5a8,var(--paper) 12%,var(--paper) 88%,#e9d5a8);box-shadow:0 10px 30px rgba(0,0,0,.55);max-height:0;transition:max-height 2.4s cubic-bezier(.3,.1,.2,1)}
-.scroll.open .sheet{max-height:440px}
-.txt{writing-mode:vertical-rl;text-orientation:upright;height:min(48vh,380px);margin:0 auto;padding:22px 16px;color:var(--ink);font:600 17px/1.75 var(--serif);letter-spacing:.2em;text-align:start;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 8px;width:100%}
-.txt div{display:block}
+.sheet{overflow-x:auto;overflow-y:hidden;direction:rtl;scrollbar-width:none;background:linear-gradient(90deg,#e9d5a8,var(--paper) 12%,var(--paper) 88%,#e9d5a8);box-shadow:0 10px 30px rgba(0,0,0,.55);max-height:0;transition:max-height 2.4s cubic-bezier(.3,.1,.2,1)}
+.scroll.open .sheet{max-height:460px}
+.sheet::-webkit-scrollbar{display:none}
+.txt{direction:ltr;writing-mode:vertical-rl;text-orientation:upright;display:inline-block;height:min(50vh,400px);padding:22px 18px;color:var(--ink);font:600 17px/1.75 var(--serif);letter-spacing:.22em;text-align:start;white-space:normal;vertical-align:top}
+.txt div{display:block;margin-inline-start:8px}
 .txt .t1{font-size:23px;letter-spacing:.35em;margin-inline-start:8px;color:#8a3b0a}
 .txt i{font-style:normal;opacity:0;display:inline-block;transition:opacity .7s}
 .txt i.on{opacity:1}
 .scroll:after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;border-radius:8px;background:linear-gradient(#7a5424,#c89a5a 45%,#7a5424);box-shadow:0 4px 10px rgba(0,0,0,.5);opacity:0;transition:opacity .8s 1.8s}
 .scroll.open:after{opacity:1}
 /* 獻供 */
-.offers{display:flex;gap:9px;justify-content:center;margin:26px 0 0;flex-wrap:wrap}
+.offers{display:grid;grid-template-columns:repeat(2,96px);gap:10px;justify-content:center;margin:18px 0 0}
 .of{width:96px;padding:12px 4px 10px;border:1px solid rgba(241,217,165,.3);border-radius:18px;background:rgba(241,217,165,.05);color:var(--gold);transition:border-color .4s,background .4s,transform .4s;font:400 16px/1.5 var(--serif);letter-spacing:.2em}
 .of img{width:100%;height:74px;object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
 .of[aria-pressed=true]{border-color:var(--gold2);background:rgba(226,184,102,.18);box-shadow:0 0 20px rgba(226,184,102,.3);transform:translateY(-3px)}
 /* 點燈壇 */
-.altar{position:relative;width:min(340px,92vw);height:min(62vh,470px);margin:0 auto}
+.altar{position:relative;width:min(352px,94vw);height:min(66vh,520px);margin:0 auto}
 .string{position:absolute;left:50%;top:-6px;width:1.5px;height:calc(6% + 6px);background:linear-gradient(var(--gold3),rgba(184,138,62,.4));transform:translateX(-50%)}
 .hl{position:absolute;left:50%;top:6%;width:150px;transform:translateX(-50%);background:none;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hl:disabled{cursor:default}
+.hl.fly{transition:transform 6.4s cubic-bezier(.42,0,.22,1),opacity 2.6s 4.2s;transform:translate(-50%,-112vh) scale(.3);opacity:0;pointer-events:none}
+.altar .string{transition:opacity 1s}.altar.up .string{opacity:0}
 .hl img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 0 26px rgba(255,170,60,.45))}
 .hl .on{position:absolute;inset:0;opacity:0}
 .ring{position:absolute;left:-16px;top:-12px;width:calc(100% + 32px);aspect-ratio:1;pointer-events:none}
@@ -75,19 +78,22 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .table .top2{position:absolute;left:0;right:0;top:0;height:26px;border-radius:8px 8px 3px 3px;background:linear-gradient(#b8814a,#7e5226);box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,225,170,.35)}
 .table .cloth{position:absolute;left:3%;right:3%;top:24px;height:80px;background:
  linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%),repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 2px,transparent 2px 9px),linear-gradient(#a3201a,#7c130f);
- border-bottom:6px solid #d9a441;box-shadow:0 10px 20px rgba(0,0,0,.55);border-radius:0 0 6px 6px;display:flex;align-items:center;justify-content:center}
+ border-bottom:6px solid #d9a441;box-shadow:0 10px 20px rgba(0,0,0,.55);border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px}
 .table .cloth:after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:10px;background:repeating-linear-gradient(90deg,#d9a441 0 3px,transparent 3px 8px);opacity:.85}
 .plaque{position:relative;min-width:150px;height:44px;padding:0 16px;border-radius:6px;background:linear-gradient(#f7e9c9,#ead29e);border:2px solid #d9a441;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 3px rgba(168,32,26,.18);color:#8a1d12;font:600 21px/1 var(--serif);letter-spacing:.3em;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;transition:box-shadow 1.4s,filter 1.4s}
 .plaque small{font:400 12px/1 var(--serif);letter-spacing:.2em;color:#7a5a2b}
 .plaque.lit{box-shadow:0 0 36px rgba(255,205,120,.95),0 4px 10px rgba(0,0,0,.45);filter:brightness(1.12)}
-.frame{position:absolute;left:50%;bottom:86px;width:96px;height:122px;transform:translateX(-50%);z-index:2;padding:8px;border-radius:6px;background:linear-gradient(135deg,#e7c47c,#a97a2c 55%,#d9b25f);box-shadow:0 10px 18px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,240,200,.35)}
+.frame{position:absolute;left:50%;bottom:104px;z-index:8;width:96px;height:122px;transform:translateX(-50%);padding:8px;border-radius:6px;background:linear-gradient(135deg,#e7c47c,#a97a2c 55%,#d9b25f);box-shadow:0 10px 18px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,240,200,.35)}
 .frame .ph{width:100%;height:100%;background:#f6ecd8;border:2px solid rgba(90,60,20,.55);overflow:hidden;position:relative}
 .frame .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .frame .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 35%)}
 .frame.empty .ph{display:none}.frame.empty{height:122px;opacity:.9}
 .oi{position:absolute;bottom:84px;opacity:0;transform:translateY(10px);transition:opacity 1.4s,transform 1.4s;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .oi.on{opacity:1;transform:none}
-#oi_flower{left:-1%;width:36%}#oi_fruit{right:-3%;width:40%;z-index:4}#oi_water{left:24%;width:11%;bottom:70px;z-index:4}
+#oi_lilyL{left:-9%;width:32%;z-index:1;bottom:92px}#oi_lilyR{right:-9%;width:32%;z-index:1;bottom:92px;transform:scaleX(-1) translateY(10px)}#oi_lilyR.on{transform:scaleX(-1)}
+#oi_flower{left:8%;width:37%;z-index:2;bottom:94px}#oi_tower{right:7%;width:31%;z-index:2;bottom:94px}
+#oi_fruit{left:-4%;width:38%;z-index:5;bottom:64px}#oi_veg{right:-4%;width:36%;z-index:5;bottom:62px}
+#oi_water{left:35%;width:11%;bottom:60px;z-index:6}#oi_garland{left:10%;width:80%;bottom:50px;z-index:7}
 .tip2{margin:0;font:400 19px/1.9 var(--serif);letter-spacing:.12em;min-height:3.8em}
 .tip2 small{display:block;font-size:15px;color:var(--gold3);letter-spacing:.2em}
 /* 圓滿 */
@@ -106,7 +112,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .fill{background:var(--brand);border-color:var(--brand);color:#3A2406}
 .demo{position:fixed;bottom:6px;left:0;right:0;text-align:center;font:400 12px/1.4 var(--sans);color:rgba(241,217,165,.4);z-index:30;pointer-events:none}
 .clean .demo{display:none}
-@media (max-height:700px){.altar{height:min(58vh,400px)}.lead{margin-top:10px}}
+@media (max-height:700px){.altar{height:min(60vh,420px)}.lead{margin-top:10px}.oi{transform-origin:bottom}}
 @media (prefers-reduced-motion:reduce){.st,.st.on{transition:opacity .3s}.sheet{transition:none}.scroll.open .sheet{max-height:380px}.txt i{transition:none}.breath.go-on .c{animation-duration:8s}}
 .portrait{width:104px;height:104px;border-radius:50%;padding:4px;margin:0 auto 18px;background:linear-gradient(135deg,#e7c47c,#a97a2c 55%,#d9b25f);box-shadow:0 0 34px rgba(255,200,110,.45)}
 .portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(60,40,10,.6);background:#f6ecd8}
@@ -151,10 +157,11 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
   <p class="kick">獻　供</p>
   <h2>獻上一份心意</h2>
   <div class="rule"></div>
-  <p class="lead" style="margin-top:0;font-size:16px">傳統上，點燈前會供奉鮮花素果。<br>這幾樣已為你備好，不需要的可以取消。</p>
+  <p class="lead" style="margin-top:0;font-size:16px">傳統上，點燈前會供奉鮮花素果。<br>這些都已為你備好，不需要的可以取消。<br>在這裡，不必節省，可以滿滿的。</p>
   <div class="offers" role="group" aria-label="供品">
-   <button class="of" type="button" data-o="flower" aria-pressed="true"><img src="img/alt_flower.webp" alt="">鮮花</button>
-   <button class="of" type="button" data-o="fruit" aria-pressed="true"><img src="img/alt_fruit.webp" alt="">水果</button>
+   <button class="of" type="button" data-o="flower" aria-pressed="true"><img src="img/alt_lily.webp" alt="">鮮花</button>
+   <button class="of" type="button" data-o="fruit" aria-pressed="true"><img src="img/alt_tower.webp" alt="">水果</button>
+   <button class="of" type="button" data-o="veg" aria-pressed="true"><img src="img/alt_veg.webp" alt="">蔬菜</button>
    <button class="of" type="button" data-o="water" aria-pressed="true"><img src="img/alt_water.webp" alt="">清水</button>
   </div>
   <button class="go" id="b3" type="button">繼　續</button>
@@ -170,9 +177,14 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
     <img class="off" src="img/lamp_off_d.webp" alt=""><img class="on" id="hon" src="img/lamp_on_d.webp" alt="">
    </button>
    <div class="frame" id="frame"><div class="ph"><img id="frimg" alt=""></div></div>
-   <img class="oi" id="oi_flower" src="img/alt_flower.webp" alt="">
-   <img class="oi" id="oi_fruit" src="img/alt_fruit.webp" alt="">
-   <img class="oi" id="oi_water" src="img/alt_water.webp" alt="">
+   <img class="oi g-flower" id="oi_lilyL" src="img/alt_lily.webp" alt="">
+   <img class="oi g-flower" id="oi_lilyR" src="img/alt_lily.webp" alt="">
+   <img class="oi g-flower" id="oi_flower" src="img/alt_flower.webp" alt="">
+   <img class="oi g-fruit" id="oi_tower" src="img/alt_tower.webp" alt="">
+   <img class="oi g-fruit" id="oi_fruit" src="img/alt_fruit.webp" alt="">
+   <img class="oi g-veg" id="oi_veg" src="img/alt_veg.webp" alt="">
+   <img class="oi g-water" id="oi_water" src="img/alt_water.webp" alt="">
+   <img class="oi g-flower" id="oi_garland" src="img/alt_garland.webp" alt="">
    <div class="table"><div class="top2"></div><div class="cloth"><div class="plaque" id="plaque"><span id="pq"></span><small>光明燈</small></div></div></div>
   </div>
   <button class="skip" id="k4" type="button">不方便按住？直接點亮</button>
@@ -183,6 +195,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
    <div class="lampfin"><img src="img/lamp_on_d.webp" alt=""></div>
    <p class="ln" id="f1"><b>燈，亮了。</b></p>
    <p class="ln" id="f2">願這盞燈，照亮 <b id="f2n"></b> 的一年。</p>
+   <p class="ln" id="f1b" style="font-size:17px">牠的燈，已升上夜空，<br>會在那裡，一直亮著。</p>
    <p class="ln" id="f3" style="font-size:16px">燈亮到 <span id="f3d"></span></p>
    <div class="gal" id="gal" aria-hidden="true"></div>
    <p class="ln" id="f4" style="font-size:15px;color:rgba(241,217,165,.75);line-height:1.9">每半年，我們會寄來燈的維護通知。<br>信會在 7 個工作天內，寄到 <span id="f4e"></span>。</p>
@@ -247,23 +260,31 @@ $('b0').onclick=()=>{audioInit();startDrone();setTimeout(startDrone,1500);setTim
 $('k1').onclick=()=>go(2);$('k2').onclick=()=>go(3);$('k3').onclick=()=>go(4);
 $('b2').onclick=()=>go(3);$('b3').onclick=()=>go(4);
 /* ---------- 疏文 ---------- */
+function lunar(d){try{const p=new Intl.DateTimeFormat('zh-Hant-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';
+  const yn=g('yearName'),mo=g('month'),dn=+g('day');const ld=n=>n<=10?'初'+(n===10?'十':DG[n]):n<20?'十'+DG[n-10]:n===20?'二十':n<30?'廿'+DG[n-20]:'三十';
+  return yn?'歲次'+yn+'年　'+mo+ld(dn):''}catch(e){return ''}}
 function buildScroll(){
  const wl=wish.length?wish.join('、'):'';const cap=(t,n)=>t.length>n?t.slice(0,n)+'…':t;
- const L=['謹具疏文','信主　'+cap(owner,8),'為　'+pet+(kind?'（'+kind+'）':'')+'敬獻光明燈一盞',wl?'祈願　'+cap(wl,14):'',msg?'並言　'+cap(msg,26):'','願光明長伴　平安喜樂',cnDate(now)+'　敬上'].filter(Boolean);
+ const NM={flower:'鮮花',fruit:'水果',veg:'蔬菜',water:'清水'};const offs=Object.keys(NM).filter(k=>picked.has(k)).map(k=>NM[k]);
+ const L=['謹具疏文','信主　'+cap(owner,8),'茲有愛寵　'+pet+(kind?'（'+kind+'）':''),'日日相伴　歲歲歡喜',lunar(now),'公元'+cnDate(now),
+  offs.length?'敬備'+offs.join('、'):'','誠心奉上','恭獻光明燈一盞',wl?'祈願　'+cap(wl,16):'',msg?'並言　'+cap(msg,30):'',
+  '願　燈火長明　照見前路','願　身體安泰　歲歲平安','願　日日被愛　處處有光','願　光明長伴　平安喜樂','敬上'].filter(Boolean);
  let n=0;$('txt').innerHTML=L.map((l,i)=>'<div'+(i===0?' class="t1"':'')+'>'+[...l].map(c=>'<i data-i="'+(n++)+'">'+(c===' '||c==='　'?'&nbsp;':esc(c))+'</i>').join('')+'</div>').join('');
- const sc=$('scroll');sc.classList.remove('open');void sc.offsetWidth;sc.classList.add('open');bell(0,392,.1,1.4);
- const per=reduce?0:75,start=reduce?0:1700;
- $('txt').querySelectorAll('i').forEach(el=>{later(()=>el.classList.add('on'),start+(+el.dataset.i)*per)});
+ const sc=$('scroll'),sh=sc.querySelector('.sheet');sh.scrollLeft=0;sc.classList.remove('open');void sc.offsetWidth;sc.classList.add('open');bell(0,392,.1,1.4);
+ const per=reduce?0:62,start=reduce?0:1700;let lastCol=null;
+ $('txt').querySelectorAll('i').forEach(el=>{later(()=>{el.classList.add('on');const col=el.parentNode;if(col!==lastCol){lastCol=col;const er=el.getBoundingClientRect(),sr=sh.getBoundingClientRect();if(er.left<sr.left+70)sh.scrollBy({left:er.left-(sr.left+70),behavior:reduce?'auto':'smooth'})}},start+(+el.dataset.i)*per)});
  later(()=>{$('b2').hidden=false;bell(0,523.2,.08,1.2)},start+n*per+900);$('b2').hidden=true;
 }
 /* ---------- 獻供 ---------- */
-const picked=new Set(['flower','fruit','water']);
+const picked=new Set(['flower','fruit','veg','water']);
 document.querySelectorAll('.of').forEach(b=>b.onclick=()=>{const k=b.dataset.o;picked.has(k)?picked.delete(k):picked.add(k);b.setAttribute('aria-pressed',picked.has(k));if(AC&&!muted)bell(0,880,.05,.5)});
 /* ---------- 點燈 ---------- */
+let flying=false,SKY=[],TR=[];
+function spawnSky(n,low){for(let i=0;i<n;i++)SKY.push({x:Math.random()*W,y:Hh+30+Math.random()*Hh*(low?.8:.5),w:9+Math.random()*17,vy:16+Math.random()*24,p:Math.random()*6,a:0,d:Math.random()*1800,t0:performance.now()})}
 let H={p:0,holding:false,done:false,ready:false,P:[],tc:0,snd:null,vib:0,fz:null};
 const hl=$('hl'),hon=$('hon');
 function startHold(){
- ['flower','fruit','water'].forEach(k=>$('oi_'+k).classList.toggle('on',picked.has(k)));
+ ['flower','fruit','veg','water'].forEach(k=>document.querySelectorAll('.g-'+k).forEach((e,i)=>setTimeout(()=>e.classList.toggle('on',picked.has(k)),i*260+(k==='flower'?0:300))));
  $('tip2').innerHTML='燈已備好。<small>先深呼吸一下，想著牠。</small>';
  later(()=>{$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>';hl.disabled=false;H.ready=true},reduce?400:3200);
 }
@@ -275,12 +296,13 @@ $('k4').onclick=()=>{if(H.done)return;H.ready=true;H.p=1;lit()};
 function lit(){if(H.done)return;H.done=true;H.holding=false;hstop();H.tc=performance.now();$('tip2').innerHTML='&nbsp;';
  bell(0,1046.5,.2,1.3);bell(.22,1568,.12,1.2);bell(.5,2093,.07,1);bell(0,261.6,.16,2.2);droneTo(.5,2);
  navigator.vibrate&&!reduce&&navigator.vibrate([30,40,70]);hl.disabled=true;$('plaque').classList.add('lit');
- later(()=>{$('tip2').innerHTML='燈，亮了。';},900);later(()=>go(5),reduce?1500:5200)}
+ later(()=>{$('tip2').innerHTML='燈，亮了。'},900);
+ if(reduce){later(()=>go(5),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},3000);later(()=>{flying=false},9600);later(()=>go(5),10400)}}
 /* ---------- 圓滿 ---------- */
 function fin(){
- const gl=$('gal');gl.innerHTML=gallery.slice(0,5).map((u,i)=>'<div class="pl" style="--r:'+[-4,3,-2,4,-3][i]+'deg"><img alt="" src="'+u+'"></div>').join('');gl.querySelectorAll('.pl').forEach((e,i)=>later(()=>e.classList.add('on'),5800+i*500));
-['f1','f2','f3','f4'].forEach((id,i)=>later(()=>$(id).classList.add('on'),i*2000));
- later(()=>{$('tagbox').classList.add('on');makeTag()},8400);
+ const gl=$('gal');gl.innerHTML=gallery.slice(0,5).map((u,i)=>'<div class="pl" style="--r:'+[-4,3,-2,4,-3][i]+'deg"><img alt="" src="'+u+'"></div>').join('');gl.querySelectorAll('.pl').forEach((e,i)=>later(()=>e.classList.add('on'),7800+i*500));
+['f1','f2','f1b','f3','f4'].forEach((id,i)=>later(()=>$(id).classList.add('on'),i*1900));
+ later(()=>{$('tagbox').classList.add('on');makeTag()},10600);
  try{O.lit=true;if(!DEMO)localStorage.setItem('pl_order',JSON.stringify(O))}catch(e){}}
 let tagURL='';
 const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
@@ -306,7 +328,7 @@ $('home').onclick=()=>{try{localStorage.removeItem('pl_draft')}catch(e){}};
 /* ---------- 畫布：塵光、聚攏的光點、金光 ---------- */
 const cv=$('fx'),g=cv.getContext('2d');let W=0,Hh=0,dpr=1;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.style.width=W+'px';cv.style.height=Hh+'px';cv.width=W*dpr;cv.height=Hh*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
-size();addEventListener('resize',size);
+size();addEventListener('resize',()=>{size();if(QS.get('fz')==='1')frame(performance.now())});
 const SP=[40,34,48].map(h=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`hsla(${h},100%,88%,1)`);gr.addColorStop(.25,`hsla(${h},100%,68%,.8)`);gr.addColorStop(1,`hsla(${h},100%,55%,0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c});
 const M=[...Array(reduce?10:34)].map(()=>({x:Math.random(),y:Math.random(),z:1+Math.random()*2.2,v:.004+Math.random()*.01,p:Math.random()*6,s:Math.random()*3|0}));
 let last=performance.now();
@@ -327,12 +349,23 @@ function frame(now){
   if(H.done){const t=now-H.tc,fl=Math.max(0,1-t/900);if(fl>0){g.fillStyle=`rgba(255,238,175,${.75*fl*fl})`;g.fillRect(0,0,W,Hh)}
    for(let i=0;i<3;i++){const ff=Math.max(0,Math.min(1,(t-i*260)/1500));if(ff>0&&ff<1){g.lineWidth=6*(1-ff)+1;g.strokeStyle=`hsla(${40-i*6},100%,${78-i*6}%,${(1-ff)*.9})`;g.beginPath();g.arc(cx,cy,Rl*.5+BIG*.75*ff,0,7);g.stroke()}}}
  }
+ // 天燈：緩緩升起、輕輕搖擺
+ if(SKY.length){for(const k of SKY){if(now-k.t0<k.d)continue;k.y-=k.vy*dt;k.a=Math.min(1,k.a+dt*.6);const x=k.x+Math.sin(now/1700+k.p)*9,w=k.w,h=w*1.3,al=k.a*Math.min(1,Math.max(0,k.y+40)/120);
+   const gr=g.createRadialGradient(x,k.y,0,x,k.y,w*3.2);gr.addColorStop(0,`rgba(255,196,100,${.5*al})`);gr.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=gr;g.fillRect(x-w*3.2,k.y-w*3.2,w*6.4,w*6.4);
+   g.globalAlpha=.95*al;const bg=g.createLinearGradient(0,k.y-h/2,0,k.y+h/2);bg.addColorStop(0,'#ff8f26');bg.addColorStop(1,'#ffd27a');g.fillStyle=bg;
+   g.beginPath();g.moveTo(x-w*.42,k.y-h/2);g.lineTo(x+w*.42,k.y-h/2);g.lineTo(x+w*.5,k.y+h/2);g.lineTo(x-w*.5,k.y+h/2);g.closePath();g.fill();
+   g.fillStyle='#fff6d0';g.globalAlpha=.9*al;g.beginPath();g.ellipse(x,k.y+h/2-w*.1,w*.16,w*.26,0,0,7);g.fill();g.globalAlpha=1}
+  for(let i=SKY.length-1;i>=0;i--)if(SKY[i].y<-60)SKY.splice(i,1);
+  if(cur===5&&SKY.length<14&&Math.random()<dt*1.5)spawnSky(1,true)}
+ // 主角的燈升空時，拖著金色尾光
+ if(flying){const rc=hl.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.5;for(let i=0;i<3;i++)TR.push({x:cx+(Math.random()-.5)*rc.width*.5,y:cy+rc.height*.3,vx:(Math.random()-.5)*14,vy:10+Math.random()*26,l:1,z:1.2+Math.random()*2.2,s:Math.random()*3|0})}
+ if(TR.length){for(const q of TR){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt*.55;if(q.l>0){g.globalAlpha=q.l*.9;const z=q.z*3;g.drawImage(SP[q.s],q.x-z*4,q.y-z*4,z*8,z*8)}}g.globalAlpha=1;for(let i=TR.length-1;i>=0;i--)if(TR[i].l<=0)TR.splice(i,1)}
  if(QS.get('fz')!=='1')requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame);
 /* ---------- 測試用：?st=段落 &hp=進度（凍結） ---------- */
-const st=QS.get('st');if(st!==null){const n=+st;const pre=()=>{if(n>=4)['flower','fruit'].forEach(k=>picked.add(k));if(n===4){const hp=QS.get('hp');if(hp!==null){H.ready=true;H.fz=+hp;H.p=+hp;hl.disabled=false;const n0=performance.now();for(let i=0;i<160*(+hp);i++)H.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:Math.hypot(innerWidth,innerHeight)*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}}};
- pre();S.forEach((s,i)=>{s.style.transition='none'});go(n);setTimeout(()=>{S.forEach(s=>s.style.transition='');if(n===2){document.querySelectorAll('#txt i').forEach(e=>e.classList.add('on'));$('b2').hidden=false}if(n===4){$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}if(n===5){['f1','f2','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}},400)}
+const st=QS.get('st');if(st!==null){const n=+st;const pre=()=>{if(n===4){const hp=QS.get('hp');if(hp!==null){H.ready=true;H.fz=+hp;H.p=+hp;hl.disabled=false;const n0=performance.now();for(let i=0;i<160*(+hp);i++)H.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:Math.hypot(innerWidth,innerHeight)*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}}};
+ pre();S.forEach((s,i)=>{s.style.transition='none'});go(n);setTimeout(()=>{S.forEach(s=>s.style.transition='');if(n===2){const stl=document.createElement('style');stl.textContent='.txt i{transition:none!important}';document.head.appendChild(stl);setTimeout(()=>{document.querySelectorAll('#txt i').forEach(e=>e.classList.add('on'));$('b2').hidden=false},900)}if(n===4){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}if(n===5){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}},400)}
 </script>
 </body>
 </html>
