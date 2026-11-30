@@ -316,6 +316,12 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .abg{top:128px!important;height:48%!important}
 .ac{bottom:158px!important;z-index:4!important}.ac.l{left:25%!important}.ac.r{right:25%!important}
 @media (max-height:700px){#altar2{transform:scale(.8);transform-origin:50% 100%;margin-bottom:-6px}.abg{top:100px!important;height:44%!important}.tray{margin-top:2px}}
+/* 長按不選字、不跳出選單 */
+html,body,main,button,.st,.st *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bowbtn,.hl{touch-action:none}
+#tagimg{-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
@@ -476,6 +482,8 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 <script>
 const $=id=>document.getElementById(id);
 const QS=new URLSearchParams(location.search);
+document.addEventListener('contextmenu',e=>{if(e.target.id!=='tagimg')e.preventDefault()});
+document.addEventListener('selectstart',e=>{e.preventDefault()});
 if(QS.get('clean')==='1')document.documentElement.classList.add('clean');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&QS.get('motion')!=='full';
 /* ---------- 資料 ---------- */
