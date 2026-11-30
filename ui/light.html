@@ -320,7 +320,7 @@ function chantStart(){
   const T=[];let t=lead;const idx=[];PH.forEach((p,pi)=>{p.forEach((c,ci)=>{T.push(t);idx.push([pi,ci]);t+=per});t+=gap});
   const total=t+1.5,ac=AC;const base=ac?ac.currentTime:0,perfBase=performance.now();
   const FZC=QS.get('cpos');const nowS=()=>FZC!==null?T[Math.min(+FZC,T.length-1)]+0.05:(ac&&ac.state==='running'?ac.currentTime-base:(performance.now()-perfBase)/1000);
-  if(ac&&BUF.muyu){T.forEach((tt,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BUF.muyu;g.gain.value=(idx[i][1]===0?1.0:.78)*.9;s.playbackRate.value=1;s.connect(g);g.connect(master);s.start(base+tt);chantSrc.push(s)})}
+  if(ac&&BUF.muyu){T.forEach((tt,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BUF.muyu;g.gain.value=(idx[i][1]===0?.7:.5);s.playbackRate.value=1;s.connect(g);g.connect(master);s.start(base+tt);chantSrc.push(s)})}
   bell(.1,261.6,.13,2);if(ac)bell(total-1.6,261.6,.1,2);
   chantRun=true;let curP=-1,curC=-1;
   const show=pi=>{const L=p=>p?p.join(''):'&nbsp;';$('cp').textContent=PH[pi-1]?PH[pi-1].join(''):'';$('cn').textContent=PH[pi+1]?PH[pi+1].join(''):'';
