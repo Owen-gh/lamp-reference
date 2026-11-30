@@ -121,11 +121,19 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .gal .pl.on{opacity:1;transform:rotate(var(--r,0deg))}
 .gal .pl img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 @media (max-height:700px){.hl{top:4%}}
+.cl{font:400 20px/1.8 var(--serif);letter-spacing:.2em;color:rgba(241,217,165,.35);min-height:1.8em;padding-left:.2em;transition:opacity .5s}
+.cl.cur{font-size:30px;font-weight:600;line-height:1.7;margin:10px 0;min-height:1.7em;color:rgba(241,217,165,.55)}
+.cl.cur i{font-style:normal;transition:color .25s,text-shadow .4s}
+.cl.cur i.on{color:#FFE6A8;text-shadow:0 0 18px rgba(255,200,110,.75)}
+.cl.prev,.cl.next{opacity:.7}
+.cbar{width:min(260px,70vw);height:2px;background:rgba(241,217,165,.18);margin:34px auto 0;border-radius:2px;overflow:hidden}
+.cbar i{display:block;height:100%;width:0;background:var(--gold2)}
+.cend{font:400 19px/2 var(--serif);letter-spacing:.14em;color:var(--gold);margin:22px 0 0;min-height:4em}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div class="vig"></div>
-<header class="top"><div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="snd" id="snd" type="button" aria-pressed="true">聲音　開</button></header>
+<header class="top"><div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="snd" id="snd" type="button" aria-pressed="true">聲音　開</button></header>
 
 <main>
  <!-- 0 入場 -->
@@ -166,6 +174,25 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
   </div>
   <button class="go" id="b3" type="button">繼　續</button>
   <button class="skip" id="k3" type="button">略過</button>
+ </section>
+ <!-- 4 誦經 -->
+ <section class="st" id="s4c" aria-label="誦經">
+  <p class="kick">誦　經</p>
+  <div id="ci">
+   <h2>一起誦經</h2>
+   <div class="rule"></div>
+   <p class="lead" style="margin-top:0;font-size:16px">接下來約兩分半鐘。<br>輕輕跟著唸，或只是靜靜地看。<br>木魚一聲，一個字。</p>
+   <p class="lead" style="margin-top:10px;font-size:13px;color:rgba(241,217,165,.6)">示意：這裡先放《心經》（玄奘譯）。<br>實際誦哪一部經，由 Pets Mur Mur 決定。</p>
+   <button class="go" id="bc0" type="button">開　始</button>
+  </div>
+  <div id="cv" hidden>
+   <div class="cl prev" id="cp">&nbsp;</div>
+   <div class="cl cur" id="cc">&nbsp;</div>
+   <div class="cl next" id="cn">&nbsp;</div>
+   <div class="cbar"><i id="cb"></i></div>
+   <p class="cend" id="ce" aria-live="polite"></p>
+  </div>
+  <button class="skip" id="k4c" type="button">略過</button>
  </section>
  <!-- 4 點燈 -->
  <section class="st" id="s4" aria-label="點燈">
@@ -230,7 +257,7 @@ $('n0').textContent=pet;$('pq').innerHTML=esc(pet.slice(0,6))+'　';$('f2n').tex
 /* ---------- 聲音：預先合成好的真實鐘聲音檔（見 tools/bell_synth.py） ---------- */
 let AC=null,master=null,muted=false,drone=null,riseSrc=null;const BUF={};
 function audioInit(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C){AC=new C();master=AC.createGain();master.gain.value=muted?0:1;master.connect(AC.destination);loadSnd()}}if(AC&&AC.state==='suspended')AC.resume()}catch(e){AC=null}}
-function loadSnd(){['bowl','bell','rise','pad'].forEach(n=>fetch('snd/'+n+'.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(x=>{BUF[n]=x}).catch(()=>{}))}
+function loadSnd(){['bowl','bell','rise','pad','muyu'].forEach(n=>fetch('snd/'+n+'.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(x=>{BUF[n]=x}).catch(()=>{}))}
 // 低於 400 Hz 用頌缽（磬），其餘用小銅鈴；以播放速度換音高
 function bell(at,f,vol,sc){if(!AC)return;const kind=f<400?'bowl':'bell',buf=BUF[kind];if(!buf)return;
  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.playbackRate.value=f/(kind==='bowl'?261.6:1046.5);g.gain.value=Math.min(1,vol*(kind==='bowl'?3:2.4)/(sc>1.6?1:1));
@@ -244,7 +271,7 @@ $('snd').onclick=()=>{muted=!muted;$('snd').setAttribute('aria-pressed',!muted);
 /* ---------- 段落 ---------- */
 const S=[...document.querySelectorAll('.st')],dots=[...document.querySelectorAll('#steps i')];let cur=-1,timers=[];
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
-function go(n){timers.forEach(clearTimeout);timers=[];S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
+function go(n){timers.forEach(clearTimeout);timers=[];if(typeof chantStop==='function'&&n!==4)chantStop();S.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));cur=n;window.scrollTo(0,0);enter[n]&&later(enter[n],900)}
 const enter=[
  null,
  /* 三息 */()=>{const br=$('breath'),bl=$('bl'),bc=$('bc');br.classList.remove('go-on');void br.offsetWidth;br.classList.add('go-on');
@@ -253,6 +280,7 @@ const enter=[
   later(()=>{bl.textContent='很好。';bc.textContent=' '},15000);later(()=>go(2),16800)},
  /* 疏文 */()=>buildScroll(),
  /* 獻供 */null,
+ /* 誦經 */()=>{chantIntro()},
  /* 點燈 */()=>{startHold()},
  /* 圓滿 */()=>{fin()}
 ];
@@ -278,6 +306,34 @@ function buildScroll(){
 /* ---------- 獻供 ---------- */
 const picked=new Set(['flower','fruit','veg','water']);
 document.querySelectorAll('.of').forEach(b=>b.onclick=()=>{const k=b.dataset.o;picked.has(k)?picked.delete(k):picked.add(k);b.setAttribute('aria-pressed',picked.has(k));if(AC&&!muted)bell(0,880,.05,.5)});
+/* ---------- 誦經（電子誦經：逐字亮起＋木魚節奏）。示意用《心經》，玄奘譯，公有領域 ---------- */
+const SUTRA='觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。舍利子，色不異空，空不異色，色即是空，空即是色，受想行識，亦復如是。舍利子，是諸法空相，不生不滅，不垢不淨，不增不減。是故空中無色，無受想行識，無眼耳鼻舌身意，無色聲香味觸法，無眼界，乃至無意識界，無無明，亦無無明盡，乃至無老死，亦無老死盡，無苦集滅道，無智亦無得，以無所得故。菩提薩埵，依般若波羅蜜多故，心無罣礙，無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。故說般若波羅蜜多咒，即說咒曰：揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶。';
+const PH=SUTRA.split(/(?<=[，。：])/).filter(Boolean).map(t=>[...t.replace(/[，。：]/g,'')]);
+let chantSrc=[],chantRAF=0,chantT0=0,chantRun=false;
+function chantIntro(){$('ci').hidden=false;$('cv').hidden=true;$('k4c').hidden=false;chantRun=false}
+function chantStop(){chantRun=false;clearTimeout(chantRAF);chantSrc.forEach(s=>{try{s.stop()}catch(e){}});chantSrc=[]}
+$('bc0').onclick=()=>{audioInit();$('ci').hidden=true;$('cv').hidden=false;chantStart()};
+$('k4c').onclick=()=>{chantStop();go(5)};
+function chantStart(){
+  const per=reduce?.34:.5,gap=.28,lead=1.2;
+  // 每個字的開始時間
+  const T=[];let t=lead;const idx=[];PH.forEach((p,pi)=>{p.forEach((c,ci)=>{T.push(t);idx.push([pi,ci]);t+=per});t+=gap});
+  const total=t+1.5,ac=AC;const base=ac?ac.currentTime:0,perfBase=performance.now();
+  const FZC=QS.get('cpos');const nowS=()=>FZC!==null?T[Math.min(+FZC,T.length-1)]+0.05:(ac&&ac.state==='running'?ac.currentTime-base:(performance.now()-perfBase)/1000);
+  if(ac&&BUF.muyu){T.forEach((tt,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BUF.muyu;g.gain.value=(idx[i][1]===0?1.0:.78)*.9;s.playbackRate.value=1;s.connect(g);g.connect(master);s.start(base+tt);chantSrc.push(s)})}
+  bell(.1,261.6,.13,2);if(ac)bell(total-1.6,261.6,.1,2);
+  chantRun=true;let curP=-1,curC=-1;
+  const show=pi=>{const L=p=>p?p.join(''):'&nbsp;';$('cp').textContent=PH[pi-1]?PH[pi-1].join(''):'';$('cn').textContent=PH[pi+1]?PH[pi+1].join(''):'';
+    $('cc').innerHTML=PH[pi].map((c,i)=>'<i data-c="'+i+'">'+c+'</i>').join('')};
+  (function loop(){if(!chantRun)return;const n=nowS();
+    let k=-1;for(let i=0;i<T.length;i++){if(T[i]<=n)k=i;else break}
+    if(k>=0){const[pi,ci]=idx[k];if(pi!==curP){curP=pi;show(pi)}
+      if(ci!==curC||pi!==curP){}
+      const ch=$('cc').children;for(let i=0;i<ch.length;i++)ch[i].classList.toggle('on',i<=ci)}
+    $('cb').style.width=Math.min(100,n/total*100)+'%';
+    if(n>=total-1.4&&!$('ce').dataset.done){$('ce').dataset.done=1;$('ce').innerHTML='願這份心意，<br>化作光，陪著牠。';$('cc').innerHTML='&nbsp;';$('cp').textContent='';$('cn').textContent='';later(()=>{chantStop();$('ce').dataset.done='';$('ce').innerHTML='';go(5)},4500)}
+    chantRAF=setTimeout(loop,60)})();
+}
 /* ---------- 點燈 ---------- */
 let flying=false,SKY=[],TR=[];
 function spawnSky(n,low){for(let i=0;i<n;i++)SKY.push({x:Math.random()*W,y:Hh+30+Math.random()*Hh*(low?.8:.5),w:9+Math.random()*17,vy:16+Math.random()*24,p:Math.random()*6,a:0,d:Math.random()*1800,t0:performance.now()})}
@@ -297,7 +353,7 @@ function lit(){if(H.done)return;H.done=true;H.holding=false;hstop();H.tc=perform
  bell(0,1046.5,.2,1.3);bell(.22,1568,.12,1.2);bell(.5,2093,.07,1);bell(0,261.6,.16,2.2);droneTo(.5,2);
  navigator.vibrate&&!reduce&&navigator.vibrate([30,40,70]);hl.disabled=true;$('plaque').classList.add('lit');
  later(()=>{$('tip2').innerHTML='燈，亮了。'},900);
- if(reduce){later(()=>go(5),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},3000);later(()=>{flying=false},9600);later(()=>go(5),10400)}}
+ if(reduce){later(()=>go(6),1800)}else{later(()=>{$('tip2').innerHTML='願望，隨燈升上夜空。';$('altar').classList.add('up');hl.classList.add('fly');flying=true;spawnSky(26);bell(.2,261.6,.12,2.4)},3000);later(()=>{flying=false},9600);later(()=>go(6),10400)}}
 /* ---------- 圓滿 ---------- */
 function fin(){
  const gl=$('gal');gl.innerHTML=gallery.slice(0,5).map((u,i)=>'<div class="pl" style="--r:'+[-4,3,-2,4,-3][i]+'deg"><img alt="" src="'+u+'"></div>').join('');gl.querySelectorAll('.pl').forEach((e,i)=>later(()=>e.classList.add('on'),7800+i*500));
@@ -335,9 +391,9 @@ let last=performance.now();
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,Hh);g.globalCompositeOperation='lighter';
  // 塵光：緩緩上飄
- for(const m of M){m.y-=m.v*dt*10;if(m.y<-.05){m.y=1.05;m.x=Math.random()}const a=(.12+.1*Math.sin(now/1500+m.p))*(cur===5?1.6:1);g.globalAlpha=a;const z=m.z*3;g.drawImage(SP[m.s],m.x*W-z*4,m.y*Hh-z*4,z*8,z*8)}
+ for(const m of M){m.y-=m.v*dt*10;if(m.y<-.05){m.y=1.05;m.x=Math.random()}const a=(.12+.1*Math.sin(now/1500+m.p))*(cur===6?1.6:1);g.globalAlpha=a;const z=m.z*3;g.drawImage(SP[m.s],m.x*W-z*4,m.y*Hh-z*4,z*8,z*8)}
  g.globalAlpha=1;
- if(cur===4){
+ if(cur===5){
   if(!H.done&&H.fz===null){H.p=Math.max(0,Math.min(1,H.p+(H.holding?dt/2.9:-dt/.8)));if(H.holding&&now-H.vib>380){H.vib=now;navigator.vibrate&&navigator.vibrate(10)}if(H.p>=1)lit()}
   const p=H.done?1:H.p;$('ringp').style.strokeDashoffset=289*(1-p);hon.style.opacity=H.done?1:Math.min(.92,p*.92+(H.holding?.05*Math.sin(now/55):0));
   const rc=hl.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.45,Rl=rc.width*.42,BIG=Math.hypot(W,Hh);
@@ -356,7 +412,7 @@ function frame(now){
    g.beginPath();g.moveTo(x-w*.42,k.y-h/2);g.lineTo(x+w*.42,k.y-h/2);g.lineTo(x+w*.5,k.y+h/2);g.lineTo(x-w*.5,k.y+h/2);g.closePath();g.fill();
    g.fillStyle='#fff6d0';g.globalAlpha=.9*al;g.beginPath();g.ellipse(x,k.y+h/2-w*.1,w*.16,w*.26,0,0,7);g.fill();g.globalAlpha=1}
   for(let i=SKY.length-1;i>=0;i--)if(SKY[i].y<-60)SKY.splice(i,1);
-  if(cur===5&&SKY.length<14&&Math.random()<dt*1.5)spawnSky(1,true)}
+  if(cur===6&&SKY.length<14&&Math.random()<dt*1.5)spawnSky(1,true)}
  // 主角的燈升空時，拖著金色尾光
  if(flying){const rc=hl.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.5;for(let i=0;i<3;i++)TR.push({x:cx+(Math.random()-.5)*rc.width*.5,y:cy+rc.height*.3,vx:(Math.random()-.5)*14,vy:10+Math.random()*26,l:1,z:1.2+Math.random()*2.2,s:Math.random()*3|0})}
  if(TR.length){for(const q of TR){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt*.55;if(q.l>0){g.globalAlpha=q.l*.9;const z=q.z*3;g.drawImage(SP[q.s],q.x-z*4,q.y-z*4,z*8,z*8)}}g.globalAlpha=1;for(let i=TR.length-1;i>=0;i--)if(TR[i].l<=0)TR.splice(i,1)}
@@ -364,8 +420,8 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 /* ---------- 測試用：?st=段落 &hp=進度（凍結） ---------- */
-const st=QS.get('st');if(st!==null){const n=+st;const pre=()=>{if(n===4){const hp=QS.get('hp');if(hp!==null){H.ready=true;H.fz=+hp;H.p=+hp;hl.disabled=false;const n0=performance.now();for(let i=0;i<160*(+hp);i++)H.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:Math.hypot(innerWidth,innerHeight)*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}}};
- pre();S.forEach((s,i)=>{s.style.transition='none'});go(n);setTimeout(()=>{S.forEach(s=>s.style.transition='');if(n===2){const stl=document.createElement('style');stl.textContent='.txt i{transition:none!important}';document.head.appendChild(stl);setTimeout(()=>{document.querySelectorAll('#txt i').forEach(e=>e.classList.add('on'));$('b2').hidden=false},900)}if(n===4){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}if(n===5){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}},400)}
+const st=QS.get('st');if(st!==null){const n=+st;const pre=()=>{if(n===5){const hp=QS.get('hp');if(hp!==null){H.ready=true;H.fz=+hp;H.p=+hp;hl.disabled=false;const n0=performance.now();for(let i=0;i<160*(+hp);i++)H.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:Math.hypot(innerWidth,innerHeight)*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}}};
+ pre();S.forEach((s,i)=>{s.style.transition='none'});go(n);setTimeout(()=>{S.forEach(s=>s.style.transition='');if(n===2){const stl=document.createElement('style');stl.textContent='.txt i{transition:none!important}';document.head.appendChild(stl);setTimeout(()=>{document.querySelectorAll('#txt i').forEach(e=>e.classList.add('on'));$('b2').hidden=false},900)}if(n===4&&QS.get('cpos')!==null){setTimeout(()=>$('bc0').click(),1300)}if(n===5){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}if(n===6){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}},400)}
 </script>
 </body>
 </html>
