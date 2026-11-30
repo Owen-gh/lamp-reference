@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="寵物光明燈・為牠點一盞燈"><meta property="og:description" content="線上就能點，價格公開透明。牠會寫一封信給你。"><meta property="og:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
 
 </head>
@@ -32,12 +32,12 @@
   <div class="stage" id="stage">
     <div class="dusk"></div><div class="glow"></div>
     <img class="deco g1" src="img/grass1.webp" alt=""><img class="deco g2" src="img/grass2.webp" alt="">
-    <button class="lampbtn" id="lamp" type="button" aria-pressed="false" aria-label="點一下，把燈點亮"><img class="off" src="img/lamp_off.webp" alt="" width="709" height="760"><img class="on" src="img/lamp_on.webp" alt="" width="709" height="760"></button>
+    <button class="lampbtn" id="lamp" type="button" aria-pressed="false" aria-label="先試點看看"><img class="off" src="img/lamp_off.webp" alt="" width="709" height="760"><img class="on" src="img/lamp_on.webp" alt="" width="709" height="760"></button>
     <svg class="ground" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q50 7 100 13 T200 11 T300 14 T398 10" stroke="#262626" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#crayon)"/></svg>
     <div class="cast" aria-hidden="true">
       <img class="a chick" src="img/c_chick.webp" alt=""><img class="a rabbit" src="img/c_rabbit.webp" alt=""><img class="a worm" src="img/c_worm.webp" alt=""><img class="a cat" src="img/c_cat.webp" alt=""><img class="a cow" src="img/c_cow.webp" alt=""><img class="a mouse" src="img/c_mouse.webp" alt=""><img class="a dog" src="img/c_dog.webp" alt="">
     </div>
-    <span class="tap" id="tap">點一下，把燈點亮</span>
+    <span class="tap" id="tap">先試點看看</span>
   </div>
   <p class="say" id="say" aria-live="polite"></p>
   <p class="cta"><a class="btn" href="#book" id="cta">為牠點一盞燈</a></p>
@@ -50,7 +50,7 @@
   <h2 id="h-flow">一盞燈，是這樣點亮的</h2>
   <ol class="path">
     <li><span class="no">1</span><div><b>告訴我們牠</b><span>名字、照片，還有你想為牠祈福的事</span></div><img src="img/cat.webp" alt=""></li>
-    <li><span class="no">2</span><div><b>我們為牠點燈</b><span>你會看到點燈儀式的可愛動畫</span></div><img src="img/dog.webp" alt=""></li>
+    <li><span class="no">2</span><div><b>付款後，親手為牠點燈</b><span>按住燈三秒，把心意送進去，再存下燈牌</span></div><img src="img/dog.webp" alt=""></li>
     <li><span class="no">3</span><div><b>7 個工作天，收到牠的信</b><span>寄到你的信箱，打開會跳出來喔</span></div><img src="img/rabbit.webp" alt=""></li>
     <li><span class="no">4</span><div><b>每半年，收到燈的維護通知</b><span>一年兩次，讓你知道這盞燈正在被維護（誦經）</span></div><img src="img/dog_hearts.webp" alt=""></li>
   </ol>
@@ -147,7 +147,7 @@
   </div>
   <p class="skipline"><button class="linkbtn" id="skip" type="button">不方便按住？直接點亮</button></p>
   <div class="res"><p style="font:400 22px/1.4 var(--display);margin:0">燈亮了。</p>
-    <div class="card"><div class="nm" id="rn"></div><div class="small" id="rd"></div><div class="small" id="rd2"></div><div class="tagwrap"><img id="tagimg" alt="" hidden><button class="btn ghost" id="tagsave" type="button" hidden>存下燈牌</button><div class="small" id="tagnote" hidden>長按圖片也能存</div></div><p style="margin:8px 0 0">我們收到了。<br>7 個工作天內，信會寄到你的信箱。</p></div>
+    <div class="card"><div class="nm" id="rn"></div><div class="small" id="rd"></div><div class="small" id="rd2"></div><div class="tagwrap"><img id="tagimg" alt="" hidden><button class="btn ghost" id="tagsave" type="button" hidden>存下燈牌</button><div class="small" id="tagnote" hidden>長按圖片也能存</div></div><p style="margin:8px 0 0">付款完成，我們收到了。<br>7 個工作天內，信會寄到你的信箱。</p></div>
     <p><button class="btn" id="cl" type="button" style="margin-top:14px">回到網頁</button></p></div>
 </div>
 
@@ -166,7 +166,7 @@ function bell(at,f,vol){if(!AC)return;const t=AC.currentTime+at,m=AC.createGain(
 // 聚攏時一段很輕的上升氛圍音
 function swell(dur){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(520,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur+.05);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.1)}
-function finish(on){lamp.classList.toggle('lit',on);lamp.setAttribute('aria-pressed',on);stage.classList.toggle('lit',on);$('say').textContent=on?'亮了！牠們都在歡呼。':'';
+function finish(on){lamp.classList.toggle('lit',on);lamp.setAttribute('aria-pressed',on);stage.classList.toggle('lit',on);$('say').innerHTML=on?'亮了！牠們都在歡呼。<small>這是試點。正式的點燈儀式，在付款之後。</small>':'';
   const o=lamp.querySelector('.on');o.style.transition='';o.style.opacity='';stage.style.setProperty('--dusk',0);stage.style.setProperty('--gl',on?1:0);}
 function burst(){const cs=['#E8821E','#FFC870','#FFD3E0','#CDEFE0','#D6E8FF'];
   for(let i=0;i<16;i++){const s=document.createElement('span');s.className='spark';const a=(i/16)*Math.PI*2,d=70+Math.random()*60;
@@ -264,6 +264,7 @@ const f=$('f'),pg=$('pg'),sn=$('stepno');
 function save(){try{const c=JSON.parse(JSON.stringify(D));delete c.photos;localStorage.setItem('pl_draft',JSON.stringify({D:c}))}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function draw(){
+  f.dataset.pay='';
   const q=Q[i];pg.style.width=((i+1)/Q.length*100)+'%';sn.textContent='第 '+(i+1)+' 題／共 '+Q.length+' 題';$('mascot').src='img/'+MASCOT[i]+'.webp';
   let h='<div class="q '+(dir<0?'back':'')+'"><h3>'+q.t+'</h3>'+(q.h?'<p class="hint">'+q.h+'</p>':'');
   if(q.notice)h+='<p class="notice">'+q.notice+'</p>';
@@ -276,7 +277,7 @@ function draw(){
   if(q.confirm){const w=D.sel.wish.concat(D.wishOther?[D.wishOther]:[]).join('、')||'（沒有選）';
     h+='<ul class="sum"><li><span>毛孩</span><span>'+esc(D.pet)+'（'+esc(D.sel.kind||'未選')+'）</span></li><li><span>祈福</span><span>'+esc(w)+'</span></li><li><span>信寄到</span><span>'+esc(D.email)+'</span></li><li><span>加購</span><span>'+(D.sel.letter?'實體信件 NT$390（含運費）':'無')+'</span></li><li><span>費用</span><span>'+(D.sel.letter?'NT$3,990（燈 3,600＋實體信件 390，含運費）':'NT$3,600')+'</span></li></ul>'+
     '<label class="toggle"><input type="checkbox" id="a1" '+(D.agree1?'checked':'')+'><span>我知道這是<b>單次書信</b>，寄出後無法更改。</span></label><label class="toggle"><input type="checkbox" id="a2" '+(D.agree2?'checked':'')+'><span>我知道付款後<b>無法退款</b>，也不開發票。（<a href="terms.html" target="_blank">看完整須知</a>）</span></label>'}
-  h+='<p class="err" id="er" role="alert"></p><div class="nav">'+(i?'<button type="button" class="link" id="bk">上一題</button>':'<span></span>')+'<button class="btn sm" type="submit">'+(i===Q.length-1?'確認並點燈':'下一題')+'</button></div></div>';
+  h+='<p class="err" id="er" role="alert"></p><div class="nav">'+(i?'<button type="button" class="link" id="bk">上一題</button>':'<span></span>')+'<button class="btn sm" type="submit">'+(i===Q.length-1?'前往付款':'下一題')+'</button></div></div>';
   f.innerHTML=h;
   f.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{D.sel.kind=b.dataset.k;f.querySelectorAll('.opt[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));save()});
   f.querySelectorAll('.opt[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w,k=D.sel.wish.indexOf(w);k>=0?D.sel.wish.splice(k,1):D.sel.wish.push(w);b.setAttribute('aria-pressed',k<0);save()});
@@ -285,14 +286,27 @@ function draw(){
   if($('p_a')){showThumbs();$('p_a').onchange=e=>{const fl=e.target.files[0];D.photos.avatar=fl?URL.createObjectURL(fl):null;showThumbs()};$('p_g').onchange=e=>{D.photos.gallery=[...e.target.files].slice(0,6).map(x=>URL.createObjectURL(x));showThumbs()}}
   if($('bk'))$('bk').onclick=()=>{grab();dir=-1;i--;draw()};
 }
+function showPay(){
+  pg.style.width='100%';sn.textContent='付款';$('mascot').src='img/cat.webp';
+  const total=D.sel.letter?'NT$3,990':'NT$3,600';
+  f.dataset.pay='1';
+  f.innerHTML='<div class="q"><h3>付款</h3><p class="hint">付款完成後，就能親手為牠點燈。</p>'+
+   '<ul class="sum"><li><span>毛孩</span><span>'+esc(D.pet)+'</span></li><li><span>信寄到</span><span>'+esc(D.email)+'</span></li><li><span>光明燈一年</span><span>NT$3,600</span></li>'+(D.sel.letter?'<li><span>實體信件（含運費）</span><span>NT$390</span></li>':'')+'<li><span><b>應付</b></span><span><b>'+total+'</b></span></li></ul>'+
+   '<p class="paym">可以用信用卡、網路 ATM、超商代碼等方式付款。<span class="todo">實際支付方式以收款帳號開通為準</span></p>'+
+   '<p class="err" id="er" role="alert"></p><div class="nav"><button type="button" class="link" id="bk">上一步</button><button class="btn sm" type="submit">付款 '+total+'</button></div>'+
+   '<p class="small devonly" style="margin-top:10px">UI 示意：這裡之後會前往付款頁。目前按下去就視為付款成功，進入點燈儀式。</p></div>';
+  $('bk').onclick=()=>{f.dataset.pay='';dir=-1;draw()};
+}
 function showThumbs(){if($('ta'))$('ta').innerHTML=D.photos.avatar?'<img src="'+D.photos.avatar+'" alt="大頭貼預覽">':'';if($('tg'))$('tg').innerHTML=D.photos.gallery.map(u=>'<img src="'+u+'" alt="輪播照片預覽">').join('')}
 function grab(){f.querySelectorAll('input.fld,textarea.fld').forEach(el=>{D[el.id.replace('i_','')]=el.value.trim()});save()}
-f.addEventListener('submit',e=>{e.preventDefault();grab();const q=Q[i],er=$('er');
+f.addEventListener('submit',e=>{e.preventDefault();
+  if(f.dataset.pay==='1'){f.dataset.pay='';ritual();return}
+  grab();const q=Q[i],er=$('er');
   if(q.id==='who'){if(!D.owner){er.textContent='請告訴我們怎麼稱呼你';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(D.email||'')){er.textContent='信箱格式好像不太對，再看一下喔';return}}
   if(q.id==='pet'&&!D.pet){er.textContent='請寫下牠的名字';return}
   if(q.id==='kind'&&!D.sel.kind){er.textContent='請選一個最接近的';return}
   if(q.id==='msg'&&!D.msg){er.textContent='牠想聽你說說話，寫一句也可以';return}
-  if(q.confirm){if(!D.agree1||!D.agree2){er.textContent='請先勾選上面兩項，我們才能幫牠點燈';return}ritual();return}
+  if(q.confirm){if(!D.agree1||!D.agree2){er.textContent='請先勾選上面兩項，才能前往付款';return}showPay();window.scrollTo({top:$('book').offsetTop-8,behavior:reduce?'auto':'smooth'});return}
   dir=1;i++;draw();window.scrollTo({top:$('book').offsetTop-8,behavior:reduce?'auto':'smooth'})});
 // 四、完成
 const ov=$('ov');
@@ -337,7 +351,7 @@ function ritual(){
   const now=new Date(),end=new Date(now);end.setFullYear(end.getFullYear()+1);const f=d=>d.toISOString().slice(0,10);
   $('rd').textContent='點燈日 '+f(now);$('rd2').textContent='燈亮到 '+f(end);
   ov.className='on';$('hold').disabled=true;$('holdon').style.opacity=0;$('ringp').style.strokeDashoffset=289;
-  const tip=$('ovtip');tip.textContent='先深呼吸一下，想著牠。';tip.className='tip breathe';
+  const tip=$('ovtip');tip.textContent='付款完成，謝謝你。先深呼吸一下，想著牠。';tip.className='tip breathe';
   audioInit();
   const open=()=>{if(ovSt&&ovSt.done)return;tip.innerHTML='按住燈，三秒，把心意送進去。<small>燈不在多，在心誠。</small>';tip.className='tip';$('hold').disabled=false;ovSt.ready=true};
   const cv=$('ovfx'),dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;pointer-events:none';cv.width=W*dpr;cv.height=H*dpr;
@@ -388,7 +402,7 @@ new IntersectionObserver(([e])=>{heroOut=!e.isIntersecting;upd()}).observe($('ct
 new IntersectionObserver(([e])=>{inBook=e.isIntersecting;upd()},{threshold:.12}).observe($('book'));
 // 供測試與一覽頁使用
 const sp=new URLSearchParams(location.search).get('s');if(sp&&sp.startsWith('q'))i=Math.min(+sp.slice(1)||0,Q.length-1);
-if(sp==='ov'){D.pet='小黑';D.msg='謝謝你陪我，我會乖乖的';setTimeout(ritual,100)}if(sp==='lit')setTimeout(()=>lamp.click(),QS.get('rt')?900:50);if(sp==='open')setTimeout(()=>env.click(),50);
+if(sp==='pay'){D.pet='小黑';D.email='a@b.co';D.sel.letter=true;setTimeout(()=>{showPay();$('book').scrollIntoView({behavior:'instant'})},100)}if(sp==='ov'){D.pet='小黑';D.msg='謝謝你陪我，我會乖乖的';setTimeout(ritual,100)}if(sp==='lit')setTimeout(()=>lamp.click(),QS.get('rt')?900:50);if(sp==='open')setTimeout(()=>env.click(),50);
 draw();
 const go=new URLSearchParams(location.search).get('go');if(go)setTimeout(()=>{const el=document.getElementById(go);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:'instant'})},400);
 window.__s={D,Q,get i(){return i},draw,ritual};
