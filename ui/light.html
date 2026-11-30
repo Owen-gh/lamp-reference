@@ -258,6 +258,9 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 #s6a>*:not(.abg){position:relative;z-index:2}
 #s6a .altarhalo{z-index:1}
 @media (max-height:700px){.hplq{top:44px}}
+.godsw{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 48px);z-index:40;background:rgba(0,0,0,.55);border:1px solid rgba(241,217,165,.5);border-radius:999px;color:var(--gold);font:400 12px/1 var(--sans);padding:8px 12px;min-height:34px}
+.clean .godsw{display:none}
+.hall.goldgod .hgod{filter:drop-shadow(0 0 34px rgba(var(--glow),.8)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 </style>
 </head>
 <body>
@@ -411,6 +414,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  </section>
 </main>
 <div class="demo" id="demo"></div>
+<button class="godsw devonly" id="godsw" type="button">神像：插畫</button>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -524,7 +528,11 @@ const DEITY=[
  {bg:'img/bg_yaoshi.webp',img:'img/god_yaoshi.webp',hall:'藥師殿',th:'y',name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
  {bg:'img/bg_tudi.webp',img:'img/god_tudi.webp',hall:'福德祠',th:'t',name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
 ];
-function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;$('hbg').src=d.bg;if(d.img)$('hgod').src=d.img;$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
+const GOLD={'img/god_guanyin.webp':'img/god_gold_guanyin.webp','img/god_yaoshi.webp':'img/god_gold_yaoshi.webp','img/god_tudi.webp':'img/god_gold_tudi.webp'};
+let GODS=(QS.get('gods')==='gold')?'gold':'ill';
+function godSrc(p){return GODS==='gold'&&GOLD[p]?GOLD[p]:p}
+function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;$('hbg').src=d.bg;if(d.img)$('hgod').src=godSrc(d.img);$('hall').classList.toggle('goldgod',GODS==='gold');$('hplq').textContent=d.hall;h.classList.remove('bowed');$('hkick').textContent=i===0?'先　拜　天　公':'進　殿　參　拜'}
+$('godsw').textContent='神像：'+(GODS==='gold'?'金身':'插畫');$('godsw').onclick=()=>{GODS=GODS==='gold'?'ill':'gold';$('godsw').textContent='神像：'+(GODS==='gold'?'金身':'插畫');const i=Math.min(Math.max(bowN,0),DEITY.length-1);setHall(i)};
 function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on');
  // 先讓人把介紹讀完，過一會兒才出現鞠躬鈕
  bowP=0;$('bbow').style.setProperty('--p',0);$('bbow').hidden=true;$('bbowk').hidden=true;
