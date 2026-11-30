@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="寵物光明燈・為牠點一盞燈"><meta property="og:description" content="線上就能點，價格公開透明。牠會寫一封信給你。"><meta property="og:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://owen-gh.github.io/lamp-reference/ui/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
 
 </head>
@@ -147,7 +147,7 @@
   </div>
   <p class="skipline"><button class="linkbtn" id="skip" type="button">不方便按住？直接點亮</button></p>
   <div class="res"><p style="font:400 22px/1.4 var(--display);margin:0">燈亮了。</p>
-    <div class="card"><div class="nm" id="rn"></div><div class="small" id="rd"></div><div class="small" id="rd2"></div><p style="margin:8px 0 0">我們收到了。<br>7 個工作天內，信會寄到你的信箱。</p></div>
+    <div class="card"><div class="nm" id="rn"></div><div class="small" id="rd"></div><div class="small" id="rd2"></div><div class="tagwrap"><img id="tagimg" alt="" hidden><button class="btn ghost" id="tagsave" type="button" hidden>存下燈牌</button><div class="small" id="tagnote" hidden>長按圖片也能存</div></div><p style="margin:8px 0 0">我們收到了。<br>7 個工作天內，信會寄到你的信箱。</p></div>
     <p><button class="btn" id="cl" type="button" style="margin-top:14px">回到網頁</button></p></div>
 </div>
 
@@ -299,17 +299,47 @@ const ov=$('ov');
 let spr2=null;
 function sprites(){if(spr2)return spr2;return spr2=[40,34,48].map(h=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,`hsla(${h},100%,88%,1)`);gr.addColorStop(.25,`hsla(${h},100%,68%,.85)`);gr.addColorStop(1,`hsla(${h},100%,55%,0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c})}
-let ovT=[],ovRAF=0,ovSt=null;
+let ovT=[],ovRAF=0,ovSt=null,tagURL='';
+const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+async function makeTag(){
+  try{
+    const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+    try{await document.fonts.ready}catch(e){}
+    const F='"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+    g.fillStyle='#FFF8EC';g.fillRect(0,0,W,H);
+    const gr=g.createRadialGradient(W/2,470,40,W/2,470,620);gr.addColorStop(0,'rgba(255,200,110,.75)');gr.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.strokeStyle='#E8C9A0';g.lineWidth=6;g.setLineDash([2,16]);g.lineCap='round';g.strokeRect(36,36,W-72,H-72);g.setLineDash([]);
+    const lamp=await loadImg('img/lamp_on.webp');if(lamp){const h=620,w=lamp.width*h/lamp.height;g.drawImage(lamp,(W-w)/2,110,w,h)}
+    g.textAlign='center';g.fillStyle='#8E4A06';g.font='400 84px '+F;g.fillText((D.pet||'牠')+' 的燈',W/2,850);
+    const now=new Date(),end=new Date(now);end.setFullYear(end.getFullYear()+1);const f=d=>d.toISOString().slice(0,10);
+    g.fillStyle='#6B4A1B';g.font='400 38px '+F;g.fillText('點燈日 '+f(now)+'　・　燈亮到 '+f(end),W/2,920);
+    const msg=(D.msg||'').replace(/\s+/g,' ').trim();
+    if(msg){g.font='400 40px '+F;g.fillStyle='#A85408';const lines=[];let cur='';for(const ch of msg){if(g.measureText(cur+ch).width>820){lines.push(cur);cur=ch}else cur+=ch}if(cur)lines.push(cur);
+      lines.slice(0,3).forEach((l,i)=>g.fillText((i===0?'「':'')+l+((i===Math.min(lines.length,3)-1)?(lines.length>3?'…」':'」'):''),W/2,1010+i*58))}
+    const row=['chick','rabbit','worm','cat','cow','mouse','dog'];const ims=await Promise.all(row.map(n=>loadImg('img/c_'+n+'.webp')));
+    const hh={chick:105,rabbit:114,worm:44,cat:59,cow:111,mouse:62,dog:70};let tw=0;const sz=ims.map((im,i)=>{if(!im)return[0,0];const h=(hh[row[i]]+24)*.95;return[im.width*h/im.height,h]});sz.forEach(z=>tw+=z[0]+10);let x=(W-tw)/2;
+    g.strokeStyle='#262626';g.lineWidth=7;g.beginPath();g.moveTo(80,1262);g.lineTo(W-80,1262);g.stroke();
+    ims.forEach((im,i)=>{if(im){g.drawImage(im,x,1262-sz[i][1]+6,sz[i][0],sz[i][1])}x+=sz[i][0]+10});
+    g.fillStyle='#A85408';g.font='400 30px '+F;g.fillText('Pets Mur Mur',W/2,1316);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;
+    if(tagURL)URL.revokeObjectURL(tagURL);tagURL=URL.createObjectURL(blob);
+    const im=$('tagimg');im.src=tagURL;im.hidden=false;$('tagsave').hidden=false;$('tagnote').hidden=false;
+  }catch(e){console.error(e)}
+}
+$('tagsave').onclick=()=>{if(!tagURL)return;const a=document.createElement('a');a.href=tagURL;a.download=(D.pet||'燈牌')+'的燈牌.png';document.body.appendChild(a);a.click();a.remove()};
 function ritual(){
   ovT.forEach(clearTimeout);ovT=[];cancelAnimationFrame(ovRAF);
   const pet=D.pet||'牠',msg=(D.msg||'').slice(0,36)+((D.msg||'').length>36?'…':'');
-  $('ovw').textContent=msg;$('rn').textContent=pet+' 的燈';$('nm0').textContent=pet;
+  const chars=t=>[...t].map((c,i)=>'<i style="--d:'+i+'">'+(c===' '?'&nbsp;':c.replace(/[&<>]/g,''))+'</i>').join('');
+  const L1='謹以此燈',L2='為 '+pet+' 祈願',L3=msg?'「'+msg+'」':'';
+  $('ovw').innerHTML='<div class="l1">'+chars(L1)+'</div><div class="l2">'+chars(L2)+'</div>'+(L3?'<div class="l3">'+chars(L3)+'</div>':'');
+  const nCh=[...L1].length+[...L2].length+[...L3].length;$('rn').textContent=pet+' 的燈';$('nm0').textContent=pet;
   const now=new Date(),end=new Date(now);end.setFullYear(end.getFullYear()+1);const f=d=>d.toISOString().slice(0,10);
   $('rd').textContent='點燈日 '+f(now);$('rd2').textContent='燈亮到 '+f(end);
   ov.className='on';$('hold').disabled=true;$('holdon').style.opacity=0;$('ringp').style.strokeDashoffset=289;
   const tip=$('ovtip');tip.textContent='先深呼吸一下，想著牠。';tip.className='tip breathe';
   audioInit();
-  const open=()=>{if(ovSt&&ovSt.done)return;tip.textContent='按住燈，三秒，把心意送進去。';tip.className='tip';$('hold').disabled=false;ovSt.ready=true};
+  const open=()=>{if(ovSt&&ovSt.done)return;tip.innerHTML='按住燈，三秒，把心意送進去。<small>燈不在多，在心誠。</small>';tip.className='tip';$('hold').disabled=false;ovSt.ready=true};
   const cv=$('ovfx'),dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;pointer-events:none';cv.width=W*dpr;cv.height=H*dpr;
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const SP=sprites();
   ovSt={p:0,holding:false,done:false,ready:false,last:performance.now(),vib:0,P:[],tc:0,snd:null};
@@ -324,9 +354,9 @@ function ritual(){
   $('skip').onclick=()=>{if(ovSt.done)return;ovSt.ready=true;ovSt.p=1;complete()};
   function complete(){if(ovSt.done)return;ovSt.done=true;ovSt.holding=false;stopSnd();ovSt.tc=performance.now();tip.textContent='';
     bell(0,1046.5,.17);bell(.2,1568,.1);bell(.45,2093,.06);navigator.vibrate&&!reduce&&navigator.vibrate([30,40,70]);hold.disabled=true;
-    ovT.push(setTimeout(()=>ov.classList.add('put'),500),setTimeout(()=>ov.classList.add('rise'),2300),setTimeout(()=>ov.classList.add('done'),6000))}
+    const rd=reduce?0:1;ovT.push(setTimeout(()=>ov.classList.add('put'),700),setTimeout(()=>ov.classList.add('rise'),700+nCh*85*rd+1800),setTimeout(()=>{ov.classList.add('done');makeTag()},700+nCh*85*rd+6200))}
   const BIG=Math.hypot(W,H);
-  const FZP=QS.get('ovp');if(FZP!==null&&FZP!==''){ovSt.ready=true;ovSt.fz=+FZP;ovSt.p=+FZP;$('hold').disabled=false;tip.textContent='按住燈，三秒，把心意送進去。';tip.className='tip';const n0=performance.now();for(let i=0;i<150*(+FZP);i++)ovSt.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:BIG*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0});if(+FZP>=1){complete();if(QS.get('ovd')){ovT.forEach(clearTimeout);ov.classList.add('put','rise','done')}}}
+  const FZP=QS.get('ovp');if(FZP!==null&&FZP!==''){ovSt.ready=true;ovSt.fz=+FZP;ovSt.p=+FZP;$('hold').disabled=false;tip.innerHTML='按住燈，三秒，把心意送進去。<small>燈不在多，在心誠。</small>';tip.className='tip';const n0=performance.now();for(let i=0;i<150*(+FZP);i++)ovSt.P.push({b:n0-Math.random()*800,a0:Math.random()*6.283,r0:BIG*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:900,z:1.1+Math.random()*1.9,s:Math.random()*3|0});if(+FZP>=1){complete();if(QS.get('ovd')==='put'){ovT.forEach(clearTimeout);ov.classList.add('put')}else if(QS.get('ovd')){ovT.forEach(clearTimeout);ov.classList.add('put','rise','done');makeTag()}}}
   (function frame(now){
     const dt=Math.min(.05,(now-ovSt.last)/1000);ovSt.last=now;
     if(!ovSt.done&&ovSt.fz===undefined){ovSt.p=Math.max(0,Math.min(1,ovSt.p+(ovSt.holding?dt/2.9:-dt/.8)));

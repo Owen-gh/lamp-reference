@@ -212,7 +212,7 @@ footer a{color:var(--ink-2)}
 #ov .linkbtn{background:none;border:0;color:rgba(255,233,184,.75);font:400 14px/1 var(--body,inherit);text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}
 #ov #ovfx{z-index:0}
 #ov .st,#ov .res,#ov .tip,#ov .skipline{z-index:1}
-#ov .res{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:min(92vw,380px)}
+#ov .res{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,380px);max-height:96vh;overflow:auto}
 #ov .wd{position:absolute;left:-10px;right:-10px;bottom:190px;font:400 16px/1.5 var(--display);opacity:0;transition:opacity 1s,transform 3s}
 #ov.put .wd{opacity:1;transform:translateY(-40px)}
 #ov.rise .wd{opacity:0}
@@ -301,3 +301,19 @@ html.clean .todo,html.clean .devonly{display:none!important}
 .stage.gather .tap{display:none}
 
 .fxfull{position:fixed;left:0;top:0;pointer-events:none;z-index:300}
+
+/* 呈稟：文疏逐字顯現 */
+#ov .wd{left:-20px;right:-20px;bottom:auto;top:-70px;text-align:center;line-height:1.7;opacity:1;transform:none;transition:none}
+#ov .wd i{font-style:normal;opacity:0;display:inline-block}
+#ov.put .wd i{animation:chin .5s ease-out forwards;animation-delay:calc(var(--d) * 85ms)}
+#ov .wd .l1{font:400 30px/1.6 var(--display);letter-spacing:.3em;color:#ffe9b8}
+#ov .wd .l2{font:400 26px/1.6 var(--display);color:#FFD27A}
+#ov .wd .l3{font:400 17px/1.7 var(--display);color:#ffe9b8;opacity:.92;margin-top:4px}
+#ov.put .wd .l3 i{animation-delay:calc(var(--d) * 85ms + 1.2s)}
+@keyframes chin{0%{opacity:0;transform:translateY(8px);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
+#ov.rise .wd{opacity:0;transition:opacity 1.2s}
+#ov .tip small{display:block;font-size:15px;opacity:.8;margin-top:4px}
+#ov .tagwrap{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#ov #tagimg{width:min(40vw,150px);border-radius:12px;box-shadow:0 6px 16px rgba(107,74,27,.22)}
+#ov .btn.ghost{background:#fff;color:var(--brand-d);box-shadow:inset 0 0 0 2px var(--brand);min-height:44px}
+#ov.done .holdlamp{opacity:0;transition:opacity 1s}
