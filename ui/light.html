@@ -41,9 +41,9 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 /* 三息 */
 .breath{position:relative;width:200px;height:200px;margin:0 auto}
 .breath .c{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(241,217,165,.55);background:radial-gradient(circle,rgba(255,214,140,.5),rgba(255,214,140,.05) 70%);transform:scale(.45);opacity:.5}
-.breath.go-on .c{animation:br 5s ease-in-out 3 both}
+.breath.go-on .c{animation:br 9s ease-in-out 3 both}
 .breath .c2{animation-delay:.25s!important;opacity:.35;inset:-20px}
-@keyframes br{0%{transform:scale(.45);opacity:.45}50%{transform:scale(1);opacity:1}100%{transform:scale(.45);opacity:.45}}
+@keyframes br{0%{transform:scale(.45);opacity:.45}44%{transform:scale(1);opacity:1}56%{transform:scale(1);opacity:1}100%{transform:scale(.45);opacity:.45}}
 .bl{font:400 26px/1.6 var(--serif);letter-spacing:.3em;margin:26px 0 0;min-height:1.6em;padding-left:.3em}
 .bc{font:400 14px/1.6 var(--sans);letter-spacing:.4em;color:var(--gold3);margin:2px 0 0;padding-left:.4em}
 /* 疏文卷軸 */
@@ -113,7 +113,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .demo{position:fixed;bottom:6px;left:0;right:0;text-align:center;font:400 12px/1.4 var(--sans);color:rgba(241,217,165,.4);z-index:30;pointer-events:none}
 .clean .demo{display:none}
 @media (max-height:700px){.altar{height:min(60vh,420px)}.lead{margin-top:10px}.oi{transform-origin:bottom}}
-@media (prefers-reduced-motion:reduce){.st,.st.on{transition:opacity .3s}.sheet{transition:none}.scroll.open .sheet{max-height:380px}.txt i{transition:none}.breath.go-on .c{animation-duration:8s}}
+@media (prefers-reduced-motion:reduce){.st,.st.on{transition:opacity .3s}.sheet{transition:none}.scroll.open .sheet{max-height:380px}.txt i{transition:none}.breath.go-on .c{animation-duration:9s}}
 .portrait{width:104px;height:104px;border-radius:50%;padding:4px;margin:0 auto 18px;background:linear-gradient(135deg,#e7c47c,#a97a2c 55%,#d9b25f);box-shadow:0 0 34px rgba(255,200,110,.45)}
 .portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(60,40,10,.6);background:#f6ecd8}
 .gal{display:flex;gap:8px;justify-content:center;margin:14px 0 0;min-height:76px}
@@ -142,26 +142,39 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .tname i{font-style:normal;opacity:0;display:inline-block;transform:translateY(6px);transition:opacity 1.2s,transform 1.2s}
 .tname.on i{opacity:1;transform:none}
 /* 廟 */
-.hall{--hh:min(40vh,318px);position:relative;width:min(380px,100%);margin:0 auto;height:var(--hh)}
-.valance{position:absolute;left:-2%;right:-2%;top:-6px;height:26px;z-index:3;background:radial-gradient(circle at 50% 0,#b4281f 0 62%,transparent 63%) 0 0/34px 26px repeat-x,linear-gradient(#8c1c13,#a3201a);-webkit-mask:linear-gradient(#000 0 60%,transparent);mask:linear-gradient(#000 0 60%,transparent);opacity:.9}
-.valance:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;background:repeating-linear-gradient(90deg,#d9a441 0 5px,transparent 5px 12px)}
-.halo{position:absolute;left:50%;top:6%;width:96%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,130,.34),rgba(255,210,130,.1) 55%,transparent 72%)}
-.gods{position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;align-items:flex-end;gap:0;z-index:2}
-.dv{position:relative;flex:1 1 0;min-width:0;background:none;border:0;padding:0 0 22px;opacity:.4;filter:brightness(.62) saturate(.7);transition:opacity .9s,filter .9s,transform .9s;transform:scale(.94);pointer-events:none;transform-origin:50% 100%}
-.dv.mid{flex:1.1 1 0;margin:0 -2%}
-.dv img{width:auto;max-width:100%;max-height:calc(var(--hh) - 78px);display:block;margin:0 auto}
-.dv .np{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font:600 11px/1 var(--serif);letter-spacing:.14em;color:#6b3d0a;background:linear-gradient(#f7e9c9,#ead29e);border:1px solid #d9a441;border-radius:3px;padding:4px 7px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
-.dv.act{opacity:1;filter:brightness(1.08) drop-shadow(0 0 24px rgba(255,205,120,.85));transform:scale(1.04)}
-.dv.done{opacity:.95;filter:brightness(.96) drop-shadow(0 0 12px rgba(255,205,120,.5));transform:scale(.98)}
-.dais{position:absolute;left:-2%;right:-2%;bottom:0;height:40px;z-index:3}
-.dais i{position:absolute;left:0;right:0;border-radius:6px;background:linear-gradient(#8a7a6a,#4b4036);box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,235,200,.25)}
-.dais i:first-child{top:0;height:22px;left:2%;right:2%}
-.dais i:last-child{bottom:0;height:20px}
-.censer{position:absolute;left:50%;bottom:2px;width:54px;transform:translateX(-50%);z-index:4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.sm{position:absolute;left:50%;bottom:44px;width:3px;height:80px;z-index:4;border-radius:3px;background:linear-gradient(transparent,rgba(255,240,220,.5),transparent);opacity:0;animation:sm 6s ease-in infinite}
+.hall{--hh:min(44vh,372px);--sky1:#16213a;--sky2:#2b3e66;--glow:255,255,240;--pil1:#3a2230;--pil2:#6e4a5c;--gold:#d9a441;position:relative;width:min(390px,100%);margin:0 auto;height:var(--hh);overflow:hidden;border-radius:4px;background:radial-gradient(ellipse at 50% 38%,var(--sky2),var(--sky1) 78%);transition:opacity 1s;box-shadow:0 0 40px rgba(0,0,0,.6)}
+.hall[data-t=y]{--sky1:#0f1e3c;--sky2:#1d4a8a;--glow:140,200,255;--pil1:#1a2a58;--pil2:#3d62b0}
+.hall[data-t=t]{--sky1:#2a1410;--sky2:#6b2a1a;--glow:255,200,110;--pil1:#5a0f0b;--pil2:#c0392b}
+.hall.swap{opacity:0}
+.hceil{position:absolute;left:0;right:0;top:0;height:15%;z-index:3;background:linear-gradient(#2a1810,#4a2a1a),repeating-linear-gradient(90deg,transparent 0 22px,rgba(217,164,65,.5) 22px 24px);background-blend-mode:normal;border-bottom:3px solid var(--gold);box-shadow:0 8px 16px rgba(0,0,0,.6)}
+.hceil:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 28px,rgba(217,164,65,.35) 28px 30px),repeating-linear-gradient(0deg,transparent 0 12px,rgba(217,164,65,.22) 12px 13px)}
+.hpil{position:absolute;top:0;bottom:0;width:13%;z-index:2;background:linear-gradient(90deg,#000,var(--pil1) 14%,var(--pil2) 48%,var(--pil1) 86%,#000);box-shadow:0 0 18px rgba(0,0,0,.65)}
+.hpil.l{left:0}.hpil.r{right:0}
+.hpil:before,.hpil:after{content:"";position:absolute;left:-3%;right:-3%;height:10px;background:linear-gradient(var(--gold),#8a5f1a);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.hpil:before{top:15%}.hpil:after{bottom:11%}
+.hplq{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:5;padding:6px 20px;background:linear-gradient(#3a2210,#24140a);border:2px solid var(--gold);border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.65),inset 0 0 0 2px rgba(0,0,0,.4);font:600 20px/1.2 var(--serif);letter-spacing:.4em;padding-left:calc(20px + .4em);color:#f4d98a;text-shadow:0 0 10px rgba(255,200,110,.5);transition:opacity .8s}
+.hall.swap .hplq{opacity:0}
+.hhalo{position:absolute;left:50%;top:34%;width:78%;aspect-ratio:1;transform:translate(-50%,-4%);border-radius:50%;z-index:1;background:radial-gradient(closest-side,rgba(var(--glow),.55),rgba(var(--glow),.18) 55%,transparent 72%);animation:hh 6s ease-in-out infinite}
+@keyframes hh{50%{opacity:.7;transform:translate(-50%,-4%) scale(1.06)}}
+.hrays{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;opacity:.22;background:repeating-conic-gradient(from 0deg,rgba(var(--glow),.9) 0 4deg,transparent 4deg 16deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 70%);mask:radial-gradient(closest-side,#000,transparent 70%);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hlan{position:absolute;top:15%;width:22px;height:30px;z-index:4;border-radius:40%;background:radial-gradient(circle at 50% 40%,#ffd27a,#e8821e 60%,#8a2a0a);box-shadow:0 0 22px rgba(255,170,60,.85);animation:lan 4s ease-in-out infinite}
+.hlan:before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:var(--gold)}
+.hlan.l{left:17%}.hlan.r{right:17%;animation-delay:-2s}
+@keyframes lan{50%{box-shadow:0 0 34px rgba(255,190,90,1);transform:translateY(2px)}}
+.hfloor{position:absolute;left:0;right:0;bottom:0;height:18%;z-index:2;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#4b4036 0 40px,#3a3128 40px 42px)}
+.hgod{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:4;max-height:calc(var(--hh) * .58);max-width:58%;width:auto;filter:drop-shadow(0 0 26px rgba(var(--glow),.75));transition:opacity .8s,filter .8s}
+.hall.swap .hgod{opacity:0}
+.hall.bowed .hgod{filter:drop-shadow(0 0 42px rgba(var(--glow),1)) brightness(1.1)}
+.haltar{position:absolute;left:14%;right:14%;bottom:9%;height:15%;z-index:5}
+.haltar i{position:absolute;inset:0;border-radius:4px 4px 2px 2px;background:linear-gradient(#a3201a,#6a0f0b);border-top:4px solid var(--gold);box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.25)}
+.censer{position:absolute;left:50%;bottom:15.5%;width:44px;transform:translateX(-50%);z-index:6;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.sm{position:absolute;left:50%;bottom:26%;width:3px;height:70px;z-index:6;border-radius:3px;background:linear-gradient(transparent,rgba(255,240,220,.5),transparent);opacity:0;animation:sm 6s ease-in infinite}
 .sm1{margin-left:-8px}.sm2{margin-left:0;animation-delay:2s}.sm3{margin-left:8px;animation-delay:4s}
-@keyframes sm{0%{opacity:0;transform:translateY(0) scaleX(1)}25%{opacity:.7}100%{opacity:0;transform:translateY(-120px) translateX(14px) scaleX(5)}}
-.intro{width:min(340px,92vw);margin:12px auto 0;min-height:11.6em;opacity:0;transition:opacity 1.2s}
+@keyframes sm{0%{opacity:0;transform:translateY(0) scaleX(1)}25%{opacity:.7}100%{opacity:0;transform:translateY(-110px) translateX(14px) scaleX(5)}}
+.hgo{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;font:400 17px/1.6 var(--serif);letter-spacing:.2em;color:var(--gold);opacity:0;transition:opacity .6s;background:#05030a}
+.hall.swap .hgo{opacity:1}
+.intro{width:min(340px,92vw);margin:12px auto 0;min-height:13.4em;opacity:0;transition:opacity 1.2s}
 .intro.on{opacity:1}
 .intro b{display:block;font:600 24px/1.5 var(--serif);letter-spacing:.2em;color:#FFE6A8;padding-left:.2em}
 .intro em{display:block;font:400 14px/1.6 var(--sans);font-style:normal;letter-spacing:.3em;color:var(--gold3);padding-left:.3em}
@@ -175,11 +188,6 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .srcnote{position:absolute;left:0;right:0;bottom:calc(0px + env(safe-area-inset-bottom));font:400 11px/1.5 var(--sans);color:rgba(241,217,165,.4);margin:0;padding:0 18px}
 .clean .devonly{display:none}
 #altar2{height:min(66vh,540px)}
-.gods2{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-end}
-.gods2 figure{flex:1 1 0;min-width:0;margin:0;text-align:center}
-.gods2 figure.mid{flex:1.1 1 0;margin:0 -2%}
-.gods2 img{width:100%;display:block;filter:drop-shadow(0 0 18px rgba(255,205,120,.55))}
-.gods2 figcaption{font:600 11px/1 var(--serif);letter-spacing:.12em;color:#6b3d0a;background:linear-gradient(#f7e9c9,#ead29e);border:1px solid #d9a441;border-radius:3px;padding:4px 6px;display:inline-block;margin-top:2px;white-space:nowrap}
 .wall{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;width:min(300px,86vw);margin:10px auto 0;opacity:0;transition:opacity 1.6s}
 .wall.on{opacity:1}
 .wl{width:100%;opacity:.4;filter:brightness(.8)}
@@ -188,7 +196,9 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
 .lv{opacity:0;transition:opacity 1.6s}
 .lv.on{opacity:1}
 .lv[hidden]{display:none}
-@media (max-height:700px){.hall{--hh:min(36vh,236px)}#altar2{height:min(62vh,420px)}.intro{min-height:9.6em}.intro p{font-size:14px;line-height:1.7}.intro b{font-size:21px}#s4h .kick{display:none}#s4h .go{min-height:46px}}
+@media (max-height:700px){.hall{--hh:min(38vh,240px)}#altar2{height:min(62vh,420px)}.intro{min-height:11.8em}.intro p{font-size:14px;line-height:1.7}.intro b{font-size:21px}#s4h .kick{display:none}#s4h .go{min-height:46px}.hplq{font-size:16px;top:10%;padding:4px 14px 4px calc(14px + .4em)}.hgod{max-height:calc(var(--hh) * .52)}}
+.altarhalo{position:absolute;left:50%;top:4%;width:96%;aspect-ratio:1;transform:translateX(-50%)}.altarhalo i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,140,.5),rgba(255,215,140,.15) 55%,transparent 72%);animation:hh 6s ease-in-out infinite}
+.altarplq{white-space:nowrap;position:absolute;left:50%;top:2%;transform:translateX(-50%);padding:6px 20px 6px calc(20px + .4em);background:linear-gradient(#3a2210,#24140a);border:2px solid #d9a441;border-radius:3px;font:600 18px/1.2 var(--serif);letter-spacing:.4em;color:#f4d98a;box-shadow:0 6px 14px rgba(0,0,0,.6)}
 .brow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.brow .go{margin-top:12px}.bprv{font:400 13px/1.6 var(--sans);color:rgba(241,217,165,.6);margin:10px 0 0;padding:0 20px}
 </style>
 </head>
@@ -239,17 +249,18 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  <!-- 4 進廟拜神明 -->
  <section class="st" id="s4h" aria-label="拜神明">
   <p class="kick">進　廟　拜　神　明</p>
-  <div class="hall" id="hall">
-   <div class="valance" aria-hidden="true"></div>
-   <div class="halo" aria-hidden="true"></div>
-   <div class="gods">
-    <button class="dv" type="button" data-i="0" tabindex="-1"><img src="img/god_yaoshi.webp" alt="藥師琉璃光如來像"><span class="np">藥師琉璃光如來</span></button>
-    <button class="dv mid" type="button" data-i="1" tabindex="-1"><img src="img/god_guanyin.webp" alt="觀世音菩薩像"><span class="np">觀世音菩薩</span></button>
-    <button class="dv" type="button" data-i="2" tabindex="-1"><img src="img/god_tudi.webp" alt="福德正神像"><span class="np">福德正神</span></button>
-   </div>
-   <div class="dais" aria-hidden="true"><i></i><i></i></div>
+  <div class="hall" id="hall" data-t="g">
+   <div class="hceil" aria-hidden="true"></div>
+   <div class="hpil l" aria-hidden="true"></div><div class="hpil r" aria-hidden="true"></div>
+   <div class="hplq" id="hplq">觀音殿</div>
+   <div class="hhalo" aria-hidden="true"></div><div class="hrays" aria-hidden="true"></div>
+   <i class="hlan l" aria-hidden="true"></i><i class="hlan r" aria-hidden="true"></i>
+   <div class="hfloor" aria-hidden="true"></div>
+   <img class="hgod" id="hgod" src="img/god_guanyin.webp" alt="">
+   <div class="haltar" aria-hidden="true"><i></i></div>
    <svg class="censer" viewBox="0 0 80 60" aria-hidden="true"><path d="M14 26h52l-4 22a10 10 0 0 1-10 8H28a10 10 0 0 1-10-8z" fill="#b8814a" stroke="#6b4318" stroke-width="2"/><rect x="10" y="20" width="60" height="9" rx="4" fill="#d9a441" stroke="#6b4318" stroke-width="2"/><path d="M24 56v4M56 56v4" stroke="#6b4318" stroke-width="3"/><path d="M34 20V8M40 20V2M46 20V10" stroke="#e8c88a" stroke-width="2"/><circle cx="34" cy="8" r="2" fill="#ff7a2a"/><circle cx="40" cy="2" r="2" fill="#ff7a2a"/><circle cx="46" cy="10" r="2" fill="#ff7a2a"/></svg>
    <i class="sm sm1"></i><i class="sm sm2"></i><i class="sm sm3"></i>
+   <div class="hgo" id="hgo" aria-hidden="true">走向下一座殿堂…</div>
   </div>
   <div class="intro" id="intro" aria-live="polite"><b id="in1">&nbsp;</b><em id="in2"></em><p id="in3"></p><p class="pray" id="in4"></p></div>
   <div class="bows" id="bows" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -277,7 +288,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
  <section class="st" id="s6a" aria-label="供在神桌上">
   <p class="tip2" id="tip6" aria-live="polite"></p>
   <div class="altar" id="altar2">
-   <div class="gods2"><figure><img src="img/god_yaoshi.webp" alt=""><figcaption>藥師琉璃光如來</figcaption></figure><figure class="mid"><img src="img/god_guanyin.webp" alt=""><figcaption>觀世音菩薩</figcaption></figure><figure><img src="img/god_tudi.webp" alt=""><figcaption>福德正神</figcaption></figure></div>
+   <div class="altarhalo" aria-hidden="true"><i></i></div><div class="altarplq">神　明　的　桌</div>
    <img class="oi g-flower" id="oi_lilyL" src="img/alt_lily.webp" alt="">
    <img class="oi g-flower" id="oi_lilyR" src="img/alt_lily.webp" alt="">
    <img class="oi g-flower" id="oi_flower" src="img/alt_flower.webp" alt="">
@@ -307,7 +318,7 @@ h1,h2{font:600 30px/1.5 var(--serif);letter-spacing:.14em;margin:0;color:var(--g
   <p class="tip2" id="tip2" aria-live="polite"></p>
   <div class="altar" id="altar">
    <div class="string"></div>
-   <button class="hl" id="hl" type="button" aria-label="按住燈三秒，把心意送進去" disabled>
+   <button class="hl" id="hl" type="button" aria-label="按住燈十秒，把心意送進去" disabled>
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(241,217,165,.18)" stroke-width="1.6"/><circle id="ringp" cx="50" cy="50" r="46" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
     <img class="off" src="img/lamp_off_d.webp" alt=""><img class="on" id="hon" src="img/lamp_on_d.webp" alt="">
    </button>
@@ -377,8 +388,8 @@ const enter=[
  null,
  /* 靜心 */()=>{const br=$('breath'),bl=$('bl'),bc=$('bc');br.classList.remove('go-on');void br.offsetWidth;br.classList.add('go-on');
   bell(0,261.6,.1,1.6);const nm=['一','二','三'];
-  for(let i=0;i<3;i++){later(()=>{bl.textContent='輕輕吸氣';bc.textContent='第 '+nm[i]+' 息'},i*5000);later(()=>{bl.textContent='慢慢吐氣'},i*5000+2500)}
-  later(()=>{bl.textContent='很好。';bc.textContent=' '},15000);later(()=>go(2),16800)},
+  for(let i=0;i<3;i++){later(()=>{bl.textContent='輕輕吸氣';bc.textContent='第 '+nm[i]+' 息';if(i)bell(0,261.6,.06,1.2)},i*9000);later(()=>{bl.textContent='停一停'},i*9000+4000);later(()=>{bl.textContent='慢慢吐氣'},i*9000+5000)}
+  later(()=>{bl.textContent='很好。';bc.textContent=' '},27200);later(()=>go(2),29200)},
  /* 祝福的話 */()=>blessing(),
  /* 心裡想著牠 */()=>think(),
  /* 拜神明 */()=>hallStart(),
@@ -442,20 +453,24 @@ function think(){
 let bowN=0;
 // 神明介紹依內政部全國宗教資訊網（觀世音、福德正神、藥師佛條目）整理；順序：觀音先，再藥師，再福德正神
 const DEITY=[
- {dom:1,name:'觀世音菩薩',epi:'大慈大悲',intro:'源自印度的菩薩。依《法華經・普門品》，能隨眾生所需，化現種種形相，救度苦難。在臺灣，是最受人敬奉的神明之一，民間親切地稱「觀音媽」。',pray:n=>'雙手合十，稟告：這是 '+n+'，今天來為牠點一盞燈。'},
- {dom:0,name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
- {dom:2,name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
+ {img:'img/god_guanyin.webp',hall:'觀音殿',th:'g',name:'觀世音菩薩',epi:'大慈大悲',intro:'源自印度的菩薩。依《法華經・普門品》，能隨眾生所需，化現種種形相，救度苦難。在臺灣，是最受人敬奉的神明之一，民間親切地稱「觀音媽」。',pray:n=>'雙手合十，稟告：這是 '+n+'，今天來為牠點一盞燈。'},
+ {img:'img/god_yaoshi.webp',hall:'藥師殿',th:'y',name:'藥師琉璃光如來',epi:'東方琉璃光淨土的佛',intro:'祂在修行時發了十二大願，願為眾生解除病苦、身心安樂。能除眾生之病，故名「藥師」；能照三界之闇，故云「琉璃光」。',pray:n=>'雙手合十，稟告：願 '+n+' 身體安康。'},
+ {img:'img/god_tudi.webp',hall:'福德祠',th:'t',name:'福德正神',epi:'土地公',intro:'源自古代的「社神」，也就是土地之神。守護聚落與田地，是臺灣最普遍、最親民的神明，幾乎隨處都有祂的小廟。',pray:n=>'雙手合十，稟告：感謝祢守護這一方，也請照看 '+n+'。'}
 ];
+function setHall(i){const d=DEITY[i],h=$('hall');h.dataset.t=d.th;$('hgod').src=d.img;$('hplq').textContent=d.hall;h.classList.remove('bowed')}
 function showIntro(i){const d=DEITY[i];$('in1').textContent=d.name;$('in2').textContent=d.epi;$('in3').textContent=d.intro;$('in4').textContent=d.pray(pet);$('intro').classList.remove('on');void $('intro').offsetWidth;$('intro').classList.add('on')}
 function hallStart(){
- bowN=0;const dv=[...document.querySelectorAll('.dv')];dv.forEach(d=>d.classList.remove('done','act'));dv[DEITY[0].dom].classList.add('act');
+ bowN=0;setHall(0);$('hall').classList.remove('swap');
  [...$('bows').children].forEach(x=>x.classList.remove('on'));$('bbow').hidden=false;$('bhdone').hidden=true;$('bbow').textContent='雙手合十，鞠躬';
  showIntro(0);bell(0,196,.1,2);
 }
-$('bbow').onclick=()=>{audioInit();const dv=[...document.querySelectorAll('.dv')];if(bowN>=3)return;
- const cur0=dv[DEITY[bowN].dom];cur0.classList.add('done');cur0.classList.remove('act');bell(0,261.6,.13,2);bell(.25,392,.05,1.2);navigator.vibrate&&!reduce&&navigator.vibrate(20);
+$('bbow').onclick=()=>{audioInit();if(bowN>=3||$('hall').classList.contains('swap'))return;
+ $('hall').classList.add('bowed');bell(0,261.6,.13,2);bell(.25,392,.05,1.2);navigator.vibrate&&!reduce&&navigator.vibrate(20);
  $('bows').children[bowN].classList.add('on');bowN++;
- if(bowN<3){dv[DEITY[bowN].dom].classList.add('act');showIntro(bowN)}
+ if(bowN<3){$('bbow').disabled=true;$('intro').classList.remove('on');
+  later(()=>{$('hall').classList.add('swap')},900);
+  later(()=>{setHall(bowN);bell(0,196,.08,1.6)},2300);
+  later(()=>{$('hall').classList.remove('swap');showIntro(bowN);$('bbow').disabled=false},3300)}
  else{$('in1').textContent='三位神明，都拜過了。';$('in2').textContent='';$('in3').textContent='';$('in4').textContent='';$('bbow').hidden=true;later(()=>{$('bhdone').hidden=false},900)}};
 $('bhdone').onclick=()=>go(5);
 /* ---------- 把貢品放上神桌 ---------- */
@@ -482,10 +497,11 @@ let H={p:0,holding:false,done:false,ready:false,P:[],tc:0,snd:null,vib:0,fz:null
 const hl=$('hl'),hon=$('hon');
 function startHold(){
  $('tip2').innerHTML='走到燈前。<small>想著 '+esc(pet)+'。</small>';
- later(()=>{$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>';hl.disabled=false;H.ready=true},reduce?400:3200);
+ later(()=>{$('tip2').innerHTML='按住燈，十秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>';hl.disabled=false;H.ready=true},reduce?400:3200);
 }
+const HM=[[0,'繼續按住，想著牠。'],[.3,'心裡的光，正在聚起來。'],[.6,'快了，再一下。'],[.85,'就快亮了。']];let hmI=-1;
 function hstart(e){if(!H.ready||H.done)return;e&&e.preventDefault();H.holding=true;audioInit();riseStart()}
-function hstop(){if(!H.done)H.holding=false;riseStop()}
+function hstop(){if(!H.done){if(H.holding&&H.ready){hmI=-1;$('tip2').innerHTML='按住燈，十秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}H.holding=false}riseStop()}
 hl.onpointerdown=hstart;hl.onpointerup=hstop;hl.onpointerleave=hstop;hl.onpointercancel=hstop;hl.oncontextmenu=e=>e.preventDefault();
 hl.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)hstart(e)};hl.onkeyup=hstop;
 $('k4').onclick=()=>{if(H.done)return;H.ready=true;H.p=1;lit()};
@@ -534,10 +550,10 @@ function frame(now){
  for(const m of M){m.y-=m.v*dt*10;if(m.y<-.05){m.y=1.05;m.x=Math.random()}const a=(.12+.1*Math.sin(now/1500+m.p))*(cur===9?1.6:1);g.globalAlpha=a;const z=m.z*3;g.drawImage(SP[m.s],m.x*W-z*4,m.y*Hh-z*4,z*8,z*8)}
  g.globalAlpha=1;
  if(cur===8){
-  if(!H.done&&H.fz===null){H.p=Math.max(0,Math.min(1,H.p+(H.holding?dt/2.9:-dt/.8)));if(H.holding&&now-H.vib>380){H.vib=now;navigator.vibrate&&navigator.vibrate(10)}if(H.p>=1)lit()}
-  const p=H.done?1:H.p;$('ringp').style.strokeDashoffset=289*(1-p);hon.style.opacity=H.done?1:Math.min(.92,p*.92+(H.holding?.05*Math.sin(now/55):0));
+  if(!H.done&&H.fz===null){H.p=Math.max(0,Math.min(1,H.p+(H.holding?dt/9.8:-dt/1.2)));if(H.holding&&now-H.vib>700){H.vib=now;navigator.vibrate&&navigator.vibrate(8)}if(H.p>=1)lit()}
+  const p=H.done?1:H.p;if(H.holding&&!H.done){let kk=-1;HM.forEach((m,i)=>{if(p>=m[0])kk=i});if(kk!==hmI){hmI=kk;$('tip2').innerHTML=HM[kk][1]+'<small>不要放開。</small>'}}$('ringp').style.strokeDashoffset=289*(1-p);hon.style.opacity=H.done?1:Math.min(.92,p*.92+(H.holding?.05*Math.sin(now/55):0));
   const rc=hl.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.45,Rl=rc.width*.42,BIG=Math.hypot(W,Hh);
-  if(!H.done&&!reduce&&H.fz===null){const n=p*150*dt;for(let i=0;i<Math.floor(n)+(Math.random()<n%1?1:0);i++)H.P.push({b:now,a0:Math.random()*6.283,r0:BIG*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:850+Math.random()*500,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}
+  if(!H.done&&!reduce&&H.fz===null){const n=(.35+p)*130*dt;for(let i=0;i<Math.floor(n)+(Math.random()<n%1?1:0);i++)H.P.push({b:now,a0:Math.random()*6.283,r0:BIG*(.45+Math.random()*.4),sp:1.4+Math.random()*1.4,du:850+Math.random()*500,z:1.1+Math.random()*1.9,s:Math.random()*3|0})}
   if(H.fz===null)H.P=H.P.filter(q=>now-q.b<q.du);
   for(const q of H.P){const k=(now-q.b)/q.du,al=Math.min(1,k*3);for(let t=3;t>=0;t--){const kk=Math.max(0,k-t*.03),e=Math.pow(kk,2.4),r=q.r0*(1-e)+6*e,a=q.a0+q.sp*(1-e)*1.6,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.92,z=q.z*(1+e*.8)*(1-t*.18);g.globalAlpha=al*(1-t*.2);g.drawImage(SP[q.s],x-z*4,y-z*4,z*8,z*8)}}
   g.globalAlpha=1;
@@ -564,10 +580,10 @@ const st=QS.get('st');if(st!==null){const n=+st;if(n===8){const hp=QS.get('hp');
  S.forEach(s=>{s.style.transition='none'});go(n);
  setTimeout(()=>{S.forEach(s=>s.style.transition='');
   if(n===3){document.querySelectorAll('#tname i').forEach(e=>e.style.transitionDelay='0s');$('bthink').hidden=false}
-  if(n===4){const dv=[...document.querySelectorAll('.dv')];const k=+(QS.get('bow')||0);dv.forEach(d=>d.classList.remove('done','act'));DEITY.forEach((dd,i)=>{if(i<k)dv[dd.dom].classList.add('done')});if(k<3){dv[DEITY[k].dom].classList.add('act');showIntro(k)}[...$('bows').children].forEach((x,i)=>x.classList.toggle('on',i<k))}
+  if(n===4){const k=Math.min(2,+(QS.get('bow')||0));bowN=k;setHall(k);showIntro(k);[...$('bows').children].forEach((x,i)=>x.classList.toggle('on',i<k))}
   if(n===6){document.querySelectorAll('.oi').forEach(e=>e.classList.add('on'));$('bplace').hidden=true;$('bleave').hidden=false;$('tip6').innerHTML='供好了。<small>願神明收下這份心意。</small>'}
   if(n===7){document.querySelectorAll('.lv').forEach(e=>e.classList.add('on'));$('bwalk').hidden=false}
-  if(n===8){if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，三秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}
+  if(n===8){if(QS.get('fly')){hl.style.transition='none';hl.classList.add('fly');hl.style.transform='translate(-50%,-20vh) scale(.6)';hl.style.opacity=.95;$('altar').classList.add('up');$('plaque').classList.add('lit');$('tip2').innerHTML='願望，隨燈升上夜空。';spawnSky(46);SKY.forEach(k=>{k.y=Math.random()*Hh;k.a=1;k.d=0;k.t0=0});H.done=true;hon.style.opacity=1;for(let i=0;i<60;i++)TR.push({x:W/2+(Math.random()-.5)*40,y:Hh*.45+Math.random()*160,vx:0,vy:0,l:.3+Math.random()*.7,z:1.5+Math.random()*2.5,s:Math.random()*3|0});setTimeout(()=>{size();SKY.forEach(k=>{k.x=Math.random()*W;k.y=Math.random()*Hh});frame(performance.now())},1500)}$('tip2').innerHTML='按住燈，十秒，<br>把心意送進去。<small>燈不在多，在心誠。</small>'}
   if(n===9){['f1','f2','f1b','f3','f4'].forEach(id=>$(id).classList.add('on'));$('tagbox').classList.add('on');makeTag()}
  },1600)}
 </script>
