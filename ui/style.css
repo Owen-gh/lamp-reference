@@ -259,8 +259,8 @@ footer a{color:var(--ink-2)}
 
 /* ===== 須知與條款 ===== */
 .doc{padding-top:26px}
-.docimg{display:flex;justify-content:center;gap:4px;margin-top:6px}
-.docimg img{width:84px;filter:drop-shadow(0 5px 7px rgba(107,74,27,.16))}
+.docimg{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:6px}
+.docimg img{height:118px;width:auto;flex:none;filter:drop-shadow(0 5px 7px rgba(107,74,27,.16))}
 .doc ul{list-style:none;padding-left:0}
 .doc li{position:relative;padding-left:30px}
 .doc li:before{content:"";position:absolute;left:2px;top:.55em;width:15px;height:20px;border-radius:50%;background:radial-gradient(circle at 50% 55%,#FFE9A8,#F08A24);box-shadow:0 0 0 2px #8A5A24}
