@@ -7,7 +7,7 @@
 <title>寵物光明燈・為牠點一盞燈</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 <script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
 
 </head>
@@ -170,7 +170,7 @@ function gatherLight(){
   if(!FZ){try{lamp.scrollIntoView({block:'center'})}catch(e){}}
   const root=document.documentElement,oldOv=root.style.overflow;root.style.overflow='hidden';
   if(!FZ&&!QS.get('fast')){swell(FLASH_S);bell(FLASH_S,1046.5,.17);bell(FLASH_S+.2,1568,.1);bell(FLASH_S+.45,2093,.06)}
-  const cv=document.createElement('canvas');cv.className='fxfull';document.body.appendChild(cv);
+  const cv=document.createElement('canvas');cv.className='fxfull';cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000';document.body.appendChild(cv);
   const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
   const g=cv.getContext('2d');g.scale(dpr,dpr);
   const rc=lamp.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.48,Rl=rc.width*.42,BIG=Math.hypot(W,H);
