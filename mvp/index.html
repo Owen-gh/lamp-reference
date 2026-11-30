@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>毛孩紀念園 MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: the 3D scene fills the screen. A slim top bar (search, add), a bottom sheet for the selected pet, and one modal for adding a pet. */
+:root{--bg:#171326;--card:#fffaf0;--fg:#3a3020;--muted:#7a6c52;--accent:#e8821e;--accent-fg:#fff;--line:#e6d9bd;--glass:rgba(23,19,38,.62)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{background:var(--glass);color:#fff;border-radius:999px;padding:0 14px;min-height:40px;display:flex;align-items:center;font-size:14px;backdrop-filter:blur(6px)}
+.top input{flex:1 1 150px;min-width:0;min-height:40px;border:0;border-radius:999px;padding:0 14px;font:inherit;font-size:16px;background:var(--glass);color:#fff}
+.top input::placeholder{color:#cfc6e6}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7ec8ff;outline-offset:2px}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .25s;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.sheet.on{transform:none}
+.sheet .row{display:flex;gap:14px;align-items:flex-start}
+.sheet img{width:96px;height:120px;object-fit:cover;border-radius:10px;border:3px solid #8a6a3f;flex:none;background:#eee}
+.sheet h2{margin:0;font-size:20px}
+.sheet .meta{color:var(--muted);font-size:14px}
+.sheet .words{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.sheet .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;line-height:1;color:var(--muted);min-width:44px;min-height:44px}
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);color:#fff;border-radius:999px;padding:6px 16px;font-size:13px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(10,8,20,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto;position:relative}
+.box h2{margin:0 0 4px;font-size:20px}
+.box label{display:block;font-weight:500;margin-top:12px}
+.box input[type=text],.box textarea,.box select{width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--fg)}
+.box textarea{min-height:96px}
+.note{font-size:13px;color:var(--muted)}
+.err{color:#b3261e;font-size:14px;min-height:22px}
+
+/* ===== 追思頁（全螢幕）===== */
+.mem{position:fixed;inset:0;z-index:7;overflow:auto;display:none;background:radial-gradient(ellipse at 50% -10%,#4a3a6a 0%,#2a2145 38%,#1a1530 100%);color:#f3ead6;-webkit-overflow-scrolling:touch}
+.mem:focus{outline:none}
+.mem.on{display:block;animation:memin .5s ease}
+@keyframes memin{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.mem:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 82% 12%,#fff8,transparent),radial-gradient(1px 1px at 30% 40%,#fff6,transparent),radial-gradient(1.5px 1.5px at 70% 55%,#fff7,transparent),radial-gradient(1px 1px at 18% 78%,#fff6,transparent),radial-gradient(1.5px 1.5px at 90% 82%,#fff7,transparent)}
+.mem .wrap{position:relative;max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.mem .back{background:rgba(255,255,255,.1);color:#f3ead6;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-size:15px;backdrop-filter:blur(6px)}
+.mem .tagdemo{display:inline-block;margin-left:8px;font-size:12px;color:#ffd9a0;border:1px solid #ffd9a066;border-radius:999px;padding:0 10px}
+.mem .portrait{position:relative;margin:26px auto 10px;width:min(78%,300px)}
+.mem .portrait:before{content:"";position:absolute;inset:-26px;background:radial-gradient(closest-side,rgba(255,200,120,.38),transparent);filter:blur(6px);animation:breath 5s ease-in-out infinite}
+@keyframes breath{50%{opacity:.55;transform:scale(1.05)}}
+.mem .frame{position:relative;background:#fffaf0;padding:12px 12px 14px;border:10px solid #8a6a3f;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 2px #d8bf8d;transform:rotate(-1.2deg)}
+.mem .frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9e3d6}
+.mem .frame .ph{aspect-ratio:4/5;background:#e6ece7;display:flex;align-items:center;justify-content:center;color:#9aa89f;font-size:46px}
+.mem h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:32px;letter-spacing:.06em;text-align:center;margin:20px 0 2px;text-wrap:balance}
+.mem .sub{text-align:center;color:#cbbfa6;font-size:14px;letter-spacing:.12em}
+.mem .count{display:flex;justify-content:center;gap:22px;margin:20px 0 6px;color:#ffd9a0;font-size:14px}
+.mem .count b{font-size:22px;color:#fff;margin-right:4px;font-family:"Noto Serif TC",serif}
+.candles{display:flex;justify-content:center;align-items:flex-end;gap:12px;flex-wrap:wrap;min-height:70px;margin:8px 0}
+.cd{position:relative;width:14px;height:34px;margin-top:22px;background:linear-gradient(90deg,#efe5cf,#fffaf0,#e4d8bd);border-radius:3px}
+.cd i{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:11px;height:19px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb43c 60%,#ff7a18);box-shadow:0 0 18px 6px rgba(255,170,60,.55);animation:fl .9s ease-in-out infinite alternate}
+.cd:nth-child(2n) i{animation-delay:-.3s}.cd:nth-child(3n) i{animation-delay:-.6s}
+@keyframes fl{0%{transform:translateX(-50%) scale(1,1) rotate(-3deg)}100%{transform:translateX(-50%) scale(.92,1.1) rotate(3deg)}}
+.mem .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.mem .btn{background:#e8821e;color:#fff}
+.mem .btn.ghost{background:transparent;color:#ffd9a0;border:1.5px solid #ffd9a0aa}
+.mem h2{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:500;letter-spacing:.14em;margin:38px 0 12px;text-align:center;color:#ffd9a0}
+.mem h2:before,.mem h2:after{content:"";display:inline-block;width:28px;height:1px;background:#ffd9a066;vertical-align:middle;margin:0 12px}
+.mem .words{font-family:"Noto Serif TC",serif;font-size:17px;line-height:2;text-align:center;white-space:pre-wrap;word-break:break-word}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #ffd9a055}
+.tl li{position:relative;padding:0 0 18px 18px}
+.tl li:before{content:"";position:absolute;left:-26px;top:7px;width:10px;height:10px;border-radius:50%;background:#ffb43c;box-shadow:0 0 10px #ffb43c}
+.tl b{display:block;color:#ffd9a0;font-weight:500;font-size:14px}
+.letter{background:#fff8e8;color:#4a3a22;border-radius:6px;padding:22px 22px 18px;box-shadow:0 10px 26px rgba(0,0,0,.4);transform:rotate(.6deg);font-family:"Noto Serif TC",serif;line-height:2;white-space:pre-wrap}
+.letter .from{text-align:right;color:#a86a1a;margin-top:6px}
+.letter small{display:block;font-family:"Noto Sans TC",sans-serif;color:#9a8a6a;font-size:12px;margin-bottom:8px;white-space:normal}
+.msgs{list-style:none;margin:0;padding:0}
+.msgs li{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;margin:0 0 10px;word-break:break-word}
+.msgs time{display:block;font-size:12px;color:#b9ad95}
+.mem form.say{display:flex;gap:8px;margin-top:12px}
+.mem form.say input{flex:1;min-width:0;min-height:44px;border-radius:999px;border:1.5px solid #ffd9a066;background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font:inherit;font-size:16px}
+.mem .foot{margin-top:30px;text-align:center;font-size:12px;color:#a99d86}
+@media (prefers-reduced-motion:reduce){.mem *,.mem:before{animation:none!important}}
+.load{position:fixed;inset:0;background:var(--bg);color:#e9dcc0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:9;transition:opacity .5s}
+.load.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="毛孩紀念園，點地板讓你的角色走過去，拖曳可以轉視角"></canvas>
+<div class="top">
+  <div class="pill" id="floor">1F　溫暖爐邊</div>
+  <input id="q" type="search" list="names" placeholder="搜尋毛孩名字" aria-label="搜尋毛孩">
+  <datalist id="names"></datalist>
+  <button class="btn sm" id="add" type="button">＋ 新增我的毛孩</button>
+  <button class="btn ghost sm" id="swap" type="button" style="background:var(--glass);border-color:transparent;color:#fff">換個外型</button>
+</div>
+<div class="hint" id="hint">點地板走路・拖曳轉視角・點相框看內容</div>
+<div class="sheet" id="sheet" role="dialog" aria-live="polite"></div>
+<div class="modal" id="modal">
+  <form class="box" id="form" novalidate>
+    <button type="button" class="x" id="mx" aria-label="關閉">×</button>
+    <h2>為我的毛孩留一個位置</h2>
+    <p class="note">示範版：資料只存在這支手機（這個瀏覽器）裡，別人看不到，清除瀏覽器資料就會消失。</p>
+    <label>牠的名字<input type="text" id="f_name" maxlength="20" autocomplete="off"></label>
+    <label>牠是誰<select id="f_kind"><option>狗狗</option><option>貓咪</option><option>其他</option></select></label>
+    <label>一張照片（選填）<input type="file" id="f_photo" accept="image/*"></label>
+    <label>想對牠說的話<textarea id="f_words" maxlength="300"></textarea></label>
+    <div class="err" id="f_err" role="alert"></div>
+    <button class="btn" type="submit" style="width:100%">放進紀念園</button>
+  </form>
+</div>
+<div class="mem" id="mem" tabindex="-1" role="dialog" aria-modal="true" aria-label="追思頁"></div>
+<div class="load" id="load"><div style="font-size:20px;font-weight:700">毛孩紀念園</div><div class="note" style="color:#bfb39a">載入中…</div></div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const R=13, SLOTS=44, GAP_DEG=26;
+/* ================= 資料層（之後換成雲端 API，只改這一段）================= */
+const KEY='pm_mvp_pets_v2';
+const demo=()=>[{id:'demo-dog',slot:18,name:'潦草小狗',kind:'狗狗',demo:true,photo:'img/dog_demo.jpg',candles:3,flowers:2,t:0,
+  words:'你走了以後，家裡的地板安靜了很多。\n但我還是會在門口多看一眼，\n好像你下一秒就會搖著尾巴跑過來。',
+  life:[['來到這個家','你還只有一點點大，在紙箱裡睡著了。'],['最愛的事','追著落葉跑，然後假裝那是你自己抓到的。'],['去了彩虹橋','你累了，我們讓你好好睡。']],
+  letter:'人，\n\n你每天出門前都會回頭看我一眼，\n你以為我在睡覺。\n其實我都有看到。\n\n你不用一直道歉。\n我們一起過的每一天，我都收好了。\n\n晚上看到那顆最亮的星星，那就是我在搖尾巴。',
+  msgs:[{t:1,text:'（示意）今天路過公園，又想起你了。'},{t:2,text:'（示意）謝謝你陪我走過那段日子。'}]}];
+const store={
+  load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch(e){}return null},
+  save(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+};
+let pets=store.load()||demo();
+const ORDER=(()=>{const a=[18];for(let k=1;k<SLOTS;k++){const q=18+(k%2?Math.ceil(k/2):-Math.ceil(k/2));if(q>=0&&q<SLOTS)a.push(q)}return a})();
+const slotFree=()=>ORDER.find(q=>!pets.some(p=>p.slot===q));
+
+/* ================= 常數 ================= */
+const deg=d=>d*Math.PI/180;
+const slotAngle=i=>deg(GAP_DEG+i*((360-GAP_DEG*2)/(SLOTS-1)));
+const slotPos=(i,r)=>({x:r*Math.sin(slotAngle(i)),z:r*Math.cos(slotAngle(i))});
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= 場景 ================= */
+const cv=$('c');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:(window.devicePixelRatio||1)<2});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color('#1c1830');scene.fog=new THREE.Fog('#241d3a',14,48);
+const camera=new THREE.PerspectiveCamera(55,1,0.1,200);
+scene.add(new THREE.HemisphereLight(0xb9b0ff,0x2d3a2a,0.9));
+const moon=new THREE.DirectionalLight(0xcfd6ff,0.55);moon.position.set(-8,14,6);scene.add(moon);
+const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+const glowTex=mk(64,64,g=>{const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,214,120,.95)');r.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+const glowMat=()=>new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false});
+// 地面
+const grassTex=mk(256,256,(g,w,h)=>{g.fillStyle='#2b4a32';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=Math.random()<.5?'#325539':'#24412b';g.fillRect(Math.random()*w,Math.random()*h,2,3)}});grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;grassTex.repeat.set(14,14);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(60,48),new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const stone='#8d8579';
+const plaza=new THREE.Mesh(new THREE.CircleGeometry(4.2,40),new THREE.MeshStandardMaterial({color:stone,roughness:1}));plaza.rotation.x=-Math.PI/2;plaza.position.y=0.02;scene.add(plaza);
+const ring=new THREE.Mesh(new THREE.RingGeometry(8.2,10,64),new THREE.MeshStandardMaterial({color:'#7a7468',roughness:1}));ring.rotation.x=-Math.PI/2;ring.position.y=0.02;scene.add(ring);
+// 圍牆（留出入口）
+const wallTex=mk(256,128,(g,w,h)=>{g.fillStyle='#5a3f2a';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){g.fillStyle=x%32?'#4f3724':'#634630';g.fillRect(x,0,15,h);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+15,0,1,h)}});wallTex.wrapS=THREE.RepeatWrapping;wallTex.repeat.set(24,1);
+const wall=new THREE.Mesh(new THREE.CylinderGeometry(R,R,3.6,96,1,true,deg(GAP_DEG-4),deg(360-GAP_DEG*2+8)),new THREE.MeshStandardMaterial({map:wallTex,side:THREE.DoubleSide,roughness:.9}));wall.position.y=1.8;scene.add(wall);
+const cap=new THREE.Mesh(new THREE.TorusGeometry(R,0.12,6,96,deg(360-GAP_DEG*2+8)),new THREE.MeshStandardMaterial({color:'#7d5a3a'}));cap.rotation.x=Math.PI/2;cap.rotation.z=deg(90-(GAP_DEG-4))+0;cap.position.y=3.6;
+// 中央裝置藝術：倒影池＋光之螺旋＋旋轉光環＋環繞光球
+const inst=new THREE.Group();scene.add(inst);
+const pool=new THREE.Mesh(new THREE.CircleGeometry(3.6,48),new THREE.MeshStandardMaterial({color:'#0f1630',roughness:.08,metalness:.6,emissive:'#0a1230',emissiveIntensity:.55}));pool.rotation.x=-Math.PI/2;pool.position.y=.03;inst.add(pool);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(3.65,.07,6,64),new THREE.MeshStandardMaterial({color:'#9a948a'}));rim.rotation.x=Math.PI/2;rim.position.y=.05;inst.add(rim);
+const ORB=64,og=new THREE.BufferGeometry(),opos=new Float32Array(ORB*3),ocol=new Float32Array(ORB*3),obase=[];
+for(let i=0;i<ORB;i++){const t=i/ORB;obase.push({a:t*Math.PI*6,r:.9+t*1.5,y:.5+t*4.6,ph:Math.random()*6});const c=new THREE.Color().setRGB(1-.3*t,.76-.16*t,.55+.45*t);ocol[i*3]=c.r;ocol[i*3+1]=c.g;ocol[i*3+2]=c.b}
+og.setAttribute('position',new THREE.BufferAttribute(opos,3));og.setAttribute('color',new THREE.BufferAttribute(ocol,3));
+const orbs=new THREE.Points(og,new THREE.PointsMaterial({size:.6,map:glowTex,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));inst.add(orbs);
+const rings=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.TorusGeometry(2.2+i*.55,.025,6,96),new THREE.MeshBasicMaterial({color:i%2?'#cdb8ff':'#ffd9a0'}));m.position.y=2.4+i*.5;m.rotation.x=Math.PI/2+(i-1)*.35;inst.add(m);return m});
+const bigs=[0,1,2].map(()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(.26,16,12),new THREE.MeshBasicMaterial({color:'#fff1d0'})));const gl=new THREE.Sprite(glowMat());gl.scale.set(2.4,2.4,1);g.add(gl);inst.add(g);return g});
+const lamp=new THREE.PointLight(0xffb878,1.4,14,1.6);lamp.position.y=2.6;inst.add(lamp);
+
+// 路燈與長椅
+const bulbs=[];
+for(let k=0;k<8;k++){const a=k/8*Math.PI*2+0.2,x=8.8*Math.sin(a),z=8.8*Math.cos(a);const g=new THREE.Group();g.position.set(x,0,z);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,2.4,6),new THREE.MeshStandardMaterial({color:'#3b3b46'}));p.position.y=1.2;g.add(p);
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.18,10,10),new THREE.MeshBasicMaterial({color:'#ffe2a0'}));b.position.y=2.5;g.add(b);
+  const s=new THREE.Sprite(glowMat());s.position.y=2.5;s.scale.set(1.5,1.5,1);g.add(s);bulbs.push(s);scene.add(g)}
+for(const a of [0.9,2.4,3.9,5.4]){const g=new THREE.Group();g.position.set(6.2*Math.sin(a),0,6.2*Math.cos(a));g.rotation.y=a+Math.PI;
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(1.5,.08,.45),new THREE.MeshStandardMaterial({color:'#8a6a3f'}));seat.position.y=.45;g.add(seat);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(1.5,.4,.06),new THREE.MeshStandardMaterial({color:'#8a6a3f'}));back.position.set(0,.75,-.2);g.add(back);scene.add(g)}
+// 外圍的樹（實例化：兩個繪製）
+const TREES=70,trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.26,1.6,6),new THREE.MeshStandardMaterial({color:'#5b4030'}),TREES),leaf=new THREE.InstancedMesh(new THREE.ConeGeometry(1.1,2.6,7),new THREE.MeshStandardMaterial({color:'#2f6b3f',flatShading:true}),TREES);
+{const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3();let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=0;i<TREES;i++){const a=rnd()*Math.PI*2,r=17+rnd()*28,k=.8+rnd()*1.1;const p=new THREE.Vector3(r*Math.sin(a),0,r*Math.cos(a));
+  m.compose(new THREE.Vector3(p.x,.8*k,p.z),q,s.set(k,k,k));trunk.setMatrixAt(i,m);
+  m.compose(new THREE.Vector3(p.x,(1.6+1.3)*k,p.z),q,s.set(k,k,k));leaf.setMatrixAt(i,m);
+  const c=new THREE.Color().setHSL(.33+rnd()*.05,.45,.2+rnd()*.12);leaf.setColorAt(i,c)}
+ scene.add(trunk,leaf)}
+// 星星、飄雪光點
+const stars=new THREE.Points((()=>{const g=new THREE.BufferGeometry(),n=260,a=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*Math.PI*2,v=Math.random()*1.2+.2,r=90;a[i*3]=r*Math.cos(u)*Math.cos(v);a[i*3+1]=r*Math.sin(v);a[i*3+2]=r*Math.sin(u)*Math.cos(v)}g.setAttribute('position',new THREE.BufferAttribute(a,3));return g})(),new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,fog:false}));scene.add(stars);
+const FL=140,flGeo=new THREE.BufferGeometry(),flPos=new Float32Array(FL*3);for(let i=0;i<FL;i++){flPos[i*3]=(Math.random()-.5)*26;flPos[i*3+1]=Math.random()*6;flPos[i*3+2]=(Math.random()-.5)*26}flGeo.setAttribute('position',new THREE.BufferAttribute(flPos,3));
+const flakes=new THREE.Points(flGeo,new THREE.PointsMaterial({color:0xfff2c8,size:.09,transparent:true,opacity:.85,depthWrite:false}));scene.add(flakes);
+
+/* ================= 相框 ================= */
+const frameGeo=new THREE.PlaneGeometry(1.05,1.3);
+const plaqueTex=mk(256,320,(g,w,h)=>{g.fillStyle='rgba(138,106,63,.35)';g.beginPath();g.roundRect(0,0,w,h,16);g.fill();g.strokeStyle='rgba(255,240,200,.55)';g.lineWidth=4;g.setLineDash([14,10]);g.beginPath();g.roundRect(14,14,w-28,h-28,10);g.stroke();g.fillStyle='rgba(255,240,200,.7)';g.font='600 24px sans-serif';g.textAlign='center';g.fillText('留給下一位',w/2,h/2+8)});
+const emptyIM=new THREE.InstancedMesh(frameGeo,new THREE.MeshBasicMaterial({map:plaqueTex,transparent:true}),SLOTS);
+let frameGroup=new THREE.Group();scene.add(frameGroup,emptyIM);
+const candleBase=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.1,.3,8),new THREE.MeshStandardMaterial({color:'#f1e8d6'}),SLOTS);scene.add(candleBase);
+const flameMat=glowMat();
+function petTex(p){
+  const tex=mk(256,320,(g,w,h)=>{g.fillStyle='#8a6a3f';g.beginPath();g.roundRect(0,0,w,h,14);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.roundRect(14,14,w-28,h-28,8);g.fill();
+    g.fillStyle='#dfe8e2';g.fillRect(24,24,w-48,h-96);g.fillStyle='#b9c9bf';g.beginPath();g.arc(w/2,110,36,0,7);g.fill();g.beginPath();g.ellipse(w/2,172,56,34,0,Math.PI,0);g.fill();
+    g.fillStyle='#5f5240';g.font='600 22px sans-serif';g.textAlign='center';g.fillText(p.name.slice(0,9),w/2,h-34);g.font='15px sans-serif';g.fillStyle='#9a8a6a';g.fillText(p.kind,w/2,h-14)});
+  if(p.photo){const im=new Image();im.onload=()=>{const c=tex.image,g=c.getContext('2d');g.save();g.beginPath();g.rect(24,24,c.width-48,c.height-96);g.clip();const s=Math.max((c.width-48)/im.width,(c.height-96)/im.height);g.drawImage(im,24+((c.width-48)-im.width*s)/2,24+((c.height-96)-im.height*s)/2,im.width*s,im.height*s);g.restore();tex.needsUpdate=true};im.src=p.photo}
+  return tex}
+const markGeo=new THREE.ConeGeometry(.16,.38,4);
+let frameMeshes=[],flames=[],markers=[];
+function slotOf(i){return i}
+function rebuildFrames(){
+  frameGroup.traverse(o=>{if(o.material){if(o.material.map&&o.material.map!==plaqueTex&&o.material.map!==glowTex)o.material.map.dispose();if(o.material!==flameMat)o.material.dispose()}});
+  scene.remove(frameGroup);frameGroup=new THREE.Group();scene.add(frameGroup);frameMeshes=[];flames=[];markers=[];
+  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1),up=new THREE.Vector3(0,1,0);let e=0;
+  const bySlot={};pets.forEach(p=>bySlot[p.slot]=p);
+  for(let i=0;i<SLOTS;i++){const a=slotAngle(i),pp=slotPos(i,R-.07),cp=slotPos(i,R-.55);
+    q.setFromAxisAngle(up,a+Math.PI);
+    m.compose(new THREE.Vector3(pp.x,1.95,pp.z),q,one);
+    const p=bySlot[i];
+    if(p){const mesh=new THREE.Mesh(frameGeo,new THREE.MeshBasicMaterial({map:petTex(p)}));mesh.position.set(pp.x,1.95,pp.z);mesh.quaternion.copy(q);mesh.userData.id=p.id;frameGroup.add(mesh);frameMeshes.push(mesh);
+      if(p.demo){const mk=new THREE.Mesh(markGeo,new THREE.MeshBasicMaterial({color:'#ffb43c'}));mk.rotation.x=Math.PI;mk.position.set(pp.x,3.15,pp.z);mk.userData.y=3.15;frameGroup.add(mk);markers.push(mk);const gl=new THREE.Sprite(glowMat());gl.scale.set(1.2,1.2,1);gl.position.set(pp.x,3.15,pp.z);frameGroup.add(gl)}
+      m.compose(new THREE.Vector3(cp.x,.15,cp.z),q,one);candleBase.setMatrixAt(i,m);
+      if((p.candles||0)>0){const s=new THREE.Sprite(flameMat);s.position.set(cp.x,.62,cp.z);const k=Math.min(2.4,.9+(p.candles)*.12);s.scale.set(k,k,1);s.userData.k=k;s.userData.i=i;frameGroup.add(s);flames.push(s)}
+    }else{emptyIM.setMatrixAt(e++,m);m.compose(new THREE.Vector3(cp.x,-5,cp.z),q,one);candleBase.setMatrixAt(i,m)}}
+  emptyIM.count=e;emptyIM.instanceMatrix.needsUpdate=true;candleBase.instanceMatrix.needsUpdate=true;
+  const dl=$('names');dl.innerHTML='';pets.forEach(p=>{const o=document.createElement('option');o.value=p.name;dl.appendChild(o)})}
+
+/* ================= 訪客角色（人；簡單形狀組成）================= */
+function buildPerson(v){
+  const C=[{coat:'#e8821e',hair:'#4a3426',pants:'#3a3f55'},{coat:'#2f6f5e',hair:'#222222',pants:'#4a4038'},{coat:'#c9577a',hair:'#8a5a2b',pants:'#333344'}][v%3],skin='#f2c9a5';
+  const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c});
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.21,.42,4,10),M(C.coat));torso.position.y=1.08;g.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),M(skin));head.position.y=1.66;g.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.215,16,10,0,Math.PI*2,0,Math.PI*.58),M(C.hair));hair.position.y=1.68;hair.rotation.z=-.15;g.add(hair);
+  for(const z of [-.075,.075]){const e=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),M('#2a2018'));e.position.set(.185,1.66,z);g.add(e)}
+  const sc=new THREE.Mesh(new THREE.TorusGeometry(.17,.05,6,16),M('#f6e7c8'));sc.rotation.x=Math.PI/2;sc.position.y=1.46;g.add(sc);
+  const limb=(x,y,z,len,r,col)=>{const p=new THREE.Group();p.position.set(x,y,z);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.9,len,8),M(col));m.position.y=-len/2;p.add(m);g.add(p);return p};
+  const arms=[limb(0,1.34,-.27,.55,.05,C.coat),limb(0,1.34,.27,.55,.05,C.coat)];
+  const legs=[limb(0,.74,-.1,.74,.075,C.pants),limb(0,.74,.1,.74,.075,C.pants)];
+  for(const l of legs){const sh=new THREE.Mesh(new THREE.BoxGeometry(.2,.07,.12),M('#2a2230'));sh.position.set(.04,-.72,0);l.add(sh)}
+  g.userData={arms,legs};return g}
+const heroBox=new THREE.Group();scene.add(heroBox);let hero=null,heroKind=0;
+function setHero(k){heroKind=k;if(hero)heroBox.remove(hero);hero=buildPerson(k);heroBox.add(hero)}
+
+const tagTex=mk(256,64,(g,w,h)=>{g.fillStyle='rgba(232,130,30,.95)';g.beginPath();g.roundRect(60,8,136,44,22);g.fill();g.fillStyle='#fff';g.font='600 26px sans-serif';g.textAlign='center';g.fillText('我',w/2,40)});
+const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex,depthWrite:false}));tag.scale.set(1,.25,1);heroBox.add(tag);tag.position.y=2.2;
+const sh=new THREE.Mesh(new THREE.CircleGeometry(.5,20),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.28,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.02;sh.scale.set(1.1,.8,1);heroBox.add(sh);
+
+/* ================= 移動、相機 ================= */
+const P={x:0,z:7,face:Math.PI,target:null,pending:null,spd:3.2,walking:false,t:0};
+const CAM={yaw:0,pitch:.5,dist:(innerWidth<innerHeight?10.5:8.6)};let camInit=false;
+const MAXR=R-1.2, MINR=4.2;
+function clampPos(){const r=Math.hypot(P.x,P.z);if(r>MAXR){P.x*=MAXR/r;P.z*=MAXR/r}else if(r<MINR&&r>0){P.x*=MINR/r;P.z*=MINR/r}}
+function walkTo(x,z,then){let r=Math.hypot(x,z);if(r>MAXR){x*=MAXR/r;z*=MAXR/r}if(r<MINR&&r>0){x*=MINR/r;z*=MINR/r}P.target={x,z};P.pending=then||null;P.spd=Math.max(3.2,Math.hypot(x-P.x,z-P.z)/1.4)}
+function step(dt){
+  if(P.target){const dx=P.target.x-P.x,dz=P.target.z-P.z,d=Math.hypot(dx,dz);
+    if(d<=P.spd*dt){P.x=P.target.x;P.z=P.target.z;P.target=null;P.walking=false;if(P.pending){const f=P.pending;P.pending=null;f()}}
+    else{P.x+=dx/d*P.spd*dt;P.z+=dz/d*P.spd*dt;P.face=Math.atan2(dz,dx);P.walking=true;P.t+=dt*(P.spd>4?14:9)}}
+  else P.walking=false;
+  clampPos()}
+function draw(dt,time){
+  if(!hero)return;
+  const sw=P.walking?Math.sin(P.t)*.7:0,u=hero.userData;
+  u.legs[0].rotation.z=sw;u.legs[1].rotation.z=-sw;u.arms[0].rotation.z=-sw*.8;u.arms[1].rotation.z=sw*.8;
+  heroBox.position.set(P.x,P.walking?Math.abs(Math.sin(P.t))*.06:0,P.z);hero.rotation.y=-P.face;
+  const cx=P.x+CAM.dist*Math.cos(CAM.pitch)*Math.sin(CAM.yaw),cy=1.1+CAM.dist*Math.sin(CAM.pitch),cz=P.z+CAM.dist*Math.cos(CAM.pitch)*Math.cos(CAM.yaw);
+  const tv=new THREE.Vector3(cx,cy,cz);if(!camInit){camera.position.copy(tv);camInit=true}else camera.position.lerp(tv,Math.min(1,dt*8));
+  camera.lookAt(P.x-2.4*Math.sin(CAM.yaw),1.0,P.z-2.4*Math.cos(CAM.yaw));
+  const a=flPos;for(let i=0;i<FL;i++){a[i*3+1]-=dt*(.25+(i%5)*.06);a[i*3]+=Math.sin(time+i)*dt*.1;if(a[i*3+1]<0){a[i*3+1]=6;a[i*3]=(Math.random()-.5)*26;a[i*3+2]=(Math.random()-.5)*26}}flGeo.attributes.position.needsUpdate=true;
+  for(let i=0;i<ORB;i++){const o=obase[i],a=o.a+time*.25;opos[i*3]=o.r*Math.cos(a);opos[i*3+1]=o.y+Math.sin(time+o.ph)*.15;opos[i*3+2]=o.r*Math.sin(a)}og.attributes.position.needsUpdate=true;
+  rings.forEach((m,i)=>{m.rotation.y=time*.18*(i+1)*(i%2?-1:1)});
+  bigs.forEach((b,i)=>{const a=time*.3+i*2.094;b.position.set(1.9*Math.cos(a),3+Math.sin(time*.8+i)*.5,1.9*Math.sin(a))});
+  lamp.intensity=1.4+Math.sin(time*2)*.12;
+  for(const m of markers)m.position.y=m.userData.y+Math.sin(time*2.4)*.1;
+  for(const s of flames){const f=1+Math.sin(time*7+s.userData.i)*.08;s.scale.set(s.userData.k*f,s.userData.k*f,1)}
+  renderer.render(scene,camera)}
+
+/* ================= 互動 ================= */
+const sheet=$('sheet');let sel=null;
+function petById(id){return pets.find(p=>p.id===id)}
+function indexOf(id){const p=petById(id);return p?p.slot:-1}
+const mem=$('mem');
+function show(id){const p=petById(id);if(!p)return;sel=id;$('hint').style.opacity=0;renderMem(p);mem.classList.add('on');mem.scrollTop=0;mem.focus({preventScroll:true})}
+function closeMem(){mem.classList.remove('on');sel=null}
+const fmt=t=>t>1e9?new Date(t).toLocaleDateString('zh-TW'):'示意';
+function candlesHtml(n){let h='';for(let i=0;i<Math.min(n,14);i++)h+='<div class="cd"><i></i></div>';return h||'<span style="color:#b9ad95;font-size:14px">還沒有人點蠟燭，你可以是第一位。</span>'}
+function renderMem(p){
+  mem.innerHTML='<div class="wrap"><button class="back" id="mb" type="button">← 回到紀念園</button>'+(p.demo?'<span class="tagdemo">示範頁面・內容皆為示意</span>':'')+
+  '<div class="portrait"><div class="frame">'+(p.photo?'<img id="mp" alt="">':'<div class="ph">♡</div>')+'</div></div>'+
+  '<h1 id="mh"></h1><div class="sub" id="mk"></div>'+
+  '<div class="count"><span><b id="mnc">'+(p.candles||0)+'</b>支蠟燭</span><span><b id="mnf">'+(p.flowers||0)+'</b>朵花</span></div>'+
+  '<div class="candles" id="mcs">'+candlesHtml(p.candles||0)+'</div>'+
+  '<div class="acts"><button class="btn" id="mbc" type="button">點一支蠟燭</button><button class="btn ghost" id="mbf" type="button">獻一朵花</button></div>'+
+  (p.words?'<h2>想念的話</h2><div class="words" id="mw"></div>':'')+
+  (p.life&&p.life.length?'<h2>牠的故事</h2><ul class="tl">'+p.life.map((l,i)=>'<li><b id="mlt'+i+'"></b><span id="ml'+i+'"></span></li>').join('')+'</ul>':'')+
+  (p.letter?'<h2>牠寫給你的信</h2><div class="letter"><small>示意文字，非客戶成品；正式的信由溝通師親筆寫</small><span id="mlt"></span><div class="from">你的毛孩</div></div>':'')+
+  '<h2>留言</h2><ul class="msgs" id="mm"></ul><form class="say" id="ms"><input id="mi" maxlength="120" placeholder="寫一句話給牠" aria-label="留言" autocomplete="off"><button class="btn" type="submit" style="min-height:44px">送出</button></form>'+
+  '<div class="foot">示範版：資料只存在這支手機的瀏覽器裡</div></div>';
+  $('mh').textContent=p.name;$('mk').textContent=p.kind;$('mp')&&($('mp').src=p.photo,$('mp').alt=p.name+'的照片');
+  if(p.words)$('mw').textContent=p.words;
+  if(p.life)p.life.forEach((l,k)=>{$('mlt'+k).textContent=l[0];$('ml'+k).textContent=l[1]});
+  if(p.letter)$('mlt').textContent=p.letter;
+  const paintMsgs=()=>{const ul=$('mm');ul.innerHTML='';(p.msgs||[]).forEach(m=>{const li=document.createElement('li');const tm=document.createElement('time');tm.textContent=fmt(m.t);const sp=document.createElement('span');sp.textContent=m.text;li.append(tm,sp);ul.appendChild(li)});if(!(p.msgs||[]).length){const li=document.createElement('li');li.textContent='還沒有留言。';li.style.color='#b9ad95';ul.appendChild(li)}};paintMsgs();
+  $('mb').onclick=closeMem;
+  $('mbc').onclick=()=>{p.candles=(p.candles||0)+1;persist();$('mnc').textContent=p.candles;$('mcs').innerHTML=candlesHtml(p.candles);rebuildFrames()};
+  $('mbf').onclick=()=>{p.flowers=(p.flowers||0)+1;persist();$('mnf').textContent=p.flowers};
+  $('ms').onsubmit=e=>{e.preventDefault();const v=$('mi').value.trim();if(!v)return;(p.msgs=p.msgs||[]).push({t:Date.now(),text:v});persist();$('mi').value='';paintMsgs()}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mem.classList.contains('on'))closeMem()});
+function persist(){if(!store.save(pets))toast('儲存失敗：瀏覽器空間不足，這次的變更不會保留。')}
+function toast(t){$('hint').textContent=t;$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000)}
+function jumpTo(id){const i=indexOf(id);if(i<0)return;const sp=slotPos(i,R-2.4);walkTo(sp.x,sp.z,()=>show(id))}
+function find(){const v=$('q').value.trim();if(!v)return;const p=pets.find(p=>p.name===v)||pets.find(p=>p.name.includes(v));if(!p){toast('找不到「'+v+'」');return}jumpTo(p.id)}
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')find()});$('q').addEventListener('change',find);
+$('swap').onclick=()=>setHero((heroKind+1)%3);
+// 新增
+const modal=$('modal');
+$('add').onclick=()=>{$('f_err').textContent='';modal.classList.add('on');setTimeout(()=>$('f_name').focus(),50)};
+$('mx').onclick=()=>modal.classList.remove('on');
+function readPhoto(file){return new Promise((res)=>{if(!file){res(null);return}const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=300;const g=c.getContext('2d'),s=Math.max(240/im.width,300/im.height);g.drawImage(im,(240-im.width*s)/2,(300-im.height*s)/2,im.width*s,im.height*s);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+  const name=$('f_name').value.trim(),words=$('f_words').value.trim();
+  if(!name){$('f_err').textContent='請寫下牠的名字';return}
+  const sl=slotFree();if(sl==null||pets.length>=SLOTS){$('f_err').textContent='這一層已經滿了';return}
+  const photo=await readPhoto($('f_photo').files[0]);
+  const p={id:'p'+Date.now().toString(36),slot:sl,name,kind:$('f_kind').value,words,photo,candles:0,flowers:0,t:Date.now()};
+  pets.push(p);persist();rebuildFrames();modal.classList.remove('on');$('form').reset();jumpTo(p.id)});
+// 指標：區分「點一下」與「拖曳」
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw:CAM.yaw,pitch:CAM.pitch,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>8)down.moved=true;if(down.moved){CAM.yaw=down.yaw-dx*.006;CAM.pitch=Math.max(.15,Math.min(1.1,down.pitch+dy*.004))}});
+cv.addEventListener('pointerup',e=>{const d=down;down=null;if(!d||d.moved)return;
+  ptr.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);
+  const h=ray.intersectObjects(frameMeshes)[0];if(h){jumpTo(h.object.userData.id);return}
+  const g=ray.intersectObject(ground)[0];if(g){walkTo(g.point.x,g.point.z);$('hint').style.opacity=0}});
+cv.addEventListener('wheel',e=>{CAM.dist=Math.max(4,Math.min(14,CAM.dist+e.deltaY*.004));e.preventDefault()},{passive:false});
+function fit(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+addEventListener('resize',fit);fit();
+
+/* ================= 啟動 ================= */
+setHero(0);rebuildFrames();
+const qp=new URLSearchParams(location.search).get('pet');
+if(qp&&petById(qp)){const i=indexOf(qp),sp=slotPos(i,R-2.4);P.x=sp.x;P.z=sp.z;CAM.yaw=slotAngle(i)+Math.PI;show(qp)}
+else{P.x=0;P.z=9.4;CAM.yaw=0;$('hint').textContent='走向牆上的小狗，點一下看追思頁';setTimeout(()=>{$('hint').style.opacity=0},8000)}
+let last=performance.now()/1000;
+function loop(){const t=performance.now()/1000,dt=Math.min(.05,t-last);last=t;step(dt);draw(dt,t);requestAnimationFrame(loop)}
+requestAnimationFrame(()=>{$('load').classList.add('off');loop()});
+window.__s={renderer,scene,camera,P,CAM,step,draw,walkTo,jumpTo,show,find,rebuildFrames,setHero,store,KEY,SLOTS,R,slotPos,
+  get pets(){return pets},set pets(v){pets=v},get sel(){return sel},get flames(){return flames.length},get frames(){return frameMeshes.length},get hero(){return heroKind},get inst(){return !!inst}};
+</script>
+</body>
+</html>
