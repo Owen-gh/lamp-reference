@@ -192,34 +192,7 @@ footer a{color:var(--ink-2)}
 .sticky .btn{width:100%;max-width:420px}
 
 /* 完成：燈升起 */
-#ov{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#4a3a6a,#1c1830 70%);z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b8;text-align:center;padding:24px}
-#ov.on{display:flex}
-#ov .st{position:relative;width:220px;height:320px}
-#ov .holdlamp{position:absolute;left:30px;bottom:0;width:160px;background:none;border:0;padding:0;cursor:pointer;touch-action:none;-webkit-touch-callout:none;user-select:none;transition:transform 4.2s cubic-bezier(.3,.1,.2,1)}
-#ov .holdlamp:disabled{cursor:default}
-#ov .holdlamp img{width:100%;display:block;filter:drop-shadow(0 0 26px rgba(255,170,60,.55));-webkit-user-drag:none;pointer-events:none}
-#ov .holdlamp .on{position:absolute;inset:0;opacity:0}
-#ov .ring{position:absolute;left:-14px;top:-12px;width:calc(100% + 28px);height:auto;aspect-ratio:1;pointer-events:none}
-#ov .nm0{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:10px;white-space:nowrap;font:400 20px/1.2 var(--display);color:#ffe9b8;opacity:0;transition:opacity 1.5s .6s}
-#ov.on .nm0{opacity:.95}
-#ov.rise .holdlamp{transform:translateY(-170px)}
-#ov.rise .nm0{opacity:0;transition:opacity .6s}
-#ov .tip{position:absolute;top:14%;left:0;right:0;margin:0;font:400 20px/1.5 var(--display);color:#ffe9b8;padding:0 24px;min-height:2em}
-#ov .tip.breathe{animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.5;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
-#ov .skipline{position:absolute;bottom:22px;left:0;right:0;margin:0;transition:opacity .6s}
-#ov.put .skipline,#ov.done .skipline{opacity:0;pointer-events:none}
-#ov .linkbtn{background:none;border:0;color:rgba(255,233,184,.75);font:400 14px/1 var(--body,inherit);text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}
-#ov #ovfx{z-index:0}
-#ov .st,#ov .res,#ov .tip,#ov .skipline{z-index:1}
-#ov .res{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,380px);max-height:96vh;overflow:auto}
-#ov .wd{position:absolute;left:-10px;right:-10px;bottom:190px;font:400 16px/1.5 var(--display);opacity:0;transition:opacity 1s,transform 3s}
-#ov.put .wd{opacity:1;transform:translateY(-40px)}
-#ov.rise .wd{opacity:0}
-#ov .res{opacity:0;transition:opacity 1.2s;max-width:380px;pointer-events:none}
-#ov.done .res{opacity:1;pointer-events:auto}
-#ov .card{background:#F8FBFF;color:var(--ink);border-radius:var(--r-card);box-shadow:var(--clay-card);padding:20px 22px;margin-top:14px}
-#ov .nm{font:400 26px/1.3 var(--display);color:var(--brand-d)}
 
 /* ===== 開信頁 ===== */
 .letterpage .env .peek{right:auto;left:-3%;top:-14%;width:30%;z-index:1}
@@ -302,21 +275,6 @@ html.clean .todo,html.clean .devonly{display:none!important}
 
 .fxfull{position:fixed;left:0;top:0;pointer-events:none;z-index:300}
 
-/* 呈稟：文疏逐字顯現 */
-#ov .wd{left:-20px;right:-20px;bottom:auto;top:-70px;text-align:center;line-height:1.7;opacity:1;transform:none;transition:none}
-#ov .wd i{font-style:normal;opacity:0;display:inline-block}
-#ov.put .wd i{animation:chin .5s ease-out forwards;animation-delay:calc(var(--d) * 85ms)}
-#ov .wd .l1{font:400 30px/1.6 var(--display);letter-spacing:.3em;color:#ffe9b8}
-#ov .wd .l2{font:400 26px/1.6 var(--display);color:#FFD27A}
-#ov .wd .l3{font:400 17px/1.7 var(--display);color:#ffe9b8;opacity:.92;margin-top:4px}
-#ov.put .wd .l3 i{animation-delay:calc(var(--d) * 85ms + 1.2s)}
-@keyframes chin{0%{opacity:0;transform:translateY(8px);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
-#ov.rise .wd{opacity:0;transition:opacity 1.2s}
-#ov .tip small{display:block;font-size:15px;opacity:.8;margin-top:4px}
-#ov .tagwrap{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
-#ov #tagimg{width:min(40vw,150px);border-radius:12px;box-shadow:0 6px 16px rgba(107,74,27,.22)}
-#ov .btn.ghost{background:#fff;color:var(--brand-d);box-shadow:inset 0 0 0 2px var(--brand);min-height:44px}
-#ov.done .holdlamp{opacity:0;transition:opacity 1s}
 
 .say small{display:block;font:400 15px/1.6 var(--body);color:var(--ink-2,#7a5a2b);margin-top:2px}
 .paym{margin:10px 0 0;font-size:15px;color:var(--ink-2,#7a5a2b)}
