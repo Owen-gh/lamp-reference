@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>寵物光明燈・為牠點一盞燈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="crayon" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+  <symbol id="logo" viewBox="0 0 30 40"><ellipse cx="15" cy="21" rx="11" ry="13" fill="#FFC870" stroke="#8A5A24" stroke-width="2.4"/><rect x="9" y="6" width="12" height="5" rx="2" fill="#F6C98A" stroke="#8A5A24" stroke-width="2"/><rect x="9" y="31" width="12" height="5" rx="2" fill="#F6C98A" stroke="#8A5A24" stroke-width="2"/><path d="M15 36v4" stroke="#D98A2B" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="ok" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#CDEFE0"/><path d="M8.5 15.5l4.5 4.5 8.5-9.5" fill="none" stroke="#2E7D5B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#FFD3E0"/><path d="M15 8.5v13M8.5 15h13" stroke="#B83F6B" stroke-width="3.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Pets Mur Mur 光明燈 首頁"><svg><use href="#logo"/></svg>Pets Mur Mur</a>
+  <nav aria-label="主選單"><a href="https://www.instagram.com/pets_murmur/" target="_blank" rel="noopener">Instagram</a><a href="me.html">我的燈</a></nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <h1>幫你家的小朋友<br>點一盞燈</h1>
+  <p class="sub">線上就能點，價格公開透明。<br>牠會寫一封信給你。</p>
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <img class="deco g1" src="img/grass1.webp" alt=""><img class="deco g2" src="img/grass2.webp" alt="">
+    <button class="lampbtn" id="lamp" type="button" aria-pressed="false" aria-label="點一下，把燈點亮"><img class="off" src="img/lamp_off.webp" alt="" width="709" height="760"><img class="on" src="img/lamp_on.webp" alt="" width="709" height="760"></button>
+    <svg class="ground" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q50 7 100 13 T200 11 T300 14 T398 10" stroke="#262626" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#crayon)"/></svg>
+    <div class="cast" aria-hidden="true">
+      <img class="a chick" src="img/c_chick.webp" alt=""><img class="a rabbit" src="img/c_rabbit.webp" alt=""><img class="a worm" src="img/c_worm.webp" alt=""><img class="a cat" src="img/c_cat.webp" alt=""><img class="a cow" src="img/c_cow.webp" alt=""><img class="a mouse" src="img/c_mouse.webp" alt=""><img class="a dog" src="img/c_dog.webp" alt="">
+    </div>
+    <span class="tap" id="tap">點一下，把燈點亮</span>
+  </div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <p class="cta"><a class="btn" href="#book" id="cta">為牠點一盞燈</a></p>
+  <p class="trust">由 Pets Mur Mur 寵物溝通師為牠寫信</p><p style="margin:0"><a class="igpill" href="https://www.instagram.com/pets_murmur/" target="_blank" rel="noopener">看 Instagram・已有 1 萬位追蹤者</a></p>
+</section>
+
+<div class="ants" aria-hidden="true"><img src="img/ants.webp" alt=""></div>
+
+<section class="wrap" aria-labelledby="h-flow" style="padding-top:20px">
+  <h2 id="h-flow">一盞燈，是這樣點亮的</h2>
+  <ol class="path">
+    <li><span class="no">1</span><div><b>告訴我們牠</b><span>名字、照片，還有你想為牠祈福的事</span></div><img src="img/cat.webp" alt=""></li>
+    <li><span class="no">2</span><div><b>我們為牠點燈</b><span>你會看到點燈儀式的可愛動畫</span></div><img src="img/dog.webp" alt=""></li>
+    <li><span class="no">3</span><div><b>7 個工作天，收到牠的信</b><span>寄到你的信箱，打開會跳出來喔</span></div><img src="img/rabbit.webp" alt=""></li>
+    <li><span class="no">4</span><div><b>每半年，收到燈的維護通知</b><span>一年兩次，讓你知道這盞燈正在被維護（誦經）</span></div><img src="img/dog_hearts.webp" alt=""></li>
+  </ol>
+</section>
+
+<section class="wrap" aria-labelledby="h-mail">
+  <h2 id="h-mail">牠的信，打開是這個樣子</h2>
+  <p>電子信寄到你的信箱，樣子就像 Pets Mur Mur。先跳出信封，再看到文字。</p>
+  <div class="mail">
+    <button class="env" id="env" type="button" aria-pressed="false" aria-label="點一下，打開信封">
+      <img class="peek" src="img/cat.webp" alt="">
+      <span class="back"></span>
+      <span class="paper"><p>我的主人，<br>你每天出門前，都會回頭看我一眼。<br>其實我都有看到。</p></span>
+      <span class="front"></span><span class="flap"></span><span class="seal"></span>
+    </button>
+    <p class="hint" id="envhint">點一下信封</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-get">
+  <h2 id="h-get">你會收到這些</h2>
+  <div class="gift">
+    <ul>
+      <li><svg><use href="#ok"/></svg><div><b>點燈儀式的可愛動畫</b></div></li>
+      <li><svg><use href="#ok"/></svg><div><b>寵物溝通電子書信</b><br><span class="small">牠想對你說的話，寄到你的信箱，打開會跳出來。</span></div></li>
+      <li><svg><use href="#ok"/></svg><div><b>每半年一次的維護通知</b><br><span class="small">一年兩次，讓你知道這盞燈正在維護（誦經）。</span></div></li>
+    </ul>
+    <div class="plus">
+      <p style="margin:0 0 4px"><b style="font-weight:500">想要更多？可以加購</b></p>
+      <ul>
+        <li><svg><use href="#plus"/></svg><div>實體信件</div></li>
+        <li><svg><use href="#plus"/></svg><div>實體寵物御守　<span class="todo">加購價格待客戶提供</span></div></li>
+      </ul>
+    </div>
+    <p class="small" style="margin:14px 0 0;text-align:center">狗狗、貓咪、兔子、小鳥、倉鼠……任何家裡的毛孩都歡迎。</p>
+    <div class="animals" aria-hidden="true"><img src="img/c_chick.webp" alt=""><img src="img/c_rabbit.webp" alt=""><img src="img/c_worm.webp" alt=""><img src="img/c_cat.webp" alt=""><img src="img/c_cow.webp" alt=""><img src="img/c_mouse.webp" alt=""><img src="img/c_dog.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-price">
+  <h2 id="h-price">一盞燈，一年</h2>
+  <div class="price">
+    <div class="pricelamp"><img src="img/lamp_on.webp" alt="" width="474" height="760"><b><small>光明燈一年</small>NT$3,600</b></div>
+    <div class="pricetxt">
+      <p>價格公開透明，付款前不會再多出任何費用。</p>
+      <p>包含：點燈儀式的可愛動畫、寵物溝通電子書信、每半年一次的燈維護（誦經）通知。</p>
+    </div>
+  </div>
+  <div class="chips" aria-label="重點整理"><span>7 個工作天</span><span>任何動物都接</span><span>依報名順序</span><span>不開發票</span><span>無法退款</span></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-clear">
+  <h2 id="h-clear">先跟你說清楚</h2>
+  <div class="say-list">
+    <div class="sb"><img src="img/cat.webp" alt=""><div class="bubble"><b>信只寫一次</b><br>寄出以後不能修改，所以請一次把想說的話說完。</div></div>
+    <div class="sb"><img src="img/dog.webp" alt=""><div class="bubble"><b>付款後無法退款</b><br>也不開發票。下單前會請你再確認一次。</div></div>
+    <div class="sb"><img src="img/rabbit.webp" alt=""><div class="bubble"><b>7 個工作天</b><br>就會收到信。名額沒有上限，照報名順序排隊。</div></div>
+  </div>
+</section>
+
+<section class="wrap" id="book" aria-labelledby="h-book">
+  <h2 id="h-book">為牠點燈</h2>
+  <p>一次一題，慢慢來。寫得越具體，牠的信越像牠。</p>
+  <div class="panel" id="panel">
+    <img class="mascot" id="mascot" src="img/cat.webp" alt="">
+    <div class="prog"><i id="pg"></i></div>
+    <p class="stepno" id="stepno"></p>
+    <form id="f" novalidate autocomplete="off"></form>
+  </div>
+</section>
+
+<section class="wrap closing" aria-labelledby="h-c">
+  <img class="wave" src="img/dog.webp" alt="">
+  <h2 id="h-c">還有想問的？來找我們聊聊</h2>
+  <p>Pets Mur Mur 的日常都在 Instagram，有問題也可以找官方 LINE。</p>
+  <div class="row">
+    <a class="btn alt" href="https://www.instagram.com/pets_murmur/" target="_blank" rel="noopener">看 Instagram</a>
+    <a class="btn" href="#" aria-disabled="true">官方 LINE 客服</a>
+  </div>
+  <p style="margin-top:8px"><span class="todo">LINE 連結待客戶提供</span></p>
+</section>
+</main>
+<footer class="wrap"><a href="terms.html">須知與條款</a>　・　原型版：目前不會寄出資料，也不會收款。</footer>
+<div class="sticky" id="sticky"><a class="btn" href="#book">為牠點一盞燈</a></div>
+
+<div id="ov" role="dialog" aria-label="點燈完成">
+  <div class="st"><div class="wd" id="ovw"></div><img class="lb" src="img/lamp_on.webp" alt=""></div>
+  <div class="res"><p style="font:400 22px/1.4 var(--display);margin:0">燈亮了。</p>
+    <div class="card"><div class="nm" id="rn"></div><div class="small" id="rd"></div><p style="margin:8px 0 0">我們收到了。<br>7 個工作天內，信會寄到你的信箱。</p></div>
+    <p><button class="btn" id="cl" type="button" style="margin-top:14px">回到網頁</button></p></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 一、點亮首屏的燈
+const lamp=$('lamp'),stage=$('stage');
+lamp.addEventListener('click',()=>{
+  const on=lamp.classList.toggle('lit');lamp.setAttribute('aria-pressed',on);stage.classList.toggle('lit',on);
+  $('say').textContent=on?'亮了！牠們都在歡呼。':'';
+  if(on&&!reduce){const cs=['#E8821E','#FFC870','#FFD3E0','#CDEFE0','#D6E8FF'];
+    for(let i=0;i<16;i++){const s=document.createElement('span');s.className='spark';const a=(i/16)*Math.PI*2,d=70+Math.random()*60;
+      s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.style.background=cs[i%5];stage.appendChild(s);setTimeout(()=>s.remove(),1300)}}
+});
+// 二、開信
+const env=$('env');
+env.addEventListener('click',()=>{const o=env.classList.toggle('open');env.setAttribute('aria-pressed',o);$('envhint').textContent=o?'再點一下，把信收起來':'點一下信封'});
+// 三、預約（一題一畫面）
+const MASCOT=['cat','dog','rabbit','dog_hearts','cat','dog','rabbit','cat','dog'];
+const Q=[
+ {id:'who',t:'我們怎麼稱呼你？',h:'信會寄到你的信箱',f:[['owner','你的稱呼','text'],['email','信箱','email']]},
+ {id:'pet',t:'牠叫什麼名字？',h:'',f:[['pet','牠的名字','text']]},
+ {id:'kind',t:'牠是誰？',h:'選一個最接近的',opts:['狗狗','貓咪','小動物','其他'],f:[['kindNote','想補充的（品種、毛色…，選填）','text']]},
+ {id:'age',t:'牠幾歲了？',h:'出生年也可以，大約也沒關係（選填）',f:[['age','例：2017 年生','text']]},
+ {id:'wish',t:'想為牠祈福什麼？',h:'可以多選',chips:['乖一點','身體健康','早日康復','平安快樂'],f:[['wishOther','其他想祈福的事（選填）','text']]},
+ {id:'msg',t:'想對牠說什麼？',h:'',notice:'這是單次書信，寄出後無法更改。請一次把想說的話說完。',area:'msg'},
+ {id:'photo',t:'放上牠的照片',h:'',photos:1},
+ {id:'add',t:'想加購嗎？',h:'都可以不選',toggles:[['letter','實體信件'],['charm','實體寵物御守']]},
+ {id:'ok',t:'最後確認',h:'',confirm:1}
+];
+const D={sel:{kind:'',wish:[],letter:false,charm:false},photos:{avatar:null,gallery:[]},agree1:false,agree2:false};
+try{const s=JSON.parse(localStorage.getItem('pl_draft')||'{}');Object.assign(D,s.D||{});}catch(e){}
+let i=0,dir=1;
+const f=$('f'),pg=$('pg'),sn=$('stepno');
+function save(){try{const c=JSON.parse(JSON.stringify(D));delete c.photos;localStorage.setItem('pl_draft',JSON.stringify({D:c}))}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function draw(){
+  const q=Q[i];pg.style.width=((i+1)/Q.length*100)+'%';sn.textContent='第 '+(i+1)+' 題／共 '+Q.length+' 題';$('mascot').src='img/'+MASCOT[i]+'.webp';
+  let h='<div class="q '+(dir<0?'back':'')+'"><h3>'+q.t+'</h3>'+(q.h?'<p class="hint">'+q.h+'</p>':'');
+  if(q.notice)h+='<p class="notice">'+q.notice+'</p>';
+  if(q.opts)h+='<div class="opts" role="group" aria-label="'+q.t+'">'+q.opts.map(o=>'<button type="button" class="opt" data-k="'+o+'" aria-pressed="'+(D.sel.kind===o)+'">'+o+'</button>').join('')+'</div>';
+  if(q.chips)h+='<div class="opts" role="group" aria-label="'+q.t+'">'+q.chips.map(o=>'<button type="button" class="opt" data-w="'+o+'" aria-pressed="'+D.sel.wish.includes(o)+'">'+o+'</button>').join('')+'</div>';
+  (q.f||[]).forEach(x=>{h+='<input class="fld" id="i_'+x[0]+'" type="'+x[2]+'" placeholder="'+x[1]+'" aria-label="'+x[1]+'" value="'+esc(D[x[0]])+'" '+(x[2]==='email'?'inputmode="email" autocomplete="email"':'')+'>'});
+  if(q.area)h+='<textarea class="fld" id="i_msg" aria-label="想說的話" placeholder="寫下來，牠會收到。">'+esc(D.msg)+'</textarea>';
+  if(q.photos)h+='<label class="fld" style="cursor:pointer;display:block">選一張最喜歡的大頭貼<input id="p_a" type="file" accept="image/*" style="display:block;margin-top:8px"></label><div class="thumbs" id="ta"></div><label class="fld" style="cursor:pointer;display:block">再選 3 到 6 張可愛的照片（用來輪播）<input id="p_g" type="file" accept="image/*" multiple style="display:block;margin-top:8px"></label><div class="thumbs" id="tg"></div><p class="hint" style="margin-top:8px;padding:0">原型版：照片只在這個畫面預覽，不會上傳。</p>';
+  if(q.toggles)h+=q.toggles.map(t=>'<label class="toggle"><input type="checkbox" data-t="'+t[0]+'" '+(D.sel[t[0]]?'checked':'')+'><span>'+t[1]+'　<span class="todo">價格待客戶提供</span></span></label>').join('');
+  if(q.confirm){const w=D.sel.wish.concat(D.wishOther?[D.wishOther]:[]).join('、')||'（沒有選）';
+    h+='<ul class="sum"><li><span>毛孩</span><span>'+esc(D.pet)+'（'+esc(D.sel.kind||'未選')+'）</span></li><li><span>祈福</span><span>'+esc(w)+'</span></li><li><span>信寄到</span><span>'+esc(D.email)+'</span></li><li><span>加購</span><span>'+([D.sel.letter?'實體信件':'',D.sel.charm?'實體寵物御守':''].filter(Boolean).join('、')||'無')+'</span></li><li><span>費用</span><span>NT$3,600（加購另計）</span></li></ul>'+
+    '<label class="toggle"><input type="checkbox" id="a1" '+(D.agree1?'checked':'')+'><span>我知道這是<b>單次書信</b>，寄出後無法更改。</span></label><label class="toggle"><input type="checkbox" id="a2" '+(D.agree2?'checked':'')+'><span>我知道付款後<b>無法退款</b>，也不開發票。（<a href="terms.html" target="_blank">看完整須知</a>）</span></label>'}
+  h+='<p class="err" id="er" role="alert"></p><div class="nav">'+(i?'<button type="button" class="link" id="bk">上一題</button>':'<span></span>')+'<button class="btn sm" type="submit">'+(i===Q.length-1?'確認並點燈':'下一題')+'</button></div></div>';
+  f.innerHTML=h;
+  f.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{D.sel.kind=b.dataset.k;f.querySelectorAll('.opt[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));save()});
+  f.querySelectorAll('.opt[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w,k=D.sel.wish.indexOf(w);k>=0?D.sel.wish.splice(k,1):D.sel.wish.push(w);b.setAttribute('aria-pressed',k<0);save()});
+  f.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{D.sel[c.dataset.t]=c.checked;save()});
+  if($('a1'))$('a1').onchange=e=>{D.agree1=e.target.checked;save()};if($('a2'))$('a2').onchange=e=>{D.agree2=e.target.checked;save()};
+  if($('p_a')){showThumbs();$('p_a').onchange=e=>{const fl=e.target.files[0];D.photos.avatar=fl?URL.createObjectURL(fl):null;showThumbs()};$('p_g').onchange=e=>{D.photos.gallery=[...e.target.files].slice(0,6).map(x=>URL.createObjectURL(x));showThumbs()}}
+  if($('bk'))$('bk').onclick=()=>{grab();dir=-1;i--;draw()};
+}
+function showThumbs(){if($('ta'))$('ta').innerHTML=D.photos.avatar?'<img src="'+D.photos.avatar+'" alt="大頭貼預覽">':'';if($('tg'))$('tg').innerHTML=D.photos.gallery.map(u=>'<img src="'+u+'" alt="輪播照片預覽">').join('')}
+function grab(){f.querySelectorAll('input.fld,textarea.fld').forEach(el=>{D[el.id.replace('i_','')]=el.value.trim()});save()}
+f.addEventListener('submit',e=>{e.preventDefault();grab();const q=Q[i],er=$('er');
+  if(q.id==='who'){if(!D.owner){er.textContent='請告訴我們怎麼稱呼你';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(D.email||'')){er.textContent='信箱格式好像不太對，再看一下喔';return}}
+  if(q.id==='pet'&&!D.pet){er.textContent='請寫下牠的名字';return}
+  if(q.id==='kind'&&!D.sel.kind){er.textContent='請選一個最接近的';return}
+  if(q.id==='msg'&&!D.msg){er.textContent='牠想聽你說說話，寫一句也可以';return}
+  if(q.confirm){if(!D.agree1||!D.agree2){er.textContent='請先勾選上面兩項，我們才能幫牠點燈';return}ritual();return}
+  dir=1;i++;draw();window.scrollTo({top:$('book').offsetTop-8,behavior:reduce?'auto':'smooth'})});
+// 四、完成
+const ov=$('ov');
+function ritual(){$('ovw').textContent=(D.msg||'').slice(0,36)+((D.msg||'').length>36?'…':'');$('rn').textContent=D.pet+' 的燈';$('rd').textContent='點燈日 '+new Date().toISOString().slice(0,10);
+  ov.className='on';setTimeout(()=>ov.classList.add('put'),400);setTimeout(()=>ov.classList.add('rise'),2000);setTimeout(()=>ov.classList.add('done'),5600)}
+$('cl').onclick=()=>{ov.className='';try{localStorage.removeItem('pl_draft')}catch(e){}};
+// 固定按鈕
+const sk=$('sticky');let heroOut=false,inBook=false;const upd=()=>sk.classList.toggle('on',heroOut&&!inBook&&scrollY>300);addEventListener('scroll',upd,{passive:true});
+new IntersectionObserver(([e])=>{heroOut=!e.isIntersecting;upd()}).observe($('cta'));
+new IntersectionObserver(([e])=>{inBook=e.isIntersecting;upd()},{threshold:.12}).observe($('book'));
+// 供測試與一覽頁使用
+const sp=new URLSearchParams(location.search).get('s');if(sp&&sp.startsWith('q'))i=Math.min(+sp.slice(1)||0,Q.length-1);
+if(sp==='lit')setTimeout(()=>lamp.click(),50);if(sp==='open')setTimeout(()=>env.click(),50);
+draw();
+const go=new URLSearchParams(location.search).get('go');if(go)setTimeout(()=>{const el=document.getElementById(go);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:'instant'})},400);
+window.__s={D,Q,get i(){return i},draw,ritual};
+</script>
+</body>
+</html>
